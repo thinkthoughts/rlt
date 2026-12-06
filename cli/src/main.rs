@@ -28,6 +28,10 @@ usage:
   rlt deps --verify-lib [--format text|json]  every lib/ entry against its checked proof
   rlt compose BUNDLE                     layered composition of kernel-checked theorems (RLT-007d;
                                          exit 0 composed, 1 refused, 2 malformed or missing, 3 stale)
+  rlt external list                      external verification records (RLT-EXT-001; never native theorems)
+  rlt external inspect RECORD [--format text|json]  a record's dimensions, gates, evidence and verdict
+  rlt external validate RECORD [--format text|json] offline evidence and claim consistency (exit 0
+                                         consistent, 1 unsupported claim, 2 malformed or missing, 3 mismatched)
 options:
   --root DIR                             repository root (default: current directory)
   --unregistered-definitions             with check, prove or discover --definitions: check derivations
@@ -291,6 +295,16 @@ fn run() -> i32 {
             print!("{text}");
             code
         }
+        Some("external") if args.len() >= 2 => match rlt_cli::external::run(&root, &args[1..]) {
+            Some((text, code)) => {
+                print!("{text}");
+                code
+            }
+            None => {
+                eprintln!("{USAGE}");
+                MALFORMED
+            }
+        },
         Some("validate") if args.len() == 1 => {
             let r = validate(&root);
             print!("{}", r.text);

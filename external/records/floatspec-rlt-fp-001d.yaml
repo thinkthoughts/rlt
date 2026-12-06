@@ -1,0 +1,242 @@
+# RLT-EXT-001 pilot record: FloatSpec RLT-FP-001D (upstream contribution of
+# two Sterbenz exact-subtraction lemmas). Format: docs/RLT-EXT-001B-SPEC.md.
+#
+# The integration commit is pinned here with its sources. The 001D
+# verification results (nine axiom audits, three correspondence proofs, the
+# 6186-job build, the ripgrep rerun) were reported by the RLT-FP-001D session
+# and RLT review; no output of them is committed at the integration commit,
+# so each is recorded at level `reported` with an open obligation.
+format: rlt-external/1
+id: ext.floatspec.rlt-fp-001d
+title: "RLT-FP-001D — Sterbenz exact-subtraction lemmas proposed upstream (FloatSpec PR #10)"
+rlt_authority: external-evidence-only
+research_spec:
+  id: RLT-FP-001D
+  parent: RLT-FP-001
+  canonical_record: https://rlt-fro.now/RLT-FP-001/
+source:
+  repository: https://github.com/thinkthoughts/FloatSpec
+  commit: "3efa1e2fa2e233ddbd11d7e8da65feccf0940b5c"
+  branch: rlt-fp-001d-integration
+  baseline:
+    repository: https://github.com/Beneficial-AI-Foundation/FloatSpec
+    commit: "158263e983ec3925e02b10f5b312498bf414e0f1"
+  observed:
+    date: "2026-12-06"
+    by: RLT-EXT-001 authoring session
+    method: "git fetch --depth 1 of the commit; its parent is the upstream baseline; git ls-remote shows refs/heads/rlt-fp-001d-integration at this commit; artifact bytes taken with git cat-file blob"
+evidence_root: external/evidence/floatspec/3efa1e2fa2e233ddbd11d7e8da65feccf0940b5c
+artifacts:
+  - id: lean-toolchain
+    path: lean-toolchain
+    role: toolchain-pin
+    sha256: "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88"
+    git_blob: "b814d987e0c93cb99938be934d9b277778495ba1"
+  - id: lake-manifest
+    path: lake-manifest.json
+    role: dependency-manifest
+    sha256: "830902dcf210827a66531784268081aec6a74ab0515b9adb8a62cd5d58d4197a"
+    git_blob: "cdb630f80782044d456f508312606eadff304670"
+  - id: lakefile
+    path: lakefile.lean
+    role: toolchain-pin
+    sha256: "7b0fc21ee0b95f819880b5eb6390fb47619d4a3dee9be80be65384208369df98"
+    git_blob: "e22482922811fe7225479caed0a927414358817a"
+  - id: changelog
+    path: CHANGELOG.md
+    role: specification
+    sha256: "ff60dcfb2609dbed1c8bd7ef510376375b0e9d544a0607528f0e12b3b653fc0c"
+    git_blob: "c901d01c581725ca9069bcc1c3fd6770fbbdf376"
+  - id: sterbenz-lean
+    path: FloatSpec/src/Prop/Sterbenz.lean
+    role: source
+    sha256: "87a7477eeaf44635613af3837f2fbda0c0450fc03d037a96ba96dde153f7a489"
+    git_blob: "692225cce5996e005a34c931e8cb3fb6ed5cc677"
+  - id: sterbenz-test-lean
+    path: FloatSpec/Test/SterbenzSubtraction.lean
+    role: source
+    sha256: "1be2704f65d7e49dc559bea4f123be5bdfa91433c149e0f6d6a3a772898279c2"
+    git_blob: "d191fc96552361d8f2c666ca3fbe462863c2f138"
+toolchain:
+  lean: leanprover/lean4:v4.34.0-rc2
+  toolchain_artifact: lean-toolchain
+  manifest_artifact: lake-manifest
+  dependencies:
+    - {name: mathlib, rev: "85e3a25e006c35636f0e53b0e9296caca2685bc0"}
+    - {name: cslib, rev: "2255a5b526856cc569bc1774c4f69e0189286d5b"}
+    - {name: plausible, rev: "d9598f07b1bc701f1e3aae163d2681c1fd978793"}
+    - {name: LeanSearchClient, rev: "ba67e212be1197b84c1f1f6299488a10a3002713"}
+    - {name: importGraph, rev: "d8823026ac7ef130c253089d95685f9877b95323"}
+    - {name: proofwidgets, rev: "a8acbfd87375ff4abe14ce09db5b7664d383bc7f"}
+    - {name: aesop, rev: "18889deb9e83ea7420ef51c160d6f88552e744e3"}
+    - {name: Qq, rev: "507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3"}
+    - {name: batteries, rev: "d54dddc581e08be364c278052863524bff7a99a9"}
+    - {name: Cli, rev: "ab3a82db9fea14cf0fd7f5a2de650f4b534640af"}
+declarations:
+  allowed_axioms: [propext, Classical.choice, Quot.sound]
+  items:
+    - {name: round_sterbenz_sub, origin: upstream}
+    - {name: round_sub_round_error_eq, origin: upstream}
+    - {name: FloatSpec.Test.SterbenzSubtraction.precThreePos, origin: test}
+    - {name: FloatSpec.Test.SterbenzSubtraction.mag_two_eq_one, origin: test}
+    - {name: FloatSpec.Test.SterbenzSubtraction.roundR_prec3, origin: test}
+    - {name: FloatSpec.Test.SterbenzSubtraction.Znearest_below_half, origin: test}
+    - {name: FloatSpec.Test.SterbenzSubtraction.round_13_10, origin: test}
+    - {name: FloatSpec.Test.SterbenzSubtraction.round_11_10, origin: test}
+    - {name: FloatSpec.Test.SterbenzSubtraction.cancellation_witness, origin: test}
+gates:
+  - id: G-SPEC
+    kind: specification
+    result: pass
+    level: committed
+    independence: author
+    artifacts: [changelog]
+    summary: "CHANGELOG.md entry of 2026-12-06 states both lemmas, their rationale, the tests and the roundR-model scope; the lemma choice follows RLT-FP-001C ASSESSMENT.md §5"
+  - id: G-PINS
+    kind: toolchain-pins
+    result: pass
+    level: rechecked
+    independence: independent
+    artifacts: [lean-toolchain, lake-manifest, lakefile]
+    summary: "Lean toolchain and the ten Lake dependency revisions re-read from the pinned files; they equal the upstream baseline's (no toolchain or manifest change)"
+  - id: G-DIFF
+    kind: source-identity
+    result: pass
+    level: reported
+    independence: independent
+    reported_by: "RLT-EXT-001 authoring session: git diff --stat 158263e9..3efa1e2f"
+    date: "2026-12-06"
+    summary: "Six files change (CHANGELOG.md, FloatSpec/Test.lean, FloatSpec/Test/SterbenzSubtraction.lean, FloatSpec/docs/status.json, FloatSpec/docs/status.md, FloatSpec/src/Prop/Sterbenz.lean): 167 insertions, 4 deletions; the Sterbenz.lean hunk only appends after `sterbenz`"
+  - id: G-DECL
+    kind: declaration-set
+    result: pass
+    level: committed
+    independence: author
+    artifacts: [sterbenz-lean, sterbenz-test-lean]
+    summary: "The two lemmas and seven test declarations appear in the pinned sources; this registry pins the source text and does not elaborate Lean"
+  - id: G-HYG-1
+    kind: source-hygiene
+    result: void
+    level: reported
+    independence: author
+    reported_by: "RLT-FP-001D session, as found in RLT review"
+    date: "2026-12-06"
+    required_tools:
+      - {name: rg, observed: unavailable}
+    void_reason: "The original placeholder audit returned success while ripgrep (rg), a required verification dependency, was not installed; its PASS text and exit status reflected no search"
+    summary: "First source-hygiene audit (superseded by G-HYG-2)"
+  - id: G-HYG-2
+    kind: source-hygiene
+    result: pass
+    level: reported
+    independence: author
+    reported_by: "RLT-FP-001D session, rerun after installing ripgrep"
+    date: "2026-12-06"
+    required_tools:
+      - {name: rg, observed: available}
+    summary: "Source-hygiene audit rerun with ripgrep installed"
+  - id: G-AX
+    kind: axiom-policy
+    result: pass
+    level: reported
+    independence: author
+    reported_by: "RLT-FP-001D session"
+    date: "2026-12-06"
+    summary: "Nine declaration axiom audits reported within {propext, Classical.choice, Quot.sound}; the audited names and #print axioms output are not pinned (O1)"
+  - id: G-CORR
+    kind: correspondence
+    result: pass
+    level: reported
+    independence: author
+    reported_by: "RLT-FP-001D session"
+    date: "2026-12-06"
+    summary: "Three mathematical correspondence proofs between the RLT-FP-001C research statements and the proposed upstream lemmas reported; their statements are not pinned (O2)"
+  - id: G-BUILD
+    kind: build
+    result: pass
+    level: reported
+    independence: author
+    reported_by: "RLT-FP-001D session"
+    date: "2026-12-06"
+    required_tools:
+      - {name: lake, observed: unrecorded}
+    summary: "Successful 6186-job build of the integration commit reported; no build log is pinned (O3)"
+  - id: G-REVIEW
+    kind: review
+    result: pass
+    level: reported
+    independence: independent
+    reported_by: "RLT FRO review"
+    date: "2026-12-06"
+    summary: "RLT review accepted 3efa1e2f as the integration commit for the upstream contribution"
+dimensions:
+  written_specification:
+    status: committed
+    basis: [G-SPEC]
+  formal_statement:
+    status: committed
+    basis: [G-DECL]
+    scope: "Source text of the declarations is pinned; elaborated statements are not (O4)"
+  proof_kernel_verification:
+    status: reported
+    basis: [G-BUILD, G-AX]
+  executable_reproduction:
+    status: not-claimed
+    scope: "No independent replay of the integration commit is recorded"
+  implementation_correspondence:
+    status: not-claimed
+    scope: "Statements concern FloatSpec's real-valued roundR model; IEEE-754 formats, Lean Float and hardware are outside scope"
+  physical_observation:
+    status: not-claimed
+  research_acceptance:
+    status: accepted
+    authority: RLT FRO review
+    date: "2026-12-06"
+    requires: [rlt-review]
+    basis: [G-REVIEW]
+  upstream_contribution:
+    status: submitted
+    pull_request: https://github.com/Beneficial-AI-Foundation/FloatSpec/pull/10
+    head_commit: "3efa1e2fa2e233ddbd11d7e8da65feccf0940b5c"
+    observed:
+      date: "2026-12-06"
+      by: RLT-EXT-001 authoring session
+      method: "git ls-remote https://github.com/Beneficial-AI-Foundation/FloatSpec: refs/pull/10/head = 3efa1e2f…; refs/heads/main = 158263e9… (the baseline, so the PR is unmerged at observation)"
+scope:
+  - "Two lemmas in FloatSpec/src/Prop/Sterbenz.lean about the real-valued roundR model, with one exponent function fexp throughout"
+  - "Maintainer acceptance of PR #10 is a separate authority dimension, held by the FloatSpec maintainers; RLT acceptance of the integration commit is not upstream acceptance"
+  - "No IEEE-754, Lean Float or hardware correspondence is claimed"
+findings:
+  - id: F-RG
+    status: resolved
+    refs: [G-HYG-1, G-HYG-2]
+    summary: "Missing ripgrep: a required verification dependency was unavailable, yet the original placeholder audit returned success. The audit was rerun after installing the dependency. A PASS line or exit status alone is not evidence that a check ran"
+obligations:
+  - id: O1
+    status: open
+    refs: [G-AX, proof_kernel_verification]
+    summary: "Pin the nine axiom-audit outputs (declaration names and #print axioms text) as an axiom-report artifact; G-AX can then be rechecked"
+  - id: O2
+    status: open
+    refs: [G-CORR]
+    summary: "Pin the three correspondence proofs (names, statements, source) as artifacts"
+  - id: O3
+    status: open
+    refs: [G-BUILD, G-HYG-2]
+    summary: "Pin the 6186-job build log and the ripgrep rerun output, with tool versions"
+  - id: O4
+    status: open
+    refs: [G-DECL, formal_statement]
+    summary: "Pin elaborated statements of the nine declarations (a Statements.lean-style record)"
+  - id: O5
+    status: open
+    refs: [G-REVIEW]
+    summary: "Pin the RLT review record accepting the integration commit"
+  - id: O6
+    status: open
+    refs: [upstream_contribution]
+    summary: "Track the maintainers' decision on PR #10; record it only with a pinned decision artifact"
+provenance:
+  authenticated: false
+  mechanism: none
+  note: "The integration commit is SSH-signed; this registry checks no signature and attests no execution."
