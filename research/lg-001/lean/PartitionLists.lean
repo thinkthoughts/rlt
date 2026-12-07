@@ -45,6 +45,12 @@ theorem positive_iff_lt_support (l : ℕ → ℕ) (B : ℕ)
 noncomputable def toList (l : ℕ → ℕ) (B : ℕ) : List ℕ :=
   List.ofFn (fun i : Fin (supportLength l B) => l i.val)
 
+private theorem toList_get (l : ℕ → ℕ) (B : ℕ)
+    (i : Fin (toList l B).length) :
+    (toList l B).get i = l i.val := by
+  change (toList l B)[i.val] = l i.val
+  simp [toList]
+
 theorem toList_strict (l : ℕ → ℕ) (B : ℕ)
     (hs : StrictRows l) (hz : ∀ a, B ≤ a → l a = 0) :
     StrictPartition (toList l B) := by
@@ -53,14 +59,16 @@ theorem toList_strict (l : ℕ → ℕ) (B : ℕ)
     have hi : i.val < supportLength l B := by
       simpa [toList] using i.isLt
     have hp := (positive_iff_lt_support l B hs hz i.val).2 hi
-    simpa [toList] using hp
+    rw [toList_get]
+    exact hp
   · intro i j hij
     have hj : j.val < supportLength l B := by
       simpa [toList] using j.isLt
     have hp := (positive_iff_lt_support l B hs hz j.val).2 hj
     have h := hs i.val j.val hij hp
     have hlt : l j.val < l i.val := by omega
-    simpa [toList] using hlt
+    rw [toList_get, toList_get]
+    exact hlt
 
 theorem toList_diagram (l : ℕ → ℕ) (B : ℕ)
     (hs : StrictRows l) (hz : ∀ a, B ≤ a → l a = 0) :
@@ -68,7 +76,7 @@ theorem toList_diagram (l : ℕ → ℕ) (B : ℕ)
   ext x
   constructor
   · rintro ⟨i,hi,ht,hb⟩
-    have hg : (toList l B).get i = l i.val := by simp [toList]
+    have hg : (toList l B).get i = l i.val := toList_get l B i
     change x.1 ≤ x.2 ∧ x.2 < x.1+l x.1
     rw [hg,← hi] at hb
     exact ⟨ht,hb⟩
@@ -78,7 +86,8 @@ theorem toList_diagram (l : ℕ → ℕ) (B : ℕ)
     have hi := (positive_iff_lt_support l B hs hz x.1).1 hp
     let i : Fin (toList l B).length := ⟨x.1,by simpa [toList] using hi⟩
     refine ⟨i,rfl,hx.1,?_⟩
-    simpa [i,toList] using hx.2
+    rw [toList_get]
+    exact hx.2
 
 /-- Strict partitions are uniquely determined by their diagrams. -/
 theorem diagram_injective_strict (k q : List ℕ)
