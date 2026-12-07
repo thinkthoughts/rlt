@@ -1,8 +1,8 @@
 import Mathlib
 
 /- RLT-LG-004: Lemma 2.1(a), candidate source.
-   The staircase certificate is an explicit hypothesis until its
-   construction from strict partitions is formalized.
+   The general window theorem uses a staircase certificate; the
+   shifted-diagram specialization constructs it explicitly.
    Compilation and axiom acceptance pending.
 -/
 namespace RltLg.Window
@@ -125,5 +125,86 @@ def assignmentEmbedding (S : Set Box) {j l : ℕ} (hjl : j ≤ l) :
 
 #print axioms exists_iff_window
 #print axioms assignmentEmbedding
+
+
+/-- Strict decrease implies that row ends are weakly decreasing. -/
+theorem row_end_mono (k : List ℕ) (hk : StrictPartition k)
+    (b : Fin k.length) (n : ℕ) (hn : n ≤ b.val) :
+    b.val + k.get b ≤ n + k.get ⟨n, by omega⟩ := by
+  have aux : ∀ d n : ℕ, (he : n+d = b.val) →
+      b.val + k.get b ≤ n + k.get ⟨n, by omega⟩ := by
+    intro d
+    induction d with
+    | zero =>
+      intro n he
+      have hn : n = b.val := by omega
+      subst n
+      simp
+    | succ d ih =>
+      intro n he
+      have hlt : n+1 < k.length := by omega
+      have h := hk.2 ⟨n, by omega⟩ ⟨n+1,hlt⟩ (by simp)
+      have h' := ih (n+1) (by omega)
+      omega
+  exact aux (b.val-n) n (by omega)
+
+/-- Closure inside the triangular grid. -/
+theorem diagram_downward (k : List ℕ) (hk : StrictPartition k)
+    {x y : Box} (hy : y ∈ Diagram k)
+    (ha : x.1 ≤ y.1) (hb : x.2 ≤ y.2) (ht : x.1 ≤ x.2) :
+    x ∈ Diagram k := by
+  obtain ⟨i,hi,_,hend⟩ := hy
+  have hn : x.1 < k.length := by omega
+  have hm := row_end_mono k hk i x.1 (by omega)
+  exact ⟨⟨x.1,hn⟩,rfl,ht,by omega⟩
+
+/-- Take all horizontal steps first, then all vertical steps. -/
+def pathBox (b t : ℕ) : Box := (t-b, min t b)
+
+theorem path_rank (b t : ℕ) : rank (pathBox b t) = t+1 := by
+  simp only [rank,pathBox]
+  omega
+
+theorem path_before (b s t : ℕ) (h : s < t) :
+    Before (pathBox b s) (pathBox b t) := by
+  refine ⟨?_,?_,?_⟩
+  · simp only [pathBox]; omega
+  · simp only [pathBox]; omega
+  · intro he
+    have hr := congrArg rank he
+    rw [path_rank,path_rank] at hr
+    omega
+
+theorem staircase_of_box (k : List ℕ) (hk : StrictPartition k)
+    (x : Box) (hx : x ∈ Diagram k) :
+    Staircase (Diagram k) (rank x) := by
+  have ht : x.1 ≤ x.2 := by
+    obtain ⟨_,_,h,_⟩ := hx
+    exact h
+  let c : Fin (rank x) → Diagram k := fun i =>
+    ⟨pathBox x.2 i.val, diagram_downward k hk hx
+      (by have h := i.isLt; simp only [rank,pathBox] at *; omega)
+      (by simp only [pathBox]; omega)
+      (by have h := i.isLt; simp only [rank,pathBox] at *; omega)⟩
+  refine ⟨c,?_,?_⟩
+  · intro i hi
+    change pathBox x.2 i.val = (0,0)
+    simp [pathBox,hi]
+  · intro i j hij
+    exact path_before x.2 i.val j.val hij
+
+/-- Any attained rank bound gives the exact integer window without
+    assuming a staircase certificate. -/
+theorem diagram_window (k : List ℕ) (hk : StrictPartition k)
+    (x : Box) (hx : x ∈ Diagram k)
+    (hb : ∀ y ∈ Diagram k, rank y ≤ rank x) (j : ℕ) :
+    (∃ f : Diagram k → ℕ, Valid (Diagram k) j f) ↔
+      (rank x+1)/2+1 ≤ j := by
+  apply exists_iff_window
+  · unfold rank; omega
+  · exact hb
+  · exact staircase_of_box k hk x hx
+
+#print axioms diagram_window
 
 end RltLg.Window
