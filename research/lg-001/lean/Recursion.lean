@@ -20,7 +20,7 @@ def lowerOrderEquiv (k : List ℕ) (q : Subpartitions k) :
 
 /-- Upper restricted coordinates identify with the ambient skew diagram. -/
 def upperOrderEquiv (k : List ℕ) (q : Subpartitions k) :
-    ((partitionToIdeal k q).val)ᶜ ≃o skew k q.val where
+    ↥((partitionToIdeal k q).valᶜ : Set (Diagram k)) ≃o skew k q.val where
   toFun x := ⟨x.val.val,x.val.property,x.property⟩
   invFun x := ⟨⟨x.val,x.property.1⟩,x.property.2⟩
   left_inv x := Subtype.ext (Subtype.ext rfl)
@@ -89,16 +89,18 @@ theorem lower_count (k : List ℕ) (q : Subpartitions k) (j : ℕ) :
       (Peeling.restrictD (diagonal (Diagram k)) (partitionToIdeal k q).val) j)
       = N q.val j := by
   rw [N_correspondence]
-  exact Nat.card_congr (validOrderEquiv (lowerOrderEquiv k q) _ _
-    (fun _ => Iff.rfl) j)
+  exact Nat.card_congr (validOrderEquiv (lowerOrderEquiv k q)
+    (Peeling.restrictD (diagonal (Diagram k)) (partitionToIdeal k q).val)
+    (diagonal (Diagram q.val)) (fun _ => Iff.rfl) j)
 
 theorem upper_count (k : List ℕ) (q : Subpartitions k) :
     RltLg.V (Peeling.restrictD (diagonal (Diagram k))
       (partitionToIdeal k q).valᶜ) =
     RltLg.V (diagonal (skew k q.val)) := by
   unfold RltLg.V
-  exact Nat.card_congr (twoOrderEquiv (upperOrderEquiv k q) _ _
-    (fun _ => Iff.rfl))
+  exact Nat.card_congr (twoOrderEquiv (upperOrderEquiv k q)
+    (Peeling.restrictD (diagonal (Diagram k)) (partitionToIdeal k q).valᶜ)
+    (diagonal (skew k q.val)) (fun _ => Iff.rfl))
 
 noncomputable instance subpartitionsFinite (k : List ℕ) :
     Finite (Subpartitions k) :=
@@ -122,8 +124,11 @@ theorem lemma_4_2 (k : List ℕ) (hk : StrictPartition k)
   apply Fintype.sum_equiv e
   intro I
   have he : partitionToIdeal k (e I) = I := e.left_inv I
-  rw [← he]
-  rw [lower_count,upper_count]
+  calc
+    _ = Nat.card (Peeling.Assignments
+          (Peeling.restrictD (diagonal (Diagram k)) (partitionToIdeal k (e I)).val) j) *
+        RltLg.V (Peeling.restrictD (diagonal (Diagram k)) (partitionToIdeal k (e I)).valᶜ) := by rw [he]
+    _ = _ := by rw [lower_count, upper_count]
 
 #print axioms lower_count
 #print axioms upper_count
