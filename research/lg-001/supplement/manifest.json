@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "supplement_commit": "bdfed32653bcc1cff98dfd0e83308a5a6e2dbe3f",
+  "baseline_commit": "8be1a3d799b2ecbc8210fd5a1712e0406b8fcb74",
+  "source": "supplement/StatementCoverage.lean",
+  "git_blob_sha1": "d6980222b96f67f1d0a34bdb2c292ab90c647690",
+  "theorems": [
+    "RltLg.StatementCoverage.ordinary_rank_witness",
+    "RltLg.StatementCoverage.ordinary_chain_bound",
+    "RltLg.StatementCoverage.ordinary_exists_iff",
+    "RltLg.StatementCoverage.ordinary_pos_iff",
+    "RltLg.StatementCoverage.ordinary_mono",
+    "RltLg.StatementCoverage.ordinary_empty",
+    "RltLg.StatementCoverage.diagonal_predecessor",
+    "RltLg.StatementCoverage.V_empty_type",
+    "RltLg.StatementCoverage.V_self_skew",
+    "RltLg.StatementCoverage.lemma_4_2_separated"
+  ],
+  "definitions": [
+    "RltLg.StatementCoverage.OrdinaryValid",
+    "RltLg.StatementCoverage.OrdinaryAssignments",
+    "RltLg.StatementCoverage.ordinaryEmbedding",
+    "RltLg.StatementCoverage.ordinaryFinite",
+    "RltLg.StatementCoverage.OmegaStrict",
+    "RltLg.StatementCoverage.UpperIn",
+    "RltLg.StatementCoverage.fullPartition"
+  ],
+  "statements": [
+    {
+      "name": "RltLg.StatementCoverage.ordinary_rank_witness",
+      "statement": "ordinary_rank_witness (k : List ℕ) (n : ℕ) (hn : height k ≤ n) :\n    OrdinaryValid (Diagram k) n (fun x => rank x.val)"
+    },
+    {
+      "name": "RltLg.StatementCoverage.ordinary_chain_bound",
+      "statement": "ordinary_chain_bound (S : Set Window.Box) (n r : ℕ)\n    (c : Fin r → S)\n    (hc : ∀ i j, i.val < j.val → Before (c i).val (c j).val)\n    {f : S → ℕ} (hf : OrdinaryValid S n f) :\n    ∀ t (ht : t < r), t+1 ≤ f (c ⟨t,ht⟩)"
+    },
+    {
+      "name": "RltLg.StatementCoverage.ordinary_exists_iff",
+      "statement": "ordinary_exists_iff (k : List ℕ) (hk : StrictPartition k)\n    (hne : 0 < k.length) (n : ℕ) :\n    (∃ f : Diagram k → ℕ, OrdinaryValid (Diagram k) n f) ↔ height k ≤ n"
+    },
+    {
+      "name": "RltLg.StatementCoverage.ordinary_pos_iff",
+      "statement": "ordinary_pos_iff (k : List ℕ) (hk : StrictPartition k)\n    (hne : 0 < k.length) (n : ℕ) :\n    0 < OmegaStrict k n ↔ height k ≤ n"
+    },
+    {
+      "name": "RltLg.StatementCoverage.ordinary_mono",
+      "statement": "ordinary_mono (k : List ℕ) {n m : ℕ} (hnm : n ≤ m) :\n    OmegaStrict k n ≤ OmegaStrict k m"
+    },
+    {
+      "name": "RltLg.StatementCoverage.ordinary_empty",
+      "statement": "ordinary_empty (n : ℕ) : OmegaStrict [] n = 1"
+    },
+    {
+      "name": "RltLg.StatementCoverage.diagonal_predecessor",
+      "statement": "diagonal_predecessor (k : List ℕ) (hk : StrictPartition k)\n    (T : Set Window.Box) (hsub : T ⊆ Diagram k)\n    (hu : UpperIn (Diagram k) T) (c : ℕ) (hc : (c,c) ∈ T) :\n    (∃ x ∈ T, Before x (c,c)) ↔ 0 < c ∧ (c-1,c) ∈ T"
+    },
+    {
+      "name": "RltLg.StatementCoverage.V_empty_type",
+      "statement": "V_empty_type {P : Type*} [PartialOrder P] [IsEmpty P] (D : Set P) :\n    RltLg.V D = 1"
+    },
+    {
+      "name": "RltLg.StatementCoverage.V_self_skew",
+      "statement": "V_self_skew (k : List ℕ) : RltLg.V (diagonal (skew k k)) = 1"
+    },
+    {
+      "name": "RltLg.StatementCoverage.lemma_4_2_separated",
+      "statement": "lemma_4_2_separated (k : List ℕ) (hk : StrictPartition k)\n    [Fintype (Peeling.Ideals (Diagram k))]\n    [Fintype (Subpartitions k)] [DecidableEq (Subpartitions k)]\n    (j : ℕ) (hj : 1 ≤ j) :\n    N k (j+1) = N k j +\n      ∑ q ∈ (Finset.univ : Finset (Subpartitions k)).erase (fullPartition k hk),\n        RltLg.V (diagonal (skew k q.val)) * N q.val j"
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "acceptance": "PENDING"
+}
