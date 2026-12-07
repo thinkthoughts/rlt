@@ -48,9 +48,11 @@ theorem rank_witness (S : Set Box) (r j : ℕ)
   refine ⟨?_, ?_, ?_⟩
   · intro x
     have h := hr x.val x.property
+    change 1 ≤ rank x.val + 1 ∧ rank x.val + 1 ≤ 2*j-1
     omega
   · intro x y h
     have h' := rank_strict h
+    change rank x.val + 1 < rank y.val + 1
     omega
   · intro x h
     refine ⟨x.val.1+1, ?_⟩
@@ -121,7 +123,7 @@ def assignmentEmbedding (S : Set Box) {j l : ℕ} (hjl : j ≤ l) :
   inj' := by
     intro f g h
     apply Subtype.ext
-    exact congrArg Subtype.val h
+    exact congrArg (fun a : Assignments S l => a.val) h
 
 #print axioms exists_iff_window
 #print axioms assignmentEmbedding
@@ -231,7 +233,7 @@ theorem height_attained (k : List ℕ) (hk : StrictPartition k)
   obtain ⟨i,hi,hm⟩ := Finset.exists_max_image
     (Finset.univ : Finset (Fin k.length))
     (fun i => k.get i + 2*i.val) hne
-  have hpos := hk.1 i
+  have hpos : 0 < k[i.val] := hk.1 i
   let x : Box := (i.val, i.val + k.get i - 1)
   have hx : x ∈ Diagram k := by
     refine ⟨i,rfl,?_,?_⟩ <;> dsimp [x] <;> omega
@@ -239,7 +241,7 @@ theorem height_attained (k : List ℕ) (hk : StrictPartition k)
   unfold height
   apply Finset.sup_le
   intro t ht
-  have h := hm t ht
+  have h : k[t.val] + 2*t.val ≤ k[i.val] + 2*i.val := hm t ht
   dsimp [x,rank]
   omega
 
@@ -336,7 +338,7 @@ theorem N_pos_iff (k : List ℕ) (hk : StrictPartition k)
     exact hw.mp ⟨f,hf⟩
   · intro h
     obtain ⟨f,hf⟩ := hw.mpr h
-    exact ⟨⟨f,hf⟩⟩
+    exact ⟨⟨⟨f,hf⟩⟩, inferInstance⟩
 
 theorem N_empty (j : ℕ) : N [] j = 1 := by
   letI : IsEmpty (Diagram []) := ⟨fun x => by
