@@ -207,4 +207,159 @@ theorem diagram_window (k : List ℕ) (hk : StrictPartition k)
 
 #print axioms diagram_window
 
+
+/-- Zero-based version of the paper's max_i(k_i+2i-2). -/
+noncomputable def height (k : List ℕ) : ℕ :=
+  Finset.univ.sup (fun i : Fin k.length => k.get i + 2*i.val)
+
+theorem rank_le_height (k : List ℕ) {x : Box}
+    (hx : x ∈ Diagram k) : rank x ≤ height k := by
+  obtain ⟨i,hi,ht,hb⟩ := hx
+  have h : k.get i + 2*i.val ≤ height k := by
+    unfold height
+    exact Finset.le_sup (f := fun i : Fin k.length => k.get i + 2*i.val)
+      (Finset.mem_univ i)
+  unfold rank
+  omega
+
+theorem height_attained (k : List ℕ) (hk : StrictPartition k)
+    (hn : 0 < k.length) :
+    ∃ x ∈ Diagram k, rank x = height k := by
+  classical
+  have hne : (Finset.univ : Finset (Fin k.length)).Nonempty :=
+    ⟨⟨0,hn⟩, Finset.mem_univ _⟩
+  obtain ⟨i,hi,hm⟩ := Finset.exists_max_image
+    (Finset.univ : Finset (Fin k.length))
+    (fun i => k.get i + 2*i.val) hne
+  have hpos := hk.1 i
+  let x : Box := (i.val, i.val + k.get i - 1)
+  have hx : x ∈ Diagram k := by
+    refine ⟨i,rfl,?_,?_⟩ <;> dsimp [x] <;> omega
+  refine ⟨x,hx,le_antisymm (rank_le_height k hx) ?_⟩
+  unfold height
+  apply Finset.sup_le
+  intro t ht
+  have h := hm t ht
+  dsimp [x,rank]
+  omega
+
+/-- Every chain has at most the height many boxes, via its rank embedding. -/
+theorem chain_length_le (k : List ℕ) (n : ℕ)
+    (c : Fin n → Diagram k)
+    (hc : ∀ i j, i.val < j.val → Before (c i).val (c j).val) :
+    n ≤ height k := by
+  let e : Fin n ↪ Fin (height k) :=
+    { toFun := fun i => ⟨rank (c i).val - 1, by
+        have h := rank_le_height k (c i).property
+        have hp : 0 < rank (c i).val := by unfold rank; omega
+        omega⟩
+      inj' := by
+        intro i j he
+        have hv := congrArg Fin.val he
+        apply Fin.ext
+        by_contra hn
+        rcases lt_or_gt_of_ne hn with hij | hji
+        · have h := rank_strict (hc i j hij)
+          have hp : 0 < rank (c i).val := by unfold rank; omega
+          change rank (c i).val - 1 = rank (c j).val - 1 at hv
+          omega
+        · have h := rank_strict (hc j i hji)
+          have hp : 0 < rank (c j).val := by unfold rank; omega
+          change rank (c i).val - 1 = rank (c j).val - 1 at hv
+          omega }
+  simpa using Fintype.card_le_of_injective e e.injective
+
+theorem height_staircase (k : List ℕ) (hk : StrictPartition k)
+    (hn : 0 < k.length) : Staircase (Diagram k) (height k) := by
+  obtain ⟨x,hx,he⟩ := height_attained k hk hn
+  rw [← he]
+  exact staircase_of_box k hk x hx
+
+/-- Finite ambient coordinate bounds follow from rank. -/
+noncomputable def diagramEmbedding (k : List ℕ) :
+    Diagram k ↪ (Fin (height k) × Fin (height k)) where
+  toFun x := (⟨x.val.1, by
+    have h := rank_le_height k x.property
+    unfold rank at h
+    omega⟩, ⟨x.val.2, by
+    have h := rank_le_height k x.property
+    unfold rank at h
+    omega⟩)
+  inj' := by
+    intro x y h
+    apply Subtype.ext
+    apply Prod.ext
+    · exact congrArg (fun p => p.1.val) h
+    · exact congrArg (fun p => p.2.val) h
+
+noncomputable instance diagramFinite (k : List ℕ) : Finite (Diagram k) :=
+  Finite.of_injective (diagramEmbedding k) (diagramEmbedding k).injective
+
+/-- The value bound gives a finite type of assignments. -/
+noncomputable def boundedEmbedding (S : Set Box) (j : ℕ) :
+    Assignments S j ↪ (S → Fin (2*j+1)) where
+  toFun f x := ⟨f.val x, by have h := (f.property.1 x).2; omega⟩
+  inj' := by
+    intro f g h
+    apply Subtype.ext
+    funext x
+    exact congrArg (fun p => (p x).val) h
+
+noncomputable instance assignmentsFinite (S : Set Box) [Finite S] (j : ℕ) :
+    Finite (Assignments S j) :=
+  Finite.of_injective (boundedEmbedding S j) (boundedEmbedding S j).injective
+
+noncomputable def N (k : List ℕ) (j : ℕ) : ℕ :=
+  Nat.card (Assignments (Diagram k) j)
+
+theorem N_mono (k : List ℕ) {j l : ℕ} (hjl : j ≤ l) :
+    N k j ≤ N k l := by
+  unfold N
+  exact Nat.card_le_card_of_injective
+    (assignmentEmbedding (Diagram k) hjl)
+    (assignmentEmbedding (Diagram k) hjl).injective
+
+theorem N_pos_iff (k : List ℕ) (hk : StrictPartition k)
+    (hn : 0 < k.length) (j : ℕ) :
+    0 < N k j ↔ (height k+1)/2+1 ≤ j := by
+  obtain ⟨x,hx,he⟩ := height_attained k hk hn
+  have hb : ∀ y ∈ Diagram k, rank y ≤ rank x := by
+    intro y hy
+    rw [he]
+    exact rank_le_height k hy
+  have hw := diagram_window k hk x hx hb j
+  rw [he] at hw
+  unfold N
+  rw [Nat.card_pos_iff]
+  constructor
+  · rintro ⟨⟨f,hf⟩⟩
+    exact hw.mp ⟨f,hf⟩
+  · intro h
+    obtain ⟨f,hf⟩ := hw.mpr h
+    exact ⟨⟨f,hf⟩⟩
+
+theorem N_empty (j : ℕ) : N [] j = 1 := by
+  letI : IsEmpty (Diagram []) := ⟨fun x => by
+    obtain ⟨i,hi,ht,hb⟩ := x.property
+    exact Fin.elim0 i⟩
+  letI : Unique (Assignments (Diagram []) j) :=
+    { default := ⟨fun x => isEmptyElim x, by
+        refine ⟨?_,?_,?_⟩
+        · intro x; exact isEmptyElim x
+        · intro x; exact isEmptyElim x
+        · intro x; exact isEmptyElim x⟩
+      uniq := by
+        intro f
+        apply Subtype.ext
+        funext x
+        exact isEmptyElim x }
+  unfold N
+  exact Nat.card_unique
+
+#print axioms height_staircase
+#print axioms chain_length_le
+#print axioms N_pos_iff
+#print axioms N_mono
+#print axioms N_empty
+
 end RltLg.Window
