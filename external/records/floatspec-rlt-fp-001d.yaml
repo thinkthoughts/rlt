@@ -1,12 +1,15 @@
 # RLT-EXT-001 pilot record: FloatSpec RLT-FP-001D (upstream contribution of
-# two Sterbenz exact-subtraction lemmas). Format: docs/RLT-EXT-001B-SPEC.md.
+# two Sterbenz exact-subtraction lemmas). Format: docs/RLT-EXT-001D-SPEC.md
+# (rlt-external/2; first registered as rlt-external/1 by RLT-EXT-001A/B).
 #
 # The integration commit is pinned here with its sources. The 001D
 # verification results (nine axiom audits, three correspondence proofs, the
 # 6186-job build, the ripgrep rerun) were reported by the RLT-FP-001D session
 # and RLT review; no output of them is committed at the integration commit,
 # so each is recorded at level `reported` with an open obligation.
-format: rlt-external/1
+# RLT-EXT-001D: the RLT acceptance of the integration commit and the state
+# of PR #10 are reported observations, never registry statuses.
+format: rlt-external/2
 id: ext.floatspec.rlt-fp-001d
 title: "RLT-FP-001D — Sterbenz exact-subtraction lemmas proposed upstream (FloatSpec PR #10)"
 rlt_authority: external-evidence-only
@@ -73,7 +76,7 @@ toolchain:
     - {name: batteries, rev: "d54dddc581e08be364c278052863524bff7a99a9"}
     - {name: Cli, rev: "ab3a82db9fea14cf0fd7f5a2de650f4b534640af"}
 declarations:
-  allowed_axioms: [propext, Classical.choice, Quot.sound]
+  axiom_policy: lean4-standard
   items:
     - {name: round_sterbenz_sub, origin: upstream}
     - {name: round_sub_round_error_eq, origin: upstream}
@@ -96,14 +99,14 @@ gates:
     kind: toolchain-pins
     result: pass
     level: rechecked
-    independence: independent
+    independence: registry
     artifacts: [lean-toolchain, lake-manifest, lakefile]
     summary: "Lean toolchain and the ten Lake dependency revisions re-read from the pinned files; they equal the upstream baseline's (no toolchain or manifest change)"
   - id: G-DIFF
     kind: source-identity
     result: pass
     level: reported
-    independence: independent
+    independence: asserted-independent
     reported_by: "RLT-EXT-001 authoring session: git diff --stat 158263e9..3efa1e2f"
     date: "2026-12-06"
     summary: "Six files change (CHANGELOG.md, FloatSpec/Test.lean, FloatSpec/Test/SterbenzSubtraction.lean, FloatSpec/docs/status.json, FloatSpec/docs/status.md, FloatSpec/src/Prop/Sterbenz.lean): 167 insertions, 4 deletions; the Sterbenz.lean hunk only appends after `sterbenz`"
@@ -165,7 +168,7 @@ gates:
     kind: review
     result: pass
     level: reported
-    independence: independent
+    independence: asserted-independent
     reported_by: "RLT FRO review"
     date: "2026-12-06"
     summary: "RLT review accepted 3efa1e2f as the integration commit for the upstream contribution"
@@ -189,11 +192,13 @@ dimensions:
   physical_observation:
     status: not-claimed
   research_acceptance:
-    status: accepted
-    authority: RLT FRO review
-    date: "2026-12-06"
-    requires: [rlt-review]
-    basis: [G-REVIEW]
+    status: pending
+    observations:
+      - state: accepted
+        by: RLT FRO review
+        date: "2026-12-06"
+        method: "reported decision accepting 3efa1e2f as the integration commit; registry policy for RLT FRO review also requires independent-replay at level reproduced, which this record lacks"
+        basis: [G-REVIEW]
   upstream_contribution:
     status: submitted
     pull_request: https://github.com/Beneficial-AI-Foundation/FloatSpec/pull/10
@@ -202,6 +207,11 @@ dimensions:
       date: "2026-12-06"
       by: RLT-EXT-001 authoring session
       method: "git ls-remote https://github.com/Beneficial-AI-Foundation/FloatSpec: refs/pull/10/head = 3efa1e2f…; refs/heads/main = 158263e9… (the baseline, so the PR is unmerged at observation)"
+    observations:
+      - state: open
+        by: RLT-EXT-001 authoring session
+        date: "2026-12-06"
+        method: "git ls-remote: refs/pull/10/head present at 3efa1e2f, refs/heads/main at the baseline"
 scope:
   - "Two lemmas in FloatSpec/src/Prop/Sterbenz.lean about the real-valued roundR model, with one exponent function fexp throughout"
   - "Maintainer acceptance of PR #10 is a separate authority dimension, held by the FloatSpec maintainers; RLT acceptance of the integration commit is not upstream acceptance"

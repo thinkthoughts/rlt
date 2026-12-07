@@ -188,20 +188,26 @@ def sorry(ctx):
     return r
 
 
+def lower(g):
+    """Lower a rechecked gate to committed (and, where the format ties
+    `registry` independence to `rechecked`, to author independence), so the
+    probe isolates the evidence check from the level rules."""
+    need(g["level"] == "rechecked", f"{g['id']} level")
+    g["level"] = "committed"
+    if g.get("independence") == "registry":
+        g["independence"] = "author"
+
+
 def p_b1_level_hides_sorry(ctx):           # 001C P1
     r = sorry(ctx)
-    g = gate(r, "G-AX")
-    need(g["level"] == "rechecked", "G-AX level")
-    g["level"] = "committed"
+    lower(gate(r, "G-AX"))
     return C, False
 
 
 def p_b1_level_hides_substitution(ctx):    # 001C P3
     r = ctx.rec(C)
     for gid in ("G-DECL", "G-AX", "G-STMT"):
-        g = gate(r, gid)
-        need(g["level"] == "rechecked", f"{gid} level")
-        g["level"] = "committed"
+        lower(gate(r, gid))
     r["dimensions"]["formal_statement"]["status"] = "committed"
     item(r, "RLTFP001C.C05_sterbenz_rounded_operands")["name"] = "RLTFP001C.C05_sterbenz_rounded_operands_weak"
     return C, False
@@ -258,18 +264,19 @@ def p_b3_fabricated_transcript(ctx):       # residual: a well-formed transcript 
     root = f"external/replays/{r['id']}/r-fab"
     os.makedirs(os.path.join(ctx.root, root))
     lines = ["rlt-replay-transcript/1",
-             f"source-repository: {r['source']['repository']}",
-             f"source-commit: {r['source']['commit']}",
-             f"toolchain: {r['toolchain']['lean']}"]
-    lines += [f"dependency: {d['name']} {d['rev']}" for d in r["toolchain"]["dependencies"]]
+             "free log text: anyone can write this file",
+             f"rlt-replay: source-repository {r['source']['repository']}",
+             f"rlt-replay: source-commit {r['source']['commit']}",
+             f"rlt-replay: toolchain {r['toolchain']['lean']}"]
+    lines += [f"rlt-replay: dependency {d['name']} {d['rev']}" for d in r["toolchain"]["dependencies"]]
     regen = []
     for a in refs:
         art = [x for x in r["artifacts"] if x["id"] == a][0]
         name = "regenerated-" + os.path.basename(art["path"])
         shutil.copy(os.path.join(ctx.evroot(C), art["path"]), os.path.join(ctx.root, root, name))
-        lines.append(f"regenerated: {art['sha256']}  {name}")
+        lines.append(f"rlt-replay: regenerated {art['sha256']}  {name}")
         regen.append({"reference": a, "path": name, "sha256": art["sha256"]})
-    lines.append("exit: 0")
+    lines.append("rlt-replay: exit 0")
     tp = os.path.join(ctx.root, root, "transcript.txt")
     open(tp, "w").write("\n".join(lines) + "\n")
     r["replays"] = [{"id": "R-FAB", "evidence_root": root, "operator": "anyone",
@@ -280,6 +287,7 @@ def p_b3_fabricated_transcript(ctx):       # residual: a well-formed transcript 
     g = gate(r, "G-VPS")
     g["level"] = "reproduced"
     g["replay"] = "R-FAB"
+    g["required_tools"] = [{"name": "lake", "observed": "available"}]
     r["dimensions"]["executable_reproduction"]["status"] = "reproduced"
     return C, False
 

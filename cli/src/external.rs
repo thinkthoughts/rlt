@@ -1,25 +1,30 @@
-//! `rlt external` (RLT-EXT-001): the external verification registry.
+//! `rlt external` (RLT-EXT-001, hardened by RLT-EXT-001D): the external
+//! verification registry, record format `rlt-external/2`.
 //!
-//! An external verification record (`rlt-external/1`, under
-//! `external/records/`) describes evidence produced *outside* RLT — a Lean
-//! development, a replay script, an upstream pull request — and keeps eight
-//! evidence and authority dimensions apart (docs/RLT-EXT-001B-SPEC.md §2).
+//! An external verification record describes evidence produced *outside*
+//! RLT and keeps eight evidence and authority dimensions apart
+//! (docs/RLT-EXT-001D-SPEC.md). Policy that records may narrow but never
+//! expand lives in `external/registry.yaml`, whose SHA-256 is pinned here.
 //!
 //! Trust boundary. This module sits outside the trusted kernel and outside
-//! every native authority path:
+//! every native authority path: it never calls the kernel, never yields a
+//! `Theorem`, and nothing here is reachable from `check_inner`, the citation
+//! loop, `load_axiom_set`, `rlt deps`, `rlt explain` or `rlt compose`. It
+//! reads only regular files under `external/` (no network, no symbolic
+//! links, no `..`), hashes the bytes it reads once, and executes nothing
+//! named in a record.
 //!
-//! - it never calls the kernel, never yields a `Theorem`, and nothing here is
-//!   reachable from `check_inner`, the citation loop, `load_axiom_set`,
-//!   `rlt deps`, `rlt explain` or `rlt compose`;
-//! - it reads only regular files under `external/` (no network, no symbolic
-//!   links, no `..`), hashes the bytes it reads once, and never executes a
-//!   command named in a record;
-//! - a CONSISTENT verdict says the record is well formed, every pinned
-//!   artifact is present with the pinned SHA-256, the rechecks this module
-//!   performs agree with those artifacts, and every claimed status is backed
-//!   by evidence of the kind and level the specification requires. It never
-//!   establishes mathematical truth, authenticated execution provenance,
-//!   implementation correspondence or physical correspondence.
+//! Evidence first (RLT-EXT-001D B1): every consistency check whose evidence
+//! is pinned runs on every validation, whatever level a gate claims. A
+//! claimed level decides only how far a status may be promoted.
+//!
+//! A CONSISTENT verdict says: the record is well formed and bound to its
+//! registered source; every pinned artifact is present with its SHA-256;
+//! every check the pinned evidence permits agrees; every claimed status is
+//! backed by evidence of the kind and level the registry requires. It never
+//! establishes mathematical truth, authenticated operator identity,
+//! authenticated execution, implementation correspondence or physical
+//! correspondence.
 //!
 //! Verdict classes, most severe first: MALFORMED (exit 2), MISSING (exit 2,
 //! as in `rlt compose`), MISMATCHED (exit 3, the "stale" exit), UNSUPPORTED
@@ -33,51 +38,315 @@ use std::fmt::Write as _;
 use std::path::{Component, Path, PathBuf};
 use yaml_rust2::Yaml;
 
-pub const FORMAT: &str = "rlt-external/1";
+pub const FORMAT: &str = "rlt-external/2";
+/// Superseded formats: refused, with a pointer to the revision.
+pub const SUPERSEDED: &[&str] = &["rlt-external/1"];
 pub const RECORDS_DIR: &str = "external/records";
 pub const EVIDENCE_DIR: &str = "external/evidence";
+pub const REPLAYS_DIR: &str = "external/replays";
+pub const REGISTRY: &str = "external/registry.yaml";
+pub const REGISTRY_FORMAT: &str = "rlt-external-registry/1";
+/// SHA-256 of `external/registry.yaml`. A policy change edits both.
+pub const PINNED_EXTERNAL_REGISTRY_SHA: &str =
+    "a107b2933c60bd151f7d8a2ddef5714a09ec00f3d76b82216f3c802c27512a2f";
+pub const TRANSCRIPT_FORMAT: &str = "rlt-replay-transcript/1";
 /// The only authority an external record may hold.
 pub const AUTHORITY: &str = "external-evidence-only";
 /// Largest artifact read, in bytes.
 pub const MAX_ARTIFACT_BYTES: u64 = 8 * 1024 * 1024;
 
 // ---------------------------------------------------------------------------
-// Vocabulary (docs/RLT-EXT-001B-SPEC.md §3–§6).
+// Vocabulary. KEYSETS is the single statement of every mapping's admitted and
+// required keys; the parser uses it and cli/tests/external.rs checks the JSON
+// schema against it, path by path.
 
-pub const TOP_KEYS: &[&str] = &[
-    "format",
-    "id",
-    "title",
-    "rlt_authority",
-    "research_spec",
-    "source",
-    "evidence_root",
-    "artifacts",
-    "toolchain",
-    "declarations",
-    "gates",
-    "replays",
-    "dimensions",
-    "scope",
-    "findings",
-    "obligations",
-    "provenance",
+pub const EVIDENCE_DIMS: &[&str] = &[
+    "written_specification",
+    "formal_statement",
+    "proof_kernel_verification",
+    "executable_reproduction",
+    "implementation_correspondence",
 ];
-pub const TOP_REQUIRED: &[&str] = &[
-    "format",
-    "id",
-    "title",
-    "rlt_authority",
-    "research_spec",
-    "source",
-    "evidence_root",
-    "artifacts",
-    "gates",
-    "dimensions",
-    "scope",
-    "obligations",
-    "provenance",
+
+type KeySet = (
+    &'static str,
+    &'static [&'static str],
+    &'static [&'static str],
+);
+pub const KEYSETS: &[KeySet] = &[
+    (
+        "",
+        &[
+            "format",
+            "id",
+            "title",
+            "rlt_authority",
+            "research_spec",
+            "source",
+            "evidence_root",
+            "artifacts",
+            "toolchain",
+            "declarations",
+            "gates",
+            "replays",
+            "dimensions",
+            "scope",
+            "findings",
+            "obligations",
+            "provenance",
+        ],
+        &[
+            "format",
+            "id",
+            "title",
+            "rlt_authority",
+            "research_spec",
+            "source",
+            "evidence_root",
+            "artifacts",
+            "gates",
+            "dimensions",
+            "scope",
+            "obligations",
+            "provenance",
+        ],
+    ),
+    (
+        "research_spec",
+        &["id", "parent", "canonical_record"],
+        &["id"],
+    ),
+    (
+        "source",
+        &["repository", "commit", "branch", "baseline", "observed"],
+        &["repository", "commit", "observed"],
+    ),
+    (
+        "source.baseline",
+        &["repository", "commit"],
+        &["repository", "commit"],
+    ),
+    (
+        "source.observed",
+        &["date", "by", "method"],
+        &["date", "by", "method"],
+    ),
+    (
+        "artifacts[]",
+        &["id", "path", "sha256", "git_blob", "role", "list_base"],
+        &["id", "path", "sha256", "role"],
+    ),
+    (
+        "toolchain",
+        &[
+            "lean",
+            "toolchain_artifact",
+            "manifest_artifact",
+            "dependencies",
+        ],
+        &[],
+    ),
+    (
+        "toolchain.dependencies[]",
+        &["name", "rev"],
+        &["name", "rev"],
+    ),
+    (
+        "declarations",
+        &[
+            "axiom_policy",
+            "allowed_axioms",
+            "expected_artifact",
+            "axiom_report_artifact",
+            "statement_artifact",
+            "items",
+        ],
+        &["axiom_policy", "items"],
+    ),
+    (
+        "declarations.items[]",
+        &["name", "origin", "axioms", "statement_sha256"],
+        &["name", "origin"],
+    ),
+    (
+        "gates[]",
+        &[
+            "id",
+            "kind",
+            "result",
+            "level",
+            "independence",
+            "reported_by",
+            "date",
+            "artifacts",
+            "required_tools",
+            "replay",
+            "void_reason",
+            "summary",
+        ],
+        &["id", "kind", "result", "level", "independence", "summary"],
+    ),
+    (
+        "gates[].required_tools[]",
+        &["name", "observed"],
+        &["name", "observed"],
+    ),
+    (
+        "replays[]",
+        &[
+            "id",
+            "evidence_root",
+            "operator",
+            "operator_identity",
+            "environment",
+            "date",
+            "independence",
+            "transcript",
+            "signature",
+            "regenerated",
+        ],
+        &[
+            "id",
+            "evidence_root",
+            "operator",
+            "operator_identity",
+            "environment",
+            "date",
+            "independence",
+            "transcript",
+            "regenerated",
+        ],
+    ),
+    (
+        "replays[].transcript",
+        &["path", "sha256"],
+        &["path", "sha256"],
+    ),
+    (
+        "replays[].signature",
+        &["path", "sha256"],
+        &["path", "sha256"],
+    ),
+    (
+        "replays[].regenerated[]",
+        &["reference", "path", "sha256"],
+        &["reference", "path", "sha256"],
+    ),
+    (
+        "dimensions",
+        &[
+            "written_specification",
+            "formal_statement",
+            "proof_kernel_verification",
+            "executable_reproduction",
+            "implementation_correspondence",
+            "physical_observation",
+            "research_acceptance",
+            "upstream_contribution",
+        ],
+        &[
+            "written_specification",
+            "formal_statement",
+            "proof_kernel_verification",
+            "executable_reproduction",
+            "implementation_correspondence",
+            "physical_observation",
+            "research_acceptance",
+            "upstream_contribution",
+        ],
+    ),
+    (
+        "dimensions.written_specification",
+        &["status", "basis", "scope"],
+        &["status"],
+    ),
+    (
+        "dimensions.formal_statement",
+        &["status", "basis", "scope"],
+        &["status"],
+    ),
+    (
+        "dimensions.proof_kernel_verification",
+        &["status", "basis", "scope"],
+        &["status"],
+    ),
+    (
+        "dimensions.executable_reproduction",
+        &["status", "basis", "scope"],
+        &["status"],
+    ),
+    (
+        "dimensions.implementation_correspondence",
+        &["status", "basis", "scope"],
+        &["status"],
+    ),
+    (
+        "dimensions.physical_observation",
+        &["status", "basis", "scope"],
+        &["status"],
+    ),
+    (
+        "dimensions.research_acceptance",
+        &[
+            "status",
+            "basis",
+            "authority",
+            "date",
+            "requires",
+            "observations",
+        ],
+        &["status"],
+    ),
+    (
+        "dimensions.research_acceptance.observations[]",
+        &["state", "by", "date", "method", "basis"],
+        &["state", "by", "date", "method"],
+    ),
+    (
+        "dimensions.upstream_contribution",
+        &[
+            "status",
+            "pull_request",
+            "head_commit",
+            "observed",
+            "observations",
+        ],
+        &["status"],
+    ),
+    (
+        "dimensions.upstream_contribution.observed",
+        &["date", "by", "method"],
+        &["date", "by", "method"],
+    ),
+    (
+        "dimensions.upstream_contribution.observations[]",
+        &["state", "by", "date", "method"],
+        &["state", "by", "date", "method"],
+    ),
+    (
+        "findings[]",
+        &["id", "summary", "refs", "status"],
+        &["id", "summary", "status"],
+    ),
+    (
+        "obligations[]",
+        &["id", "summary", "refs", "status"],
+        &["id", "summary", "status"],
+    ),
+    (
+        "provenance",
+        &["authenticated", "mechanism", "note"],
+        &["authenticated", "mechanism"],
+    ),
 ];
+
+fn ks(path: &str) -> (&'static [&'static str], &'static [&'static str]) {
+    KEYSETS
+        .iter()
+        .find(|(p, _, _)| *p == path)
+        .map(|(_, a, r)| (*a, *r))
+        .unwrap_or_else(|| panic!("no keyset for {path}"))
+}
 
 pub const ARTIFACT_ROLES: &[&str] = &[
     "source",
@@ -94,7 +363,6 @@ pub const ARTIFACT_ROLES: &[&str] = &[
     "measurement",
     "other",
 ];
-
 pub const GATE_KINDS: &[&str] = &[
     "specification",
     "source-identity",
@@ -111,7 +379,7 @@ pub const GATE_KINDS: &[&str] = &[
     "physical-measurement",
     "review",
 ];
-/// Gate kinds this module can recheck offline from committed artifacts.
+/// Gate kinds whose result this module re-derives from pinned evidence.
 pub const RECHECKABLE: &[&str] = &[
     "source-identity",
     "toolchain-pins",
@@ -122,33 +390,17 @@ pub const RECHECKABLE: &[&str] = &[
 pub const RESULTS: &[&str] = &["pass", "fail", "void", "not-run"];
 /// Evidence levels, weakest first.
 pub const LEVELS: &[&str] = &["reported", "committed", "rechecked", "reproduced"];
-pub const INDEPENDENCE: &[&str] = &["author", "independent"];
-pub const TOOL_OBSERVATIONS: &[&str] = &["available", "unavailable", "unrecorded"];
-
-/// The eight dimensions, in report order, with the gate kinds that may serve
-/// as basis for an evidence dimension (`None` for the authority dimensions).
-pub const DIMENSIONS: &[(&str, Option<&[&str]>)] = &[
-    ("written_specification", Some(&["specification"])),
-    (
-        "formal_statement",
-        Some(&["statement-record", "declaration-set"]),
-    ),
-    (
-        "proof_kernel_verification",
-        Some(&["build", "replay", "axiom-policy", "reference-comparison"]),
-    ),
-    (
-        "executable_reproduction",
-        Some(&["replay", "reference-comparison"]),
-    ),
-    (
-        "implementation_correspondence",
-        Some(&["implementation-correspondence"]),
-    ),
-    ("physical_observation", None),
-    ("research_acceptance", None),
-    ("upstream_contribution", None),
+/// Who produced a gate's result: the author; an operator who asserts
+/// independence; this registry itself (only for `rechecked`).
+/// `established-independent` is reserved: no mechanism establishes it yet.
+pub const INDEPENDENCE: &[&str] = &[
+    "author",
+    "asserted-independent",
+    "registry",
+    "established-independent",
 ];
+pub const OPERATOR_IDENTITY: &[&str] = &["asserted", "authenticated"];
+pub const TOOL_OBSERVATIONS: &[&str] = &["available", "unavailable", "unrecorded"];
 pub const EVIDENCE_STATUS: &[&str] = &[
     "not-claimed",
     "reported",
@@ -158,18 +410,15 @@ pub const EVIDENCE_STATUS: &[&str] = &[
 ];
 pub const PHYSICAL_STATUS: &[&str] = &["not-claimed", "unestablished", "evidence-submitted"];
 pub const RESEARCH_STATUS: &[&str] = &["pending", "accepted", "rejected"];
-pub const UPSTREAM_STATUS: &[&str] = &[
-    "not-submitted",
-    "submitted",
-    "accepted",
-    "merged",
-    "declined",
-    "withdrawn",
-];
+pub const RESEARCH_OBSERVATION: &[&str] = &["accepted", "rejected", "pending"];
+/// Recordable upstream statuses: the record's author controls each of them.
+pub const UPSTREAM_STATUS: &[&str] = &["not-submitted", "submitted", "withdrawn"];
+/// Maintainer actions: recorded only as reported observations until a
+/// provenance mechanism exists.
+pub const UPSTREAM_MAINTAINER_STATES: &[&str] = &["accepted", "merged", "declined"];
+pub const UPSTREAM_OBSERVATION: &[&str] = &["open", "accepted", "merged", "declined", "closed"];
 pub const ACCEPTANCE_REQUIREMENTS: &[&str] = &["independent-replay", "rlt-review"];
-/// Status words that assert an establishment judgment. In a record they are
-/// refused as UNSUPPORTED (not MALFORMED): the record makes a claim that this
-/// registry has no evidence path for.
+/// Establishment words: UNSUPPORTED (not MALFORMED) in any status field.
 pub const PROMOTION_WORDS: &[&str] = &[
     "supported",
     "validated",
@@ -216,11 +465,11 @@ impl Class {
     }
     pub fn meaning(self) -> &'static str {
         match self {
-            Class::Consistent => "record well formed; every pinned artifact present with its SHA-256; every recheck agrees; every claimed status backed at the level claimed. Mathematical truth, authenticated provenance, implementation and physical correspondence are not established by this verdict",
-            Class::Unsupported => "a claimed status, level or promotion lacks the evidence this registry requires for it",
-            Class::Mismatched => "evidence present but differs from what the record pins, or a recheck disagrees",
+            Class::Consistent => "record well formed and bound to its registered source; every pinned artifact present with its SHA-256; every check the pinned evidence permits agrees; every claimed status backed at the level claimed. Mathematical truth, authenticated operator identity and execution, implementation and physical correspondence are not established by this verdict",
+            Class::Unsupported => "a claimed status, level or promotion lacks the evidence or registry authorization it requires",
+            Class::Mismatched => "evidence present but differs from what the record pins or binds, or a check disagrees",
             Class::Missing => "pinned evidence is absent",
-            Class::Malformed => "the record or a path in it is invalid",
+            Class::Malformed => "the record, the registry or a path is invalid",
         }
     }
 }
@@ -230,6 +479,153 @@ pub struct Finding {
     pub class: Class,
     pub at: String,
     pub message: String,
+}
+
+// ---------------------------------------------------------------------------
+// The registry.
+
+#[derive(Clone, Debug, Default)]
+pub struct Registry {
+    pub always_refused: Vec<String>,
+    pub axiom_policies: Vec<(String, Vec<String>)>,
+    pub acceptance: Vec<(String, Vec<String>)>,
+    /// (slug, repository, upstream)
+    pub sources: Vec<(String, String, String)>,
+    /// (kind, tools, min_tools)
+    pub tools: Vec<(String, Vec<String>, usize)>,
+    pub roles: Vec<(String, Vec<String>)>,
+}
+
+impl Registry {
+    fn roles_for(&self, kind: &str) -> Option<&[String]> {
+        self.roles
+            .iter()
+            .find(|(k, _)| k == kind)
+            .map(|(_, r)| r.as_slice())
+    }
+}
+
+/// Load `external/registry.yaml`, refusing it unless its bytes hash to the pin.
+pub fn load_registry(root: &Path) -> Result<Registry, (Class, String)> {
+    let path = evidence_file(root, REGISTRY)?;
+    let bytes = std::fs::read(&path).map_err(|e| (Class::Missing, format!("{REGISTRY}: {e}")))?;
+    let h = sha256_hex(&bytes);
+    if h != PINNED_EXTERNAL_REGISTRY_SHA {
+        return Err((
+            Class::Malformed,
+            format!("{REGISTRY} has SHA-256 {h}; the binary pins {PINNED_EXTERNAL_REGISTRY_SHA}. Registry policy changes need a reviewed update of the pin"),
+        ));
+    }
+    let y = load_yaml(&path).map_err(|e| (Class::Malformed, e))?;
+    parse_registry(&y).map_err(|e| (Class::Malformed, format!("{REGISTRY}: {e}")))
+}
+
+fn parse_registry(y: &Yaml) -> R<Registry> {
+    let c = "registry";
+    keyset_with(
+        y,
+        c,
+        &[
+            "format",
+            "always_refused_axioms",
+            "axiom_policies",
+            "acceptance_policies",
+            "sources",
+            "tool_requirements",
+            "gate_roles",
+        ],
+        &[
+            "format",
+            "always_refused_axioms",
+            "axiom_policies",
+            "acceptance_policies",
+            "sources",
+            "tool_requirements",
+            "gate_roles",
+        ],
+    )?;
+    if req_s(y, "format", c)? != REGISTRY_FORMAT {
+        return Err(format!("format is not `{REGISTRY_FORMAT}`"));
+    }
+    let mut r = Registry {
+        always_refused: strs(y, "always_refused_axioms", c)?,
+        ..Default::default()
+    };
+    for p in seq(y, "axiom_policies", c)? {
+        keyset_with(p, "axiom_policies[]", &["id", "axioms"], &["id", "axioms"])?;
+        let ax = strs(p, "axioms", "axiom_policies[]")?;
+        if ax.iter().any(|a| r.always_refused.contains(a)) {
+            return Err("an axiom policy admits an always-refused axiom".into());
+        }
+        r.axiom_policies
+            .push((req_s(p, "id", "axiom_policies[]")?, ax));
+    }
+    for p in seq(y, "acceptance_policies", c)? {
+        keyset_with(
+            p,
+            "acceptance_policies[]",
+            &["authority", "requires"],
+            &["authority", "requires"],
+        )?;
+        let q = strs(p, "requires", "acceptance_policies[]")?;
+        for x in &q {
+            one_of(
+                x,
+                ACCEPTANCE_REQUIREMENTS,
+                "requirement",
+                "acceptance_policies[]",
+            )?;
+        }
+        r.acceptance
+            .push((req_s(p, "authority", "acceptance_policies[]")?, q));
+    }
+    for p in seq(y, "sources", c)? {
+        keyset_with(
+            p,
+            "sources[]",
+            &["slug", "repository", "upstream"],
+            &["slug", "repository", "upstream"],
+        )?;
+        r.sources.push((
+            plain_id(&req_s(p, "slug", "sources[]")?, "slug", "sources[]")?,
+            req_s(p, "repository", "sources[]")?,
+            req_s(p, "upstream", "sources[]")?,
+        ));
+    }
+    for p in seq(y, "tool_requirements", c)? {
+        keyset_with(
+            p,
+            "tool_requirements[]",
+            &["kind", "tools", "min_tools"],
+            &["kind", "tools", "min_tools"],
+        )?;
+        let k = req_s(p, "kind", "tool_requirements[]")?;
+        one_of(&k, GATE_KINDS, "kind", "tool_requirements[]")?;
+        let n = match &p["min_tools"] {
+            Yaml::Integer(n) if *n >= 0 => *n as usize,
+            _ => {
+                return Err("tool_requirements[]: min_tools must be a non-negative integer".into())
+            }
+        };
+        r.tools
+            .push((k, strs(p, "tools", "tool_requirements[]")?, n));
+    }
+    for p in seq(y, "gate_roles", c)? {
+        keyset_with(p, "gate_roles[]", &["kind", "roles"], &["kind", "roles"])?;
+        let k = req_s(p, "kind", "gate_roles[]")?;
+        one_of(&k, GATE_KINDS, "kind", "gate_roles[]")?;
+        let roles = strs(p, "roles", "gate_roles[]")?;
+        for x in &roles {
+            one_of(x, ARTIFACT_ROLES, "role", "gate_roles[]")?;
+        }
+        r.roles.push((k, roles));
+    }
+    for k in GATE_KINDS {
+        if r.roles_for(k).is_none() {
+            return Err(format!("gate_roles: kind `{k}` has no role list"));
+        }
+    }
+    Ok(r)
 }
 
 // ---------------------------------------------------------------------------
@@ -255,7 +651,8 @@ pub struct Decl {
 
 #[derive(Clone, Debug, Default)]
 pub struct Decls {
-    pub allowed_axioms: Vec<String>,
+    pub axiom_policy: String,
+    pub allowed_axioms: Option<Vec<String>>,
     pub expected_artifact: Option<String>,
     pub axiom_report_artifact: Option<String>,
     pub statement_artifact: Option<String>,
@@ -287,30 +684,24 @@ pub struct Gate {
 }
 
 #[derive(Clone, Debug, Default)]
-pub struct Replay {
-    pub id: String,
-    pub operator: String,
-    pub environment: String,
-    pub date: String,
-    pub independence: String,
-    pub transcript: String,
-    pub regenerated: Vec<(String, String)>,
+pub struct Pinned {
+    pub path: String,
+    pub sha256: String,
 }
 
 #[derive(Clone, Debug, Default)]
-pub struct Dim {
-    pub status: String,
-    pub basis: Vec<String>,
-    pub scope: Option<String>,
-    // research_acceptance
-    pub authority: Option<String>,
-    pub date: Option<String>,
-    pub requires: Vec<String>,
-    // upstream_contribution
-    pub pull_request: Option<String>,
-    pub head_commit: Option<String>,
-    pub observed: Option<Observed>,
-    pub maintainer_decision: Option<(String, String, String)>,
+pub struct Replay {
+    pub id: String,
+    pub evidence_root: String,
+    pub operator: String,
+    pub operator_identity: String,
+    pub environment: String,
+    pub date: String,
+    pub independence: String,
+    pub transcript: Pinned,
+    pub signature: Option<Pinned>,
+    /// (reference artifact id, stored regenerated file)
+    pub regenerated: Vec<(String, Pinned)>,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -318,6 +709,29 @@ pub struct Observed {
     pub date: String,
     pub by: String,
     pub method: String,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Observation {
+    pub state: String,
+    pub by: String,
+    pub date: String,
+    pub method: String,
+    pub basis: Vec<String>,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Dim {
+    pub status: String,
+    pub basis: Vec<String>,
+    pub scope: Option<String>,
+    pub authority: Option<String>,
+    pub date: Option<String>,
+    pub requires: Option<Vec<String>>,
+    pub pull_request: Option<String>,
+    pub head_commit: Option<String>,
+    pub observed: Option<Observed>,
+    pub observations: Vec<Observation>,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -356,13 +770,30 @@ pub struct Record {
     pub provenance_note: Option<String>,
 }
 
+impl Record {
+    pub fn dim(&self, name: &str) -> &Dim {
+        &self
+            .dimensions
+            .iter()
+            .find(|(n, _)| n == name)
+            .expect("all dimensions parsed")
+            .1
+    }
+    fn gate(&self, id: &str) -> Option<&Gate> {
+        self.gates.iter().find(|g| g.id == id)
+    }
+    fn artifact(&self, id: &str) -> Option<&Artifact> {
+        self.artifacts.iter().find(|a| a.id == id)
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Strict YAML access. Unknown keys, wrong types and control or invisible
-// characters are MALFORMED.
+// characters are MALFORMED. Duplicate keys are refused by the loader.
 
 type R<T> = Result<T, String>;
 
-fn keyset<'a>(
+fn keyset_with<'a>(
     y: &'a Yaml,
     ctx: &str,
     allowed: &[&str],
@@ -376,7 +807,7 @@ fn keyset<'a>(
             Yaml::String(s) if allowed.contains(&s.as_str()) => {}
             Yaml::String(s) => {
                 return Err(format!(
-                    "{ctx}: unknown field `{}` (rlt-external/1 admits: {})",
+                    "{ctx}: unknown field `{}` (admitted: {})",
                     s.escape_debug(),
                     allowed.join(", ")
                 ))
@@ -390,6 +821,11 @@ fn keyset<'a>(
         }
     }
     Ok(h)
+}
+
+fn keyset<'a>(y: &'a Yaml, path: &str, ctx: &str) -> R<&'a yaml_rust2::yaml::Hash> {
+    let (a, r) = ks(path);
+    keyset_with(y, ctx, a, r)
 }
 
 fn opt_s(y: &Yaml, key: &str, ctx: &str) -> R<Option<String>> {
@@ -438,6 +874,10 @@ fn seq<'a>(y: &'a Yaml, key: &str, ctx: &str) -> R<&'a [Yaml]> {
     }
 }
 
+fn present(y: &Yaml, key: &str) -> bool {
+    !matches!(y[key], Yaml::BadValue | Yaml::Null)
+}
+
 fn one_of(v: &str, allowed: &[&str], what: &str, ctx: &str) -> R<()> {
     if allowed.contains(&v) {
         Ok(())
@@ -456,7 +896,7 @@ pub fn is_hex(v: &str, n: usize) -> bool {
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
-fn date(v: &str) -> bool {
+pub fn is_date(v: &str) -> bool {
     let b = v.as_bytes();
     b.len() == 10
         && b[4] == b'-'
@@ -466,18 +906,43 @@ fn date(v: &str) -> bool {
             .all(|(i, c)| i == 4 || i == 7 || c.is_ascii_digit())
 }
 
+fn req_date(y: &Yaml, key: &str, ctx: &str) -> R<String> {
+    let d = req_s(y, key, ctx)?;
+    if !is_date(&d) {
+        return Err(format!("{ctx}: {key} `{d}` must be YYYY-MM-DD"));
+    }
+    Ok(d)
+}
+
 fn https(v: &str) -> bool {
     v.starts_with("https://") && v.len() > 8 && !v.chars().any(|c| c.is_whitespace())
 }
 
-fn observed(y: &Yaml, ctx: &str) -> R<Observed> {
-    keyset(y, ctx, &["date", "by", "method"], &["date", "by", "method"])?;
-    let d = req_s(y, "date", ctx)?;
-    if !date(&d) {
-        return Err(format!("{ctx}: date `{d}` must be YYYY-MM-DD"));
-    }
+/// Repository identity: scheme and host as given, owner/name compared
+/// case-insensitively (GitHub semantics), `.git` and trailing `/` ignored.
+pub fn same_repository(a: &str, b: &str) -> bool {
+    let n = |s: &str| {
+        s.trim_end_matches('/')
+            .trim_end_matches(".git")
+            .to_ascii_lowercase()
+    };
+    n(a) == n(b)
+}
+
+/// Gate ids: ASCII letters, digits, `.`, `_`, `-`; letter or digit at both ends.
+pub fn is_gate_id(v: &str) -> bool {
+    let b = v.as_bytes();
+    !b.is_empty()
+        && b.iter()
+            .all(|c| c.is_ascii_alphanumeric() || b"._-".contains(c))
+        && b[0].is_ascii_alphanumeric()
+        && b[b.len() - 1].is_ascii_alphanumeric()
+}
+
+fn observed(y: &Yaml, path: &str, ctx: &str) -> R<Observed> {
+    keyset(y, path, ctx)?;
     Ok(Observed {
-        date: d,
+        date: req_date(y, "date", ctx)?,
         by: req_s(y, "by", ctx)?,
         method: req_s(y, "method", ctx)?,
     })
@@ -494,12 +959,39 @@ pub fn plain_rel(p: &str) -> bool {
             .all(|c| matches!(c, Component::Normal(_)))
 }
 
+fn pinned(y: &Yaml, path: &str, ctx: &str) -> R<Pinned> {
+    keyset(y, path, ctx)?;
+    let p = Pinned {
+        path: req_s(y, "path", ctx)?,
+        sha256: req_s(y, "sha256", ctx)?,
+    };
+    if !plain_rel(&p.path) {
+        return Err(format!("{ctx}: path must use plain components"));
+    }
+    if !is_hex(&p.sha256, 64) {
+        return Err(format!(
+            "{ctx}: sha256 must be 64 lower-case hexadecimal characters"
+        ));
+    }
+    Ok(p)
+}
+
 // ---------------------------------------------------------------------------
 // Parsing a record (MALFORMED on any error).
 
 pub fn parse_record(y: &Yaml) -> R<Record> {
     let ctx = "record";
-    keyset(y, ctx, TOP_KEYS, TOP_REQUIRED)?;
+    let Yaml::Hash(_) = y else {
+        return Err("record: expected a mapping".into());
+    };
+    if let Some(f) = opt_s(y, "format", ctx)? {
+        if SUPERSEDED.contains(&f.as_str()) {
+            return Err(format!(
+                "record: format `{f}` is superseded by `{FORMAT}` (RLT-EXT-001D); see docs/RLT-EXT-001D-SPEC.md"
+            ));
+        }
+    }
+    keyset(y, "", ctx)?;
     let format = req_s(y, "format", ctx)?;
     if format != FORMAT {
         return Err(format!("record: format `{format}` is not `{FORMAT}`"));
@@ -512,12 +1004,7 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
     };
 
     let rs = &y["research_spec"];
-    keyset(
-        rs,
-        "research_spec",
-        &["id", "parent", "canonical_record"],
-        &["id"],
-    )?;
+    keyset(rs, "research_spec", "research_spec")?;
     r.spec_id = req_s(rs, "id", "research_spec")?;
     r.spec_parent = opt_s(rs, "parent", "research_spec")?;
     r.canonical_record = opt_s(rs, "canonical_record", "research_spec")?;
@@ -530,12 +1017,7 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
     }
 
     let s = &y["source"];
-    keyset(
-        s,
-        "source",
-        &["repository", "commit", "branch", "baseline", "observed"],
-        &["repository", "commit", "observed"],
-    )?;
+    keyset(s, "source", "source")?;
     r.repository = req_s(s, "repository", "source")?;
     if !https(&r.repository) {
         return Err("source: repository must be an https URL".into());
@@ -548,14 +1030,9 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
         ));
     }
     r.branch = opt_s(s, "branch", "source")?;
-    if !matches!(s["baseline"], Yaml::BadValue | Yaml::Null) {
+    if present(s, "baseline") {
         let b = &s["baseline"];
-        keyset(
-            b,
-            "source.baseline",
-            &["repository", "commit"],
-            &["repository", "commit"],
-        )?;
+        keyset(b, "source.baseline", "source.baseline")?;
         let (br, bc) = (
             req_s(b, "repository", "source.baseline")?,
             req_s(b, "commit", "source.baseline")?,
@@ -567,7 +1044,7 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
         }
         r.baseline = Some((br, bc));
     }
-    r.source_observed = observed(&s["observed"], "source.observed")?;
+    r.source_observed = observed(&s["observed"], "source.observed", "source.observed")?;
 
     r.evidence_root = req_s(y, "evidence_root", ctx)?;
     if !plain_rel(&r.evidence_root) {
@@ -580,12 +1057,7 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
     let mut ids = BTreeSet::new();
     for (i, a) in seq(y, "artifacts", ctx)?.iter().enumerate() {
         let c = format!("artifacts[{i}]");
-        keyset(
-            a,
-            &c,
-            &["id", "path", "sha256", "git_blob", "role", "list_base"],
-            &["id", "path", "sha256", "role"],
-        )?;
+        keyset(a, "artifacts[]", &c)?;
         let art = Artifact {
             id: plain_id(&req_s(a, "id", &c)?, "artifact id", &c)?,
             path: req_s(a, "path", &c)?,
@@ -634,20 +1106,10 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
         }
     };
 
-    if !matches!(y["toolchain"], Yaml::BadValue | Yaml::Null) {
+    if present(y, "toolchain") {
         let t = &y["toolchain"];
         let c = "toolchain";
-        keyset(
-            t,
-            c,
-            &[
-                "lean",
-                "toolchain_artifact",
-                "manifest_artifact",
-                "dependencies",
-            ],
-            &[],
-        )?;
+        keyset(t, "toolchain", c)?;
         let mut tc = Toolchain {
             lean: opt_s(t, "lean", c)?,
             toolchain_artifact: opt_s(t, "toolchain_artifact", c)?,
@@ -663,7 +1125,7 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
         let mut seen = BTreeSet::new();
         for (i, d) in seq(t, "dependencies", c)?.iter().enumerate() {
             let dc = format!("toolchain.dependencies[{i}]");
-            keyset(d, &dc, &["name", "rev"], &["name", "rev"])?;
+            keyset(d, "toolchain.dependencies[]", &dc)?;
             let (n, rev) = (req_s(d, "name", &dc)?, req_s(d, "rev", &dc)?);
             if !is_hex(&rev, 40) {
                 return Err(format!("{dc}: rev must be a full SHA-1"));
@@ -676,23 +1138,17 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
         r.toolchain = Some(tc);
     }
 
-    if !matches!(y["declarations"], Yaml::BadValue | Yaml::Null) {
+    if present(y, "declarations") {
         let d = &y["declarations"];
         let c = "declarations";
-        keyset(
-            d,
-            c,
-            &[
-                "allowed_axioms",
-                "expected_artifact",
-                "axiom_report_artifact",
-                "statement_artifact",
-                "items",
-            ],
-            &["allowed_axioms", "items"],
-        )?;
+        keyset(d, "declarations", c)?;
         let mut ds = Decls {
-            allowed_axioms: strs(d, "allowed_axioms", c)?,
+            axiom_policy: req_s(d, "axiom_policy", c)?,
+            allowed_axioms: if present(d, "allowed_axioms") {
+                Some(strs(d, "allowed_axioms", c)?)
+            } else {
+                None
+            },
             expected_artifact: opt_s(d, "expected_artifact", c)?,
             axiom_report_artifact: opt_s(d, "axiom_report_artifact", c)?,
             statement_artifact: opt_s(d, "statement_artifact", c)?,
@@ -711,12 +1167,7 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
         let mut names = BTreeSet::new();
         for (i, it) in seq(d, "items", c)?.iter().enumerate() {
             let ic = format!("declarations.items[{i}]");
-            keyset(
-                it,
-                &ic,
-                &["name", "origin", "axioms", "statement_sha256"],
-                &["name", "origin"],
-            )?;
+            keyset(it, "declarations.items[]", &ic)?;
             let name = req_s(it, "name", &ic)?;
             if name.chars().any(char::is_whitespace) {
                 return Err(format!(
@@ -725,9 +1176,10 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
             }
             let origin = req_s(it, "origin", &ic)?;
             one_of(&origin, &["research", "upstream", "test"], "origin", &ic)?;
-            let axioms = match &it["axioms"] {
-                Yaml::BadValue | Yaml::Null => None,
-                _ => Some(strs(it, "axioms", &ic)?),
+            let axioms = if present(it, "axioms") {
+                Some(strs(it, "axioms", &ic)?)
+            } else {
+                None
             };
             let st = opt_s(it, "statement_sha256", &ic)?;
             if let Some(h) = &st {
@@ -753,25 +1205,7 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
     let mut gate_ids = BTreeSet::new();
     for (i, g) in seq(y, "gates", ctx)?.iter().enumerate() {
         let c = format!("gates[{i}]");
-        keyset(
-            g,
-            &c,
-            &[
-                "id",
-                "kind",
-                "result",
-                "level",
-                "independence",
-                "reported_by",
-                "date",
-                "artifacts",
-                "required_tools",
-                "replay",
-                "void_reason",
-                "summary",
-            ],
-            &["id", "kind", "result", "level", "independence", "summary"],
-        )?;
+        keyset(g, "gates[]", &c)?;
         let mut gate = Gate {
             id: req_s(g, "id", &c)?,
             kind: req_s(g, "kind", &c)?,
@@ -786,24 +1220,33 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
             void_reason: opt_s(g, "void_reason", &c)?,
             summary: req_s(g, "summary", &c)?,
         };
-        plain_id(&gate.id.to_ascii_lowercase(), "gate id", &c)?;
+        if !is_gate_id(&gate.id) {
+            return Err(format!(
+                "{c}: gate id `{}` uses ASCII letters, digits, `.`, `_` and `-`, with a letter or digit at each end",
+                gate.id.escape_debug()
+            ));
+        }
         one_of(&gate.kind, GATE_KINDS, "kind", &c)?;
         one_of(&gate.result, RESULTS, "result", &c)?;
         one_of(&gate.level, LEVELS, "level", &c)?;
         one_of(&gate.independence, INDEPENDENCE, "independence", &c)?;
         if let Some(d) = &gate.date {
-            if !date(d) {
+            if !is_date(d) {
                 return Err(format!("{c}: date must be YYYY-MM-DD"));
             }
         }
         for a in &gate.artifacts {
             art_ref(a, &c)?;
         }
+        let mut tools = BTreeSet::new();
         for (j, t) in seq(g, "required_tools", &c)?.iter().enumerate() {
             let tc = format!("{c}.required_tools[{j}]");
-            keyset(t, &tc, &["name", "observed"], &["name", "observed"])?;
+            keyset(t, "gates[].required_tools[]", &tc)?;
             let (n, o) = (req_s(t, "name", &tc)?, req_s(t, "observed", &tc)?);
             one_of(&o, TOOL_OBSERVATIONS, "observed", &tc)?;
+            if !tools.insert(n.clone()) {
+                return Err(format!("{tc}: tool `{n}` declared twice"));
+            }
             gate.required_tools.push((n, o));
         }
         if !gate_ids.insert(gate.id.clone()) {
@@ -815,50 +1258,67 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
     let mut replay_ids = BTreeSet::new();
     for (i, p) in seq(y, "replays", ctx)?.iter().enumerate() {
         let c = format!("replays[{i}]");
-        keyset(
-            p,
-            &c,
-            &[
-                "id",
-                "operator",
-                "environment",
-                "date",
-                "independence",
-                "transcript",
-                "regenerated",
-            ],
-            &[
-                "id",
-                "operator",
-                "environment",
-                "date",
-                "independence",
-                "transcript",
-                "regenerated",
-            ],
-        )?;
+        keyset(p, "replays[]", &c)?;
         let mut rp = Replay {
             id: req_s(p, "id", &c)?,
+            evidence_root: req_s(p, "evidence_root", &c)?,
             operator: req_s(p, "operator", &c)?,
+            operator_identity: req_s(p, "operator_identity", &c)?,
             environment: req_s(p, "environment", &c)?,
-            date: req_s(p, "date", &c)?,
+            date: req_date(p, "date", &c)?,
             independence: req_s(p, "independence", &c)?,
-            transcript: art_ref(&req_s(p, "transcript", &c)?, &c)?,
+            transcript: pinned(
+                &p["transcript"],
+                "replays[].transcript",
+                &format!("{c}.transcript"),
+            )?,
+            signature: None,
             regenerated: vec![],
         };
-        if !date(&rp.date) {
-            return Err(format!("{c}: date must be YYYY-MM-DD"));
+        if !is_gate_id(&rp.id) {
+            return Err(format!(
+                "{c}: replay id uses ASCII letters, digits, `.`, `_` and `-`"
+            ));
         }
+        if !plain_rel(&rp.evidence_root) {
+            return Err(format!("{c}: evidence_root must use plain components"));
+        }
+        one_of(
+            &rp.operator_identity,
+            OPERATOR_IDENTITY,
+            "operator_identity",
+            &c,
+        )?;
         one_of(&rp.independence, INDEPENDENCE, "independence", &c)?;
+        if present(p, "signature") {
+            rp.signature = Some(pinned(
+                &p["signature"],
+                "replays[].signature",
+                &format!("{c}.signature"),
+            )?);
+        }
+        let mut paths = BTreeSet::new();
+        paths.insert(rp.transcript.path.clone());
         for (j, g) in seq(p, "regenerated", &c)?.iter().enumerate() {
             let gc = format!("{c}.regenerated[{j}]");
-            keyset(g, &gc, &["artifact", "sha256"], &["artifact", "sha256"])?;
-            let a = art_ref(&req_s(g, "artifact", &gc)?, &gc)?;
-            let h = req_s(g, "sha256", &gc)?;
-            if !is_hex(&h, 64) {
-                return Err(format!("{gc}: sha256 must be a SHA-256"));
+            keyset(g, "replays[].regenerated[]", &gc)?;
+            let reference = art_ref(&req_s(g, "reference", &gc)?, &gc)?;
+            let pin = Pinned {
+                path: req_s(g, "path", &gc)?,
+                sha256: req_s(g, "sha256", &gc)?,
+            };
+            if !plain_rel(&pin.path) || !is_hex(&pin.sha256, 64) {
+                return Err(format!(
+                    "{gc}: path must use plain components and sha256 be a SHA-256"
+                ));
             }
-            rp.regenerated.push((a, h));
+            if !paths.insert(pin.path.clone()) {
+                return Err(format!(
+                    "{gc}: path `{}` used twice in this replay",
+                    pin.path
+                ));
+            }
+            rp.regenerated.push((reference, pin));
         }
         if !replay_ids.insert(rp.id.clone()) {
             return Err(format!("{c}: duplicate replay id `{}`", rp.id));
@@ -874,32 +1334,16 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
     }
 
     let dm = &y["dimensions"];
-    let names: Vec<&str> = DIMENSIONS.iter().map(|(n, _)| *n).collect();
-    keyset(dm, "dimensions", &names, &names)?;
-    for (name, _) in DIMENSIONS {
+    keyset(dm, "dimensions", "dimensions")?;
+    let (dim_names, _) = ks("dimensions");
+    for name in dim_names {
         let c = format!("dimensions.{name}");
         let d = &dm[*name];
-        let allowed: &[&str] = match *name {
-            "research_acceptance" => &["status", "basis", "authority", "date", "requires"],
-            "upstream_contribution" => &[
-                "status",
-                "basis",
-                "pull_request",
-                "head_commit",
-                "observed",
-                "maintainer_decision",
-            ],
-            _ => &["status", "basis", "scope"],
-        };
-        keyset(d, &c, allowed, &["status"])?;
+        keyset(d, &c, &c)?;
         let mut dim = Dim {
             status: req_s(d, "status", &c)?,
             basis: strs(d, "basis", &c)?,
-            scope: if allowed.contains(&"scope") {
-                opt_s(d, "scope", &c)?
-            } else {
-                None
-            },
+            scope: opt_s(d, "scope", &c)?,
             ..Default::default()
         };
         for b in &dim.basis {
@@ -911,13 +1355,16 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
             dim.authority = opt_s(d, "authority", &c)?;
             dim.date = opt_s(d, "date", &c)?;
             if let Some(x) = &dim.date {
-                if !date(x) {
+                if !is_date(x) {
                     return Err(format!("{c}: date must be YYYY-MM-DD"));
                 }
             }
-            dim.requires = strs(d, "requires", &c)?;
-            for q in &dim.requires {
-                one_of(q, ACCEPTANCE_REQUIREMENTS, "requirement", &c)?;
+            if present(d, "requires") {
+                let q = strs(d, "requires", &c)?;
+                for x in &q {
+                    one_of(x, ACCEPTANCE_REQUIREMENTS, "requirement", &c)?;
+                }
+                dim.requires = Some(q);
             }
         }
         if *name == "upstream_contribution" {
@@ -933,23 +1380,35 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
                     return Err(format!("{c}: head_commit must be a full SHA-1"));
                 }
             }
-            if !matches!(d["observed"], Yaml::BadValue | Yaml::Null) {
-                dim.observed = Some(observed(&d["observed"], &format!("{c}.observed"))?);
+            if present(d, "observed") {
+                let oc = format!("{c}.observed");
+                dim.observed = Some(observed(&d["observed"], &oc, &oc)?);
             }
-            if !matches!(d["maintainer_decision"], Yaml::BadValue | Yaml::Null) {
-                let m = &d["maintainer_decision"];
-                let mc = format!("{c}.maintainer_decision");
-                keyset(
-                    m,
-                    &mc,
-                    &["actor", "date", "artifact"],
-                    &["actor", "date", "artifact"],
-                )?;
-                dim.maintainer_decision = Some((
-                    req_s(m, "actor", &mc)?,
-                    req_s(m, "date", &mc)?,
-                    art_ref(&req_s(m, "artifact", &mc)?, &mc)?,
-                ));
+        }
+        if *name == "research_acceptance" || *name == "upstream_contribution" {
+            let op = format!("{c}.observations[]");
+            let states = if *name == "research_acceptance" {
+                RESEARCH_OBSERVATION
+            } else {
+                UPSTREAM_OBSERVATION
+            };
+            for (j, o) in seq(d, "observations", &c)?.iter().enumerate() {
+                let oc = format!("{c}.observations[{j}]");
+                keyset(o, &op, &oc)?;
+                let ob = Observation {
+                    state: req_s(o, "state", &oc)?,
+                    by: req_s(o, "by", &oc)?,
+                    date: req_date(o, "date", &oc)?,
+                    method: req_s(o, "method", &oc)?,
+                    basis: strs(o, "basis", &oc)?,
+                };
+                one_of(&ob.state, states, "state", &oc)?;
+                for b in &ob.basis {
+                    if !gate_ids.contains(b) {
+                        return Err(format!("{oc}: basis names unknown gate `{b}`"));
+                    }
+                }
+                dim.observations.push(ob);
             }
         }
         r.dimensions.push((name.to_string(), dim));
@@ -959,17 +1418,12 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
     if r.scope.is_empty() {
         return Err("record: scope must state at least one scope line".into());
     }
-    let dim_names: BTreeSet<&str> = names.iter().copied().collect();
+    let dim_set: BTreeSet<&str> = dim_names.iter().copied().collect();
     let items = |key: &str, statuses: &[&str]| -> R<Vec<Item>> {
         let mut out: Vec<Item> = vec![];
         for (i, f) in seq(y, key, ctx)?.iter().enumerate() {
             let c = format!("{key}[{i}]");
-            keyset(
-                f,
-                &c,
-                &["id", "summary", "refs", "status"],
-                &["id", "summary", "status"],
-            )?;
+            keyset(f, &format!("{key}[]"), &c)?;
             let it = Item {
                 id: req_s(f, "id", &c)?,
                 summary: req_s(f, "summary", &c)?,
@@ -978,7 +1432,7 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
             };
             one_of(&it.status, statuses, "status", &c)?;
             for x in &it.refs {
-                if !gate_ids.contains(x) && !dim_names.contains(x.as_str()) {
+                if !gate_ids.contains(x) && !dim_set.contains(x.as_str()) {
                     return Err(format!("{c}: ref `{x}` names no gate or dimension"));
                 }
             }
@@ -993,12 +1447,7 @@ pub fn parse_record(y: &Yaml) -> R<Record> {
     r.obligations = items("obligations", &["open", "discharged"])?;
 
     let p = &y["provenance"];
-    keyset(
-        p,
-        "provenance",
-        &["authenticated", "mechanism", "note"],
-        &["authenticated", "mechanism"],
-    )?;
+    keyset(p, "provenance", "provenance")?;
     r.authenticated = match &p["authenticated"] {
         Yaml::Boolean(b) => *b,
         _ => return Err("provenance: authenticated must be true or false".into()),
@@ -1042,8 +1491,11 @@ pub fn parse_decl_list(text: &str) -> Vec<String> {
 }
 
 /// Lean `#print axioms` output: entries `'NAME' depends on axioms: [A, B]`
-/// (the list may wrap) or `'NAME' does not depend on any axioms`.
+/// (the list may wrap) or `'NAME' does not depend on any axioms`. Names may
+/// themselves contain `'` (Lean primes).
 pub fn parse_axiom_report(text: &str) -> R<Vec<(String, Vec<String>)>> {
+    const DEP: &str = "' depends on axioms: [";
+    const NONE: &str = "' does not depend on any axioms";
     let mut entries: Vec<String> = vec![];
     for (i, l) in text.lines().enumerate() {
         if l.starts_with('\'') {
@@ -1062,32 +1514,32 @@ pub fn parse_axiom_report(text: &str) -> R<Vec<(String, Vec<String>)>> {
     for e in entries {
         let e = e.trim_end();
         let rest = &e[1..];
-        let q = rest
-            .find('\'')
-            .ok_or_else(|| format!("unterminated name in `{e}`"))?;
-        let name = &rest[..q];
-        let tail = &rest[q + 1..];
-        if name.is_empty() || name.chars().any(char::is_whitespace) {
-            return Err(format!("invalid declaration name in `{e}`"));
-        }
-        if tail == " does not depend on any axioms" {
-            out.push((name.to_string(), vec![]));
-        } else if let Some(list) = tail
-            .strip_prefix(" depends on axioms: [")
-            .and_then(|t| t.strip_suffix(']'))
-        {
+        let (name, axs) = if let Some(n) = rest.strip_suffix(NONE) {
+            (n, vec![])
+        } else if let Some(i) = rest.find(DEP) {
+            let list = rest[i + DEP.len()..]
+                .strip_suffix(']')
+                .ok_or_else(|| format!("unparsed axiom list in `{e}`"))?;
             let axs: Vec<String> = list
                 .split(',')
                 .map(|a| a.trim().to_string())
                 .filter(|a| !a.is_empty())
                 .collect();
-            if axs.is_empty() || axs.iter().any(|a| a.contains(char::is_whitespace)) {
+            if axs.is_empty()
+                || axs
+                    .iter()
+                    .any(|a| a.contains(char::is_whitespace) || a.contains(']'))
+            {
                 return Err(format!("unparsed axiom list in `{e}`"));
             }
-            out.push((name.to_string(), axs));
+            (&rest[..i], axs)
         } else {
             return Err(format!("unparsed axiom report `{e}`"));
+        };
+        if name.is_empty() || name.chars().any(char::is_whitespace) {
+            return Err(format!("invalid declaration name in `{e}`"));
         }
+        out.push((name.to_string(), axs));
     }
     Ok(out)
 }
@@ -1133,6 +1585,74 @@ pub fn parse_lake_manifest(text: &str) -> R<Vec<(String, String)>> {
         .collect()
 }
 
+/// A replay transcript (`rlt-replay-transcript/1`): first line is the format;
+/// lines beginning `rlt-replay: ` are structured fields, every other line is
+/// free log text.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Transcript {
+    pub repository: Option<String>,
+    pub commit: Option<String>,
+    pub toolchain: Option<String>,
+    pub dependencies: Vec<(String, String)>,
+    /// (sha256, path)
+    pub regenerated: Vec<(String, String)>,
+    pub exit: Option<i64>,
+}
+
+pub fn parse_transcript(text: &str) -> R<Transcript> {
+    let mut lines = text.lines();
+    if lines.next() != Some(TRANSCRIPT_FORMAT) {
+        return Err(format!("first line is not `{TRANSCRIPT_FORMAT}`"));
+    }
+    let mut t = Transcript::default();
+    let once = |slot: &mut Option<String>, v: &str, k: &str| -> R<()> {
+        if slot.is_some() {
+            return Err(format!("field `{k}` appears twice"));
+        }
+        *slot = Some(v.to_string());
+        Ok(())
+    };
+    for l in lines {
+        let Some(f) = l.strip_prefix("rlt-replay: ") else {
+            continue;
+        };
+        let (k, v) = f
+            .split_once(' ')
+            .ok_or_else(|| format!("unparsed field `{f}`"))?;
+        match k {
+            "source-repository" => once(&mut t.repository, v, k)?,
+            "source-commit" => once(&mut t.commit, v, k)?,
+            "toolchain" => once(&mut t.toolchain, v, k)?,
+            "dependency" => {
+                let (n, r) = v
+                    .split_once(' ')
+                    .ok_or_else(|| format!("unparsed dependency `{v}`"))?;
+                t.dependencies.push((n.to_string(), r.to_string()));
+            }
+            "regenerated" => {
+                let (h, p) = v
+                    .split_once("  ")
+                    .ok_or_else(|| format!("unparsed regenerated `{v}`"))?;
+                if !is_hex(h, 64) || !plain_rel(p) {
+                    return Err(format!("unparsed regenerated `{v}`"));
+                }
+                t.regenerated.push((h.to_string(), p.to_string()));
+            }
+            "exit" => {
+                if t.exit.is_some() {
+                    return Err("field `exit` appears twice".into());
+                }
+                t.exit = Some(
+                    v.parse()
+                        .map_err(|_| format!("exit `{v}` is not an integer"))?,
+                );
+            }
+            _ => return Err(format!("unknown field `{k}`")),
+        }
+    }
+    Ok(t)
+}
+
 // ---------------------------------------------------------------------------
 // Reading evidence.
 
@@ -1176,7 +1696,7 @@ pub fn evidence_file(root: &Path, rel: &str) -> Result<PathBuf, (Class, String)>
     Ok(cur)
 }
 
-/// The state of one artifact after reading.
+/// The state of one pinned file after reading.
 #[derive(Clone, Debug)]
 pub struct ArtifactState {
     pub actual_sha256: Option<String>,
@@ -1195,16 +1715,79 @@ impl ArtifactState {
     }
 }
 
+/// Read a pinned file once; report MISSING, MALFORMED or MISMATCHED at `at`.
+fn read_pinned(root: &Path, rel: &str, pin: &str, at: &str, v: &mut Validation) -> ArtifactState {
+    match evidence_file(root, rel) {
+        Err((c, m)) => {
+            v.add(c, at, m);
+            ArtifactState {
+                actual_sha256: None,
+                bytes: None,
+                class: c,
+            }
+        }
+        Ok(p) => match std::fs::read(&p) {
+            Err(e) => {
+                v.add(Class::Missing, at, e.to_string());
+                ArtifactState {
+                    actual_sha256: None,
+                    bytes: None,
+                    class: Class::Missing,
+                }
+            }
+            Ok(bytes) => {
+                let h = sha256_hex(&bytes);
+                let class = if h == pin {
+                    Class::Consistent
+                } else {
+                    v.add(
+                        Class::Mismatched,
+                        at,
+                        format!("`{rel}` has SHA-256 {h}; the record pins {pin}"),
+                    );
+                    Class::Mismatched
+                };
+                ArtifactState {
+                    actual_sha256: Some(h),
+                    bytes: Some(bytes),
+                    class,
+                }
+            }
+        },
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Validation.
+
+/// Outcome of one evidence check.
+#[derive(Clone, Debug, Default)]
+pub struct Check {
+    /// The check ran on pinned, verified evidence.
+    pub ran: bool,
+    /// Every input a `rechecked` claim needs was pinned (no gap).
+    pub complete: bool,
+    pub problems: usize,
+    pub outcome: String,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Coverage {
+    pub pinned: usize,
+    pub total: usize,
+    pub without: Vec<String>,
+}
 
 pub struct Validation {
     pub record_path: String,
     pub record: Option<Record>,
     pub findings: Vec<Finding>,
     pub artifacts: BTreeMap<String, ArtifactState>,
-    /// (gate id, outcome) for every recheck performed.
-    pub rechecks: Vec<(String, String)>,
+    /// Evidence checks by name, run whatever level a gate claims.
+    pub checks: BTreeMap<String, Check>,
+    pub statement_coverage: Option<Coverage>,
+    /// (replay id, outcome line)
+    pub replays: Vec<(String, String)>,
 }
 
 impl Validation {
@@ -1225,10 +1808,23 @@ impl Validation {
             message: message.into(),
         });
     }
+    fn art_text(&self, id: &str) -> Option<&str> {
+        self.artifacts
+            .get(id)
+            .filter(|s| s.verified())
+            .and_then(|s| s.text())
+    }
 }
 
 fn level_rank(l: &str) -> usize {
     LEVELS.iter().position(|x| *x == l).unwrap_or(0)
+}
+
+/// The file stem a record id requires: `ext.<slug>.<spec>` → `<slug>-<spec>`.
+pub fn record_stem(id: &str) -> Option<String> {
+    let rest = id.strip_prefix("ext.")?;
+    let (slug, spec) = rest.split_once('.')?;
+    Some(format!("{slug}-{spec}"))
 }
 
 /// Validate one record. `record` is a repository-relative path under
@@ -1239,10 +1835,15 @@ pub fn validate(root: &Path, record: &str) -> Validation {
         record: None,
         findings: vec![],
         artifacts: BTreeMap::new(),
-        rechecks: vec![],
+        checks: BTreeMap::new(),
+        statement_coverage: None,
+        replays: vec![],
     };
     let prefix = format!("{RECORDS_DIR}/");
-    if !record.starts_with(&prefix) || !record.ends_with(".yaml") {
+    let stem = record
+        .strip_prefix(&prefix)
+        .and_then(|s| s.strip_suffix(".yaml"));
+    if stem.is_none_or(|s| s.contains('/')) {
         v.add(
             Class::Malformed,
             "record",
@@ -1253,6 +1854,13 @@ pub fn validate(root: &Path, record: &str) -> Validation {
         );
         return v;
     }
+    let reg = match load_registry(root) {
+        Ok(r) => r,
+        Err((c, m)) => {
+            v.add(c, "registry", m);
+            return v;
+        }
+    };
     let path = match evidence_file(root, record) {
         Ok(p) => p,
         Err((c, m)) => {
@@ -1267,12 +1875,117 @@ pub fn validate(root: &Path, record: &str) -> Validation {
             return v;
         }
     };
-    check_record(root, &rec, &mut v);
+    check_identity(root, &reg, &rec, stem.unwrap_or_default(), &mut v);
+    check_record(root, &reg, &rec, &mut v);
     v.record = Some(rec);
     v
 }
 
-fn check_record(root: &Path, r: &Record, v: &mut Validation) {
+/// H3: the record's id, file name, research spec, repository, baseline and
+/// evidence root are bound to one another and to the registry; ids are unique.
+fn check_identity(root: &Path, reg: &Registry, r: &Record, stem: &str, v: &mut Validation) {
+    let Some((slug, spec)) = r.id.strip_prefix("ext.").and_then(|x| x.split_once('.')) else {
+        v.add(
+            Class::Malformed,
+            "id",
+            "record ids are `ext.<slug>.<research spec id, lower case>`",
+        );
+        return;
+    };
+    if spec != r.spec_id.to_ascii_lowercase() {
+        v.add(
+            Class::Mismatched,
+            "research_spec",
+            format!(
+                "record id names `{spec}`; research_spec.id is `{}`",
+                r.spec_id
+            ),
+        );
+    }
+    if record_stem(&r.id).as_deref() != Some(stem) {
+        v.add(
+            Class::Mismatched,
+            "id",
+            format!(
+                "record id `{}` requires file `{RECORDS_DIR}/{}.yaml`",
+                r.id,
+                record_stem(&r.id).unwrap_or_default()
+            ),
+        );
+    }
+    match reg.sources.iter().find(|(s, _, _)| s == slug) {
+        None => v.add(
+            Class::Unsupported,
+            "source",
+            format!("slug `{slug}` is not a registered source (external/registry.yaml)"),
+        ),
+        Some((_, repo, upstream)) => {
+            if !same_repository(&r.repository, repo) {
+                v.add(
+                    Class::Mismatched,
+                    "source.repository",
+                    format!(
+                        "`{}` is not the repository registered for `{slug}` ({repo})",
+                        r.repository
+                    ),
+                );
+            }
+            if let Some((br, _)) = &r.baseline {
+                if !same_repository(br, upstream) {
+                    v.add(
+                        Class::Mismatched,
+                        "source.baseline",
+                        format!("baseline repository `{br}` is not the upstream registered for `{slug}` ({upstream})"),
+                    );
+                }
+            }
+        }
+    }
+    let expected_root = format!("{EVIDENCE_DIR}/{slug}/{}", r.commit);
+    if r.evidence_root != expected_root {
+        let parts: Vec<&str> = r.evidence_root.split('/').collect();
+        if parts.len() == 4 && r.evidence_root.starts_with(&format!("{EVIDENCE_DIR}/")) {
+            v.add(
+                Class::Mismatched,
+                "source.commit",
+                format!(
+                    "evidence_root is `{}`; slug and source.commit require `{expected_root}`",
+                    r.evidence_root
+                ),
+            );
+        } else {
+            v.add(
+                Class::Malformed,
+                "evidence_root",
+                format!("must be `{expected_root}`"),
+            );
+        }
+    }
+    // Uniqueness across the registry.
+    if let Ok(files) = list_records(root) {
+        for f in files {
+            if f == v.record_path || !f.ends_with(".yaml") {
+                continue;
+            }
+            let Ok(p) = evidence_file(root, &f) else {
+                continue;
+            };
+            if let Ok(y) = load_yaml(&p) {
+                if let Yaml::String(id) = &y["id"] {
+                    if id == &r.id {
+                        v.add(
+                            Class::Malformed,
+                            "id",
+                            format!("record id `{}` is also used by `{f}`", r.id),
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn check_record(root: &Path, reg: &Registry, r: &Record, v: &mut Validation) {
     // 1. Authority and provenance.
     if r.authority != AUTHORITY {
         v.add(
@@ -1292,78 +2005,25 @@ fn check_record(root: &Path, r: &Record, v: &mut Validation) {
         );
     }
 
-    // 2. Source identity: the evidence root names the record's commit.
-    let er = format!("{EVIDENCE_DIR}/");
-    match r
-        .evidence_root
-        .strip_prefix(&er)
-        .map(|t| t.split('/').collect::<Vec<_>>())
-    {
-        Some(parts) if parts.len() == 2 && plain_id(parts[0], "slug", "").is_ok() => {
-            if parts[1] != r.commit {
-                v.add(
-                    Class::Mismatched,
-                    "source.commit",
-                    format!(
-                        "evidence_root names commit `{}`; source.commit is `{}`",
-                        parts[1], r.commit
-                    ),
-                );
-            }
-        }
-        _ => v.add(
-            Class::Malformed,
-            "evidence_root",
-            format!("must be `{EVIDENCE_DIR}/SLUG/COMMIT`"),
-        ),
-    }
-
-    // 3. Artifacts: present, regular, hashed once.
+    // 2. Artifacts: present, regular, hashed once.
     for a in &r.artifacts {
         let rel = format!("{}/{}", r.evidence_root, a.path);
-        let st = match evidence_file(root, &rel) {
-            Err((c, m)) => {
-                v.add(c, &format!("artifact {}", a.id), m);
-                ArtifactState {
-                    actual_sha256: None,
-                    bytes: None,
-                    class: c,
-                }
-            }
-            Ok(p) => match std::fs::read(&p) {
-                Err(e) => {
-                    v.add(Class::Missing, &format!("artifact {}", a.id), e.to_string());
-                    ArtifactState {
-                        actual_sha256: None,
-                        bytes: None,
-                        class: Class::Missing,
-                    }
-                }
-                Ok(bytes) => {
-                    let h = sha256_hex(&bytes);
-                    let class = if h == a.sha256 {
-                        Class::Consistent
-                    } else {
-                        v.add(
-                            Class::Mismatched,
-                            &format!("artifact {}", a.id),
-                            format!("`{}` has SHA-256 {h}; the record pins {}", a.path, a.sha256),
-                        );
-                        Class::Mismatched
-                    };
-                    ArtifactState {
-                        actual_sha256: Some(h),
-                        bytes: Some(bytes),
-                        class,
-                    }
-                }
-            },
-        };
+        let st = read_pinned(root, &rel, &a.sha256, &format!("artifact {}", a.id), v);
         v.artifacts.insert(a.id.clone(), st);
     }
 
-    // 4. Gates.
-    let gate = |id: &str| r.gates.iter().find(|g| g.id == id);
+    // 3. Evidence checks, whatever level any gate claims (B1).
+    evidence_checks(reg, r, v);
+
+    // 4. Replays (B3).
+    let mut reproduced_ok: BTreeSet<String> = BTreeSet::new();
+    for p in &r.replays {
+        if check_replay(root, r, p, v) {
+            reproduced_ok.insert(p.id.clone());
+        }
+    }
+
+    // 5. Gates.
     let open_refs: BTreeSet<&str> = r
         .obligations
         .iter()
@@ -1371,295 +2031,798 @@ fn check_record(root: &Path, r: &Record, v: &mut Validation) {
         .flat_map(|o| o.refs.iter().map(String::as_str))
         .collect();
     for g in &r.gates {
-        let at = format!("gate {}", g.id);
-        if g.result == "pass" {
-            if let Some((t, _)) = g.required_tools.iter().find(|(_, o)| o == "unavailable") {
-                v.add(
-                    Class::Unsupported,
-                    &at,
-                    format!(
-                        "result `pass` with required tool `{t}` unavailable: a PASS line or exit status cannot stand for a check whose tool did not run"
-                    ),
-                );
-            }
-        }
-        if g.result == "void" {
-            if g.void_reason.is_none() {
-                v.add(Class::Malformed, &at, "a void gate states its void_reason");
-            }
-            if !r.findings.iter().any(|f| f.refs.contains(&g.id)) {
-                v.add(
-                    Class::Unsupported,
-                    &at,
-                    "a void gate is referenced by a recorded finding that explains it",
-                );
-            }
-        }
-        match g.level.as_str() {
-            "reported" => {
-                if g.reported_by.is_none() {
-                    v.add(Class::Malformed, &at, "level `reported` names reported_by");
+        check_gate(reg, r, g, &reproduced_ok, v);
+    }
+
+    // 6. Dimensions.
+    for (name, d) in &r.dimensions {
+        check_dimension(reg, r, name, d, &open_refs, v);
+    }
+}
+
+fn evidence_checks(reg: &Registry, r: &Record, v: &mut Validation) {
+    // sha256 lists: every listed file that is pinned must match.
+    let lists: Vec<&Artifact> = r
+        .artifacts
+        .iter()
+        .filter(|a| a.role == "sha256-list")
+        .collect();
+    for l in lists {
+        let name = format!("sha256-list {}", l.id);
+        let mut ck = Check::default();
+        if let Some(text) = v.art_text(&l.id).map(str::to_string) {
+            ck.ran = true;
+            ck.complete = true;
+            match parse_sha256_list(&text) {
+                Err(e) => {
+                    ck.problems += 1;
+                    v.add(Class::Mismatched, &name, e);
                 }
-            }
-            "committed" => {
-                if g.artifacts.is_empty() {
-                    v.add(
-                        Class::Unsupported,
-                        &at,
-                        "level `committed` requires at least one pinned artifact",
+                Ok(entries) => {
+                    let base = l.list_base.clone().unwrap_or_else(|| ".".into());
+                    let mut matched = 0;
+                    for (h, p) in &entries {
+                        let full = if base == "." {
+                            p.clone()
+                        } else {
+                            format!("{base}/{p}")
+                        };
+                        match r.artifacts.iter().find(|a| a.path == full) {
+                            None => ck.complete = false,
+                            Some(a) => match v.artifacts[&a.id].actual_sha256.clone() {
+                                Some(x) if &x == h => matched += 1,
+                                Some(x) => {
+                                    ck.problems += 1;
+                                    v.add(
+                                        Class::Mismatched,
+                                        &name,
+                                        format!("lists {h} for `{p}`; artifact {} has {x}", a.id),
+                                    );
+                                }
+                                None => ck.complete = false,
+                            },
+                        }
+                    }
+                    ck.outcome = format!(
+                        "{matched} of {} listed hashes equal pinned artifacts",
+                        entries.len()
                     );
                 }
             }
-            "rechecked" => {
-                if !RECHECKABLE.contains(&g.kind.as_str()) {
+        }
+        v.checks.insert(name, ck);
+    }
+
+    // Toolchain identity.
+    if let Some(tc) = &r.toolchain {
+        let mut ck = Check {
+            complete: true,
+            ..Default::default()
+        };
+        let mut parts = vec![];
+        if let (Some(lean), Some(a)) = (&tc.lean, &tc.toolchain_artifact) {
+            if let Some(t) = v.art_text(a).map(str::to_string) {
+                ck.ran = true;
+                if t.trim() == lean {
+                    parts.push("toolchain identity equal".to_string());
+                } else {
+                    ck.problems += 1;
                     v.add(
-                        Class::Unsupported,
-                        &at,
+                        Class::Mismatched,
+                        "toolchain",
                         format!(
-                            "level `rechecked` for kind `{}`: this registry rechecks only {}",
-                            g.kind,
-                            RECHECKABLE.join(", ")
+                            "toolchain artifact reads `{}`; the record says `{lean}`",
+                            t.trim()
                         ),
                     );
                 }
+            } else {
+                ck.complete = false;
             }
-            "reproduced" => check_reproduced(r, g, v),
-            _ => {}
+        } else {
+            ck.complete = false;
         }
-        if g.level == "rechecked" && RECHECKABLE.contains(&g.kind.as_str()) {
-            recheck(r, g, v);
+        if !tc.dependencies.is_empty() {
+            match tc
+                .manifest_artifact
+                .as_deref()
+                .and_then(|a| v.art_text(a))
+                .map(parse_lake_manifest)
+            {
+                Some(Ok(pkgs)) => {
+                    ck.ran = true;
+                    let got: BTreeMap<_, _> = pkgs.into_iter().collect();
+                    let want: BTreeMap<_, _> = tc.dependencies.iter().cloned().collect();
+                    if got == want {
+                        parts.push(format!("{} dependency revisions equal", want.len()));
+                    } else {
+                        ck.problems += 1;
+                        v.add(
+                            Class::Mismatched,
+                            "toolchain",
+                            "dependency revisions differ from the pinned manifest",
+                        );
+                    }
+                }
+                Some(Err(e)) => {
+                    ck.ran = true;
+                    ck.problems += 1;
+                    v.add(Class::Mismatched, "toolchain", e);
+                }
+                None => ck.complete = false,
+            }
+        }
+        ck.outcome = parts.join("; ");
+        v.checks.insert("toolchain".into(), ck);
+    }
+
+    let Some(d) = &r.declarations else { return };
+    let names: BTreeSet<&str> = d.items.iter().map(|i| i.name.as_str()).collect();
+
+    // Axiom policy (B4): registry policy, narrowed by the record.
+    let policy = reg
+        .axiom_policies
+        .iter()
+        .find(|(id, _)| id == &d.axiom_policy);
+    let effective: BTreeSet<String> = match policy {
+        None => {
+            v.add(
+                Class::Unsupported,
+                "declarations.axiom_policy",
+                format!(
+                    "`{}` is not a registered axiom policy (external/registry.yaml)",
+                    d.axiom_policy
+                ),
+            );
+            BTreeSet::new()
+        }
+        Some((_, ax)) => {
+            let authorized: BTreeSet<String> = ax.iter().cloned().collect();
+            match &d.allowed_axioms {
+                None => authorized,
+                Some(narrow) => {
+                    let n: BTreeSet<String> = narrow.iter().cloned().collect();
+                    let extra: Vec<&String> = n.difference(&authorized).collect();
+                    if !extra.is_empty() {
+                        v.add(
+                            Class::Unsupported,
+                            "declarations.allowed_axioms",
+                            format!(
+                                "{extra:?} expand policy `{}`; records may narrow a registered policy, never expand it",
+                                d.axiom_policy
+                            ),
+                        );
+                    }
+                    n.intersection(&authorized).cloned().collect()
+                }
+            }
+        }
+    };
+    for a in d.allowed_axioms.iter().flatten() {
+        if reg.always_refused.contains(a) {
+            v.add(
+                Class::Unsupported,
+                "declarations.allowed_axioms",
+                format!("`{a}` is refused under every policy"),
+            );
         }
     }
 
-    // 5. Dimensions.
-    for (name, d) in &r.dimensions {
-        let at = format!("dimension {name}");
-        let kinds = DIMENSIONS
+    // Declaration set.
+    let mut ck = Check::default();
+    let mut ok_parts = 0;
+    if let Some(t) = d
+        .expected_artifact
+        .as_deref()
+        .and_then(|a| v.art_text(a))
+        .map(str::to_string)
+    {
+        ck.ran = true;
+        ok_parts += 1;
+        let exp = parse_decl_list(&t);
+        let set: BTreeSet<&str> = exp.iter().map(String::as_str).collect();
+        if set.len() != exp.len() {
+            ck.problems += 1;
+            v.add(
+                Class::Mismatched,
+                "declaration-set",
+                "the expected list repeats a declaration",
+            );
+        }
+        ck.problems += set_diff(v, "expected list", &set, "record", &names);
+    }
+    let report = d
+        .axiom_report_artifact
+        .as_deref()
+        .and_then(|a| v.art_text(a))
+        .map(parse_axiom_report);
+    match &report {
+        Some(Err(e)) => {
+            ck.ran = true;
+            ck.problems += 1;
+            v.add(Class::Mismatched, "declaration-set", e.clone());
+        }
+        Some(Ok(rep)) => {
+            ck.ran = true;
+            ok_parts += 1;
+            let rn: Vec<&str> = rep.iter().map(|(n, _)| n.as_str()).collect();
+            let rs: BTreeSet<&str> = rn.iter().copied().collect();
+            if rs.len() != rn.len() {
+                ck.problems += 1;
+                v.add(
+                    Class::Mismatched,
+                    "declaration-set",
+                    "the axiom report audits a declaration twice",
+                );
+            }
+            ck.problems += set_diff(v, "axiom report", &rs, "record", &names);
+        }
+        None => {}
+    }
+    ck.complete = ok_parts == 2;
+    ck.outcome = format!(
+        "{} declarations; record, expected list and axiom report name the same set, each once",
+        names.len()
+    );
+    v.checks.insert("declaration-set".into(), ck);
+
+    // Axiom policy against the report.
+    let mut ck = Check::default();
+    if let Some(Ok(rep)) = &report {
+        ck.ran = true;
+        ck.complete = true;
+        let rep: BTreeMap<&str, BTreeSet<&str>> = rep
             .iter()
-            .find(|(n, _)| n == name)
-            .and_then(|(_, k)| *k);
-        let basis_gates: Vec<&Gate> = d.basis.iter().filter_map(|b| gate(b)).collect();
-        let check_basis_pass = |v: &mut Validation| {
-            for g in &basis_gates {
-                if g.result != "pass" {
-                    v.add(
-                        Class::Unsupported,
-                        &at,
-                        format!(
-                            "basis gate {} has result `{}`; only passing gates support a status",
-                            g.id, g.result
-                        ),
-                    );
+            .map(|(n, a)| (n.as_str(), a.iter().map(String::as_str).collect()))
+            .collect();
+        let fail_only = r
+            .gates
+            .iter()
+            .filter(|g| g.kind == "axiom-policy")
+            .all(|g| g.result == "fail")
+            && r.dim("proof_kernel_verification").status == "not-claimed";
+        let mut within = 0;
+        for it in &d.items {
+            let Some(obs) = rep.get(it.name.as_str()) else {
+                continue;
+            };
+            match &it.axioms {
+                None => ck.complete = false,
+                Some(ax) => {
+                    let rec: BTreeSet<&str> = ax.iter().map(String::as_str).collect();
+                    if &rec != obs {
+                        ck.problems += 1;
+                        v.add(
+                            Class::Mismatched,
+                            "axiom-policy",
+                            format!(
+                                "`{}`: the record lists {rec:?}; the report shows {obs:?}",
+                                it.name
+                            ),
+                        );
+                    }
                 }
             }
-        };
-        if let Some(kinds) = kinds {
-            if !EVIDENCE_STATUS.contains(&d.status.as_str()) {
-                bad_status(v, &at, &d.status, EVIDENCE_STATUS);
-                continue;
-            }
-            if d.status == "not-claimed" {
-                if !d.basis.is_empty() {
-                    v.add(Class::Malformed, &at, "`not-claimed` takes no basis");
-                }
-                continue;
-            }
-            if basis_gates.is_empty() {
+            let bad: Vec<&&str> = obs.iter().filter(|a| !effective.contains(**a)).collect();
+            if bad.is_empty() {
+                within += 1;
+            } else if !fail_only {
+                ck.problems += 1;
                 v.add(
                     Class::Unsupported,
-                    &at,
-                    format!("status `{}` claimed with no basis gate", d.status),
-                );
-                continue;
-            }
-            check_basis_pass(v);
-            for g in &basis_gates {
-                if !kinds.contains(&g.kind.as_str()) {
-                    v.add(
-                        Class::Unsupported,
-                        &at,
-                        format!(
-                            "gate {} (kind `{}`) cannot support {name}; admissible kinds: {}",
-                            g.id,
-                            g.kind,
-                            kinds.join(", ")
-                        ),
-                    );
-                }
-            }
-            if name == "proof_kernel_verification"
-                && !basis_gates
-                    .iter()
-                    .any(|g| g.kind == "build" || g.kind == "replay")
-            {
-                v.add(
-                    Class::Unsupported,
-                    &at,
-                    "proof-kernel verification needs a build or replay gate: an axiom report alone records dependencies, not kernel acceptance",
-                );
-            }
-            let floor = basis_gates
-                .iter()
-                .map(|g| level_rank(&g.level))
-                .min()
-                .unwrap_or(0);
-            if level_rank(&d.status) > floor {
-                v.add(
-                    Class::Unsupported,
-                    &at,
+                    "axiom-policy",
                     format!(
-                        "status `{}` exceeds the weakest basis level `{}`",
-                        d.status, LEVELS[floor]
+                        "`{}` depends on {bad:?}, outside policy `{}`; only a record whose axiom-policy gates all fail and which claims no proof-kernel verification may carry it",
+                        it.name, d.axiom_policy
                     ),
                 );
             }
-            continue;
         }
-        match name.as_str() {
-            "physical_observation" => {
-                if !PHYSICAL_STATUS.contains(&d.status.as_str()) {
-                    bad_status(v, &at, &d.status, PHYSICAL_STATUS);
-                    continue;
-                }
-                if d.status == "evidence-submitted" {
-                    if basis_gates.is_empty() {
-                        v.add(
-                            Class::Unsupported,
-                            &at,
-                            "evidence-submitted with no physical-measurement gate",
-                        );
-                    }
-                    for g in &basis_gates {
-                        if g.kind != "physical-measurement" || g.artifacts.is_empty() {
-                            v.add(
-                                Class::Unsupported,
-                                &at,
-                                format!(
-                                    "gate {} (kind `{}`) is not a physical measurement with pinned evidence; mathematical verification never establishes physical observation",
-                                    g.id, g.kind
-                                ),
-                            );
-                        }
-                    }
-                    check_basis_pass(v);
-                } else if !d.basis.is_empty() {
-                    v.add(
-                        Class::Malformed,
-                        &at,
-                        format!("`{}` takes no basis", d.status),
-                    );
-                }
+        let eff: Vec<&str> = effective.iter().map(String::as_str).collect();
+        ck.outcome = format!(
+            "{within} of {} declarations within policy `{}` {{{}}}",
+            d.items.len(),
+            d.axiom_policy,
+            eff.join(", ")
+        );
+    }
+    v.checks.insert("axiom-policy".into(), ck);
+
+    // Statements (M1): exact coverage, always reported.
+    let mut ck = Check::default();
+    if let Some(text) = d
+        .statement_artifact
+        .as_deref()
+        .and_then(|a| v.art_text(a))
+        .map(str::to_string)
+    {
+        ck.ran = true;
+        ck.complete = true;
+        match parse_statement_blocks(&text) {
+            Err(e) => {
+                ck.problems += 1;
+                v.add(Class::Mismatched, "statement-record", e);
             }
-            "research_acceptance" => {
-                if !RESEARCH_STATUS.contains(&d.status.as_str()) {
-                    bad_status(v, &at, &d.status, RESEARCH_STATUS);
-                    continue;
+            Ok(blocks) => {
+                let mut by: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+                for (n, b) in &blocks {
+                    by.entry(n.as_str()).or_default().push(b.as_str());
                 }
-                if d.status != "accepted" {
-                    continue;
-                }
-                if d.authority.is_none() || d.date.is_none() {
-                    v.add(
-                        Class::Unsupported,
-                        &at,
-                        "acceptance names its authority and date",
-                    );
-                }
-                if basis_gates.is_empty() || d.requires.is_empty() {
-                    v.add(
-                        Class::Unsupported,
-                        &at,
-                        "acceptance states its requirements and the gates that meet them",
-                    );
-                }
-                check_basis_pass(v);
-                for q in &d.requires {
-                    let met = basis_gates.iter().any(|g| {
-                        g.result == "pass"
-                            && match q.as_str() {
-                                "independent-replay" => {
-                                    g.kind == "replay" && g.independence == "independent"
-                                }
-                                "rlt-review" => g.kind == "review",
-                                _ => false,
-                            }
-                    });
-                    if !met {
-                        v.add(
-                            Class::Unsupported,
-                            &at,
-                            format!("requirement `{q}` is met by no passing basis gate of the required kind and independence"),
-                        );
-                    }
-                }
-                for g in &basis_gates {
-                    if g.level == "reported" && !open_refs.contains(g.id.as_str()) {
-                        v.add(
-                            Class::Unsupported,
-                            &at,
-                            format!(
-                                "basis gate {} is only reported; an open obligation must reference it until its evidence is pinned",
-                                g.id
-                            ),
-                        );
-                    }
-                }
-            }
-            "upstream_contribution" => {
-                if !UPSTREAM_STATUS.contains(&d.status.as_str()) {
-                    bad_status(v, &at, &d.status, UPSTREAM_STATUS);
-                    continue;
-                }
-                if d.status != "not-submitted"
-                    && (d.pull_request.is_none() || d.head_commit.is_none() || d.observed.is_none())
-                {
-                    v.add(
-                        Class::Malformed,
-                        &at,
-                        "a submitted contribution names pull_request, head_commit and observed",
-                    );
-                }
-                if let Some(h) = &d.head_commit {
-                    if h != &r.commit {
-                        v.add(
-                            Class::Mismatched,
-                            &at,
-                            format!(
-                                "head_commit `{h}` differs from source.commit `{}`",
-                                r.commit
-                            ),
-                        );
-                    }
-                }
-                if matches!(d.status.as_str(), "accepted" | "merged") {
-                    match &d.maintainer_decision {
-                        None => v.add(
-                            Class::Unsupported,
-                            &at,
-                            format!(
-                                "status `{}` requires a maintainer decision with pinned evidence; submission is not acceptance",
-                                d.status
-                            ),
-                        ),
-                        Some((_, _, a)) => {
-                            if !v.artifacts.get(a).is_some_and(ArtifactState::verified) {
+                let mut cov = Coverage {
+                    total: d.items.len(),
+                    ..Default::default()
+                };
+                for it in &d.items {
+                    let Some(h) = &it.statement_sha256 else {
+                        cov.without.push(it.name.clone());
+                        continue;
+                    };
+                    match by.get(it.name.as_str()).map(Vec::as_slice) {
+                        Some([b]) => {
+                            let actual = sha256_hex(b.as_bytes());
+                            if &actual == h {
+                                cov.pinned += 1;
+                            } else {
+                                ck.problems += 1;
                                 v.add(
-                                    Class::Unsupported,
-                                    &at,
-                                    format!("maintainer decision artifact `{a}` is not verified"),
+                                    Class::Mismatched,
+                                    "statement-record",
+                                    format!("`{}`: elaborated statement has SHA-256 {actual}; the record pins {h}", it.name),
                                 );
                             }
                         }
+                        Some(_) => {
+                            ck.problems += 1;
+                            v.add(
+                                Class::Mismatched,
+                                "statement-record",
+                                format!(
+                                    "`{}` appears more than once in the statement record",
+                                    it.name
+                                ),
+                            );
+                        }
+                        None => {
+                            ck.problems += 1;
+                            v.add(
+                                Class::Mismatched,
+                                "statement-record",
+                                format!("`{}` has a pinned statement but no block in the statement record", it.name),
+                            );
+                        }
+                    }
+                }
+                ck.outcome = format!(
+                    "{} of {} elaborated statements pinned and equal",
+                    cov.pinned, cov.total
+                );
+                if !cov.without.is_empty() {
+                    let _ = write!(
+                        ck.outcome,
+                        "; without statement evidence: {}",
+                        cov.without.join(", ")
+                    );
+                }
+                v.statement_coverage = Some(cov);
+            }
+        }
+    } else if !d.items.is_empty() {
+        v.statement_coverage = Some(Coverage {
+            pinned: 0,
+            total: d.items.len(),
+            without: d.items.iter().map(|i| i.name.clone()).collect(),
+        });
+    }
+    v.checks.insert("statement-record".into(), ck);
+}
+
+fn set_diff(
+    v: &mut Validation,
+    a_name: &str,
+    a: &BTreeSet<&str>,
+    b_name: &str,
+    b: &BTreeSet<&str>,
+) -> usize {
+    let mut n = 0;
+    let only_a: Vec<&&str> = a.difference(b).collect();
+    let only_b: Vec<&&str> = b.difference(a).collect();
+    if !only_a.is_empty() {
+        n += 1;
+        v.add(
+            Class::Mismatched,
+            "declaration-set",
+            format!("in the {a_name} but not the {b_name}: {only_a:?}"),
+        );
+    }
+    if !only_b.is_empty() {
+        n += 1;
+        v.add(
+            Class::Mismatched,
+            "declaration-set",
+            format!("in the {b_name} but not the {a_name}: {only_b:?}"),
+        );
+    }
+    n
+}
+
+/// B3: a replay is transcript-consistent when its own evidence root holds the
+/// pinned transcript and separately stored regenerated files, the transcript's
+/// structured fields name the record's source and toolchain, list exactly the
+/// stored regenerated files, report exit 0, and each regenerated file equals
+/// its reference. Operator identity is asserted only; a pinned signature is
+/// hashed and never read as proof of execution.
+fn check_replay(root: &Path, r: &Record, p: &Replay, v: &mut Validation) -> bool {
+    let at = format!("replay {}", p.id);
+    let before = v.findings.len();
+    let want_root = format!("{REPLAYS_DIR}/{}/{}", r.id, p.id.to_ascii_lowercase());
+    if p.evidence_root != want_root {
+        v.add(
+            Class::Malformed,
+            &at,
+            format!("evidence_root must be `{want_root}` (replay evidence is stored apart from source evidence)"),
+        );
+        return false;
+    }
+    if p.operator_identity != "asserted" {
+        v.add(
+            Class::Unsupported,
+            &at,
+            "operator_identity `authenticated` needs an authentication mechanism this registry lacks; record `asserted`",
+        );
+    }
+    if !matches!(p.independence.as_str(), "author" | "asserted-independent") {
+        v.add(
+            Class::Unsupported,
+            &at,
+            "a replay operator is `author` or `asserted-independent`; independence cannot be established without authenticated identities",
+        );
+    }
+    let ts = read_pinned(
+        root,
+        &format!("{}/{}", p.evidence_root, p.transcript.path),
+        &p.transcript.sha256,
+        &format!("{at} transcript"),
+        v,
+    );
+    if let Some(s) = &p.signature {
+        let _ = read_pinned(
+            root,
+            &format!("{}/{}", p.evidence_root, s.path),
+            &s.sha256,
+            &format!("{at} signature"),
+            v,
+        );
+    }
+    for (reference, pin) in &p.regenerated {
+        let st = read_pinned(
+            root,
+            &format!("{}/{}", p.evidence_root, pin.path),
+            &pin.sha256,
+            &format!("{at} regenerated {}", pin.path),
+            v,
+        );
+        if let Some(h) = st.actual_sha256.clone().filter(|_| st.verified()) {
+            if let Some(refh) = v
+                .artifacts
+                .get(reference)
+                .and_then(|s| s.actual_sha256.clone())
+            {
+                if refh != h {
+                    v.add(
+                        Class::Mismatched,
+                        &at,
+                        format!(
+                            "regenerated `{}` has SHA-256 {h}; reference `{reference}` has {refh}",
+                            pin.path
+                        ),
+                    );
+                }
+            }
+        }
+    }
+    if p.regenerated.is_empty() {
+        v.add(
+            Class::Unsupported,
+            &at,
+            "a replay lists the regenerated files it stores",
+        );
+    }
+    if let Some(text) = ts.text().filter(|_| ts.verified()) {
+        match parse_transcript(text) {
+            Err(e) => v.add(
+                Class::Unsupported,
+                &at,
+                format!("transcript is not `{TRANSCRIPT_FORMAT}`: {e}"),
+            ),
+            Ok(t) => {
+                if t.repository
+                    .as_deref()
+                    .is_none_or(|x| !same_repository(x, &r.repository))
+                {
+                    v.add(
+                        Class::Mismatched,
+                        &at,
+                        "transcript source-repository differs from source.repository",
+                    );
+                }
+                if t.commit.as_deref() != Some(r.commit.as_str()) {
+                    v.add(
+                        Class::Mismatched,
+                        &at,
+                        "transcript source-commit differs from source.commit",
+                    );
+                }
+                let lean = r.toolchain.as_ref().and_then(|tc| tc.lean.as_deref());
+                if lean.is_none() || t.toolchain.as_deref() != lean {
+                    v.add(
+                        Class::Mismatched,
+                        &at,
+                        "transcript toolchain differs from toolchain.lean",
+                    );
+                }
+                let want: BTreeMap<_, _> = r
+                    .toolchain
+                    .iter()
+                    .flat_map(|t| t.dependencies.iter().cloned())
+                    .collect();
+                let got: BTreeMap<_, _> = t.dependencies.iter().cloned().collect();
+                if want != got || got.len() != t.dependencies.len() {
+                    v.add(
+                        Class::Mismatched,
+                        &at,
+                        "transcript dependency revisions differ from toolchain.dependencies",
+                    );
+                }
+                if t.exit != Some(0) {
+                    v.add(
+                        Class::Unsupported,
+                        &at,
+                        "transcript does not report `exit 0`",
+                    );
+                }
+                let tr: BTreeMap<String, String> = t
+                    .regenerated
+                    .iter()
+                    .map(|(h, p)| (p.clone(), h.clone()))
+                    .collect();
+                let listed: BTreeMap<String, String> = p
+                    .regenerated
+                    .iter()
+                    .map(|(_, q)| (q.path.clone(), q.sha256.clone()))
+                    .collect();
+                if tr.len() != t.regenerated.len() || tr != listed {
+                    v.add(
+                        Class::Mismatched,
+                        &at,
+                        "transcript-derived regenerated hashes differ from the stored regenerated files",
+                    );
+                }
+            }
+        }
+    }
+    let ok = v.findings.len() == before;
+    v.replays.push((
+        p.id.clone(),
+        if ok {
+            format!(
+                "transcript-consistent: {} regenerated file(s) equal their references; operator `{}` asserted, unauthenticated{}",
+                p.regenerated.len(),
+                p.operator,
+                if p.signature.is_some() {
+                    "; signature pinned, unverified, never proof of execution"
+                } else {
+                    ""
+                }
+            )
+        } else {
+            "not transcript-consistent".into()
+        },
+    ));
+    ok
+}
+
+fn check_gate(
+    reg: &Registry,
+    r: &Record,
+    g: &Gate,
+    reproduced_ok: &BTreeSet<String>,
+    v: &mut Validation,
+) {
+    let at = format!("gate {}", g.id);
+    // Void and pass consistency (H2).
+    match (g.result.as_str(), g.void_reason.is_some()) {
+        ("void", false) => v.add(Class::Malformed, &at, "a void gate states its void_reason"),
+        ("void", true) => {}
+        (res, true) => v.add(
+            Class::Malformed,
+            &at,
+            format!("result `{res}` with a void_reason is inconsistent"),
+        ),
+        _ => {}
+    }
+    if g.result == "void" && !r.findings.iter().any(|f| f.refs.contains(&g.id)) {
+        v.add(
+            Class::Unsupported,
+            &at,
+            "a void gate is referenced by a recorded finding that explains it",
+        );
+    }
+    // Registry tool requirements (H2).
+    if let Some((_, tools, min)) = reg.tools.iter().find(|(k, _, _)| k == &g.kind) {
+        let declared: BTreeSet<&str> = g.required_tools.iter().map(|(n, _)| n.as_str()).collect();
+        let missing = tools.iter().any(|t| !declared.contains(t.as_str()));
+        if missing || declared.len() < *min {
+            v.add(
+                Class::Unsupported,
+                &at,
+                format!(
+                    "kind `{}` must declare its required tools (registry: {}, at least {min}); a result without its tools declared supports nothing",
+                    g.kind,
+                    if tools.is_empty() { "any".to_string() } else { tools.join(", ") }
+                ),
+            );
+        }
+    }
+    if g.result == "pass" {
+        if let Some((t, _)) = g.required_tools.iter().find(|(_, o)| o == "unavailable") {
+            v.add(
+                Class::Unsupported,
+                &at,
+                format!("result `pass` with required tool `{t}` unavailable: a PASS line or exit status cannot stand for a check whose tool did not run"),
+            );
+        }
+        if g.level != "reported" {
+            if let Some((t, _)) = g.required_tools.iter().find(|(_, o)| o == "unrecorded") {
+                v.add(
+                    Class::Unsupported,
+                    &at,
+                    format!("tool `{t}` is unrecorded, so the result stays at level `reported`"),
+                );
+            }
+        }
+    }
+    // Artifact roles (M3).
+    if let Some(roles) = reg.roles_for(&g.kind) {
+        for a in &g.artifacts {
+            if let Some(art) = r.artifact(a) {
+                if !roles.contains(&art.role) {
+                    v.add(
+                        Class::Unsupported,
+                        &at,
+                        format!(
+                            "artifact `{a}` has role `{}`; kind `{}` cites only {}",
+                            art.role,
+                            g.kind,
+                            roles.join(", ")
+                        ),
+                    );
+                }
+            }
+        }
+    }
+    if g.independence == "established-independent" {
+        v.add(
+            Class::Unsupported,
+            &at,
+            "independence cannot be established without authenticated identities; record `asserted-independent`",
+        );
+    }
+    if (g.independence == "registry") != (g.level == "rechecked") {
+        v.add(
+            Class::Unsupported,
+            &at,
+            "independence `registry` belongs exactly to `rechecked` gates, whose results this registry re-derives",
+        );
+    }
+    match g.level.as_str() {
+        "reported" => {
+            if g.reported_by.is_none() {
+                v.add(Class::Malformed, &at, "level `reported` names reported_by");
+            }
+        }
+        "committed" => {
+            if g.artifacts.is_empty() {
+                v.add(
+                    Class::Unsupported,
+                    &at,
+                    "level `committed` requires at least one pinned artifact",
+                );
+            }
+        }
+        "rechecked" => {
+            if !RECHECKABLE.contains(&g.kind.as_str()) {
+                v.add(
+                    Class::Unsupported,
+                    &at,
+                    format!(
+                        "level `rechecked` for kind `{}`: this registry rechecks only {}",
+                        g.kind,
+                        RECHECKABLE.join(", ")
+                    ),
+                );
+            } else {
+                let names: Vec<String> = match g.kind.as_str() {
+                    "source-identity" | "toolchain-pins" => {
+                        let mut n: Vec<String> = g
+                            .artifacts
+                            .iter()
+                            .filter(|a| r.artifact(a).is_some_and(|x| x.role == "sha256-list"))
+                            .map(|a| format!("sha256-list {a}"))
+                            .collect();
+                        if g.kind == "toolchain-pins" && r.toolchain.is_some() {
+                            n.push("toolchain".into());
+                        }
+                        n
+                    }
+                    k => vec![k.to_string()],
+                };
+                if names.is_empty() {
+                    v.add(
+                        Class::Unsupported,
+                        &at,
+                        "level `rechecked` names no evidence this registry can recheck",
+                    );
+                }
+                for n in names {
+                    let ck = v.checks.get(&n).cloned().unwrap_or_default();
+                    if !ck.ran || !ck.complete {
+                        v.add(
+                            Class::Unsupported,
+                            &at,
+                            format!("level `rechecked` needs check `{n}` to run on complete pinned evidence"),
+                        );
+                    }
+                }
+                if g.kind == "statement-record" {
+                    let gap = v
+                        .statement_coverage
+                        .as_ref()
+                        .is_some_and(|c| !c.without.is_empty());
+                    let ack = r
+                        .obligations
+                        .iter()
+                        .any(|o| o.status == "open" && o.refs.contains(&g.id));
+                    if gap && !ack {
+                        v.add(
+                            Class::Unsupported,
+                            &at,
+                            "declarations without statement evidence must be acknowledged by an open obligation referencing this gate",
+                        );
                     }
                 }
             }
-            _ => {}
         }
+        "reproduced" => {
+            if !matches!(g.kind.as_str(), "replay" | "reference-comparison") {
+                v.add(
+                    Class::Unsupported,
+                    &at,
+                    format!("level `reproduced` applies to replay or reference-comparison gates, not `{}`", g.kind),
+                );
+            }
+            match &g.replay {
+                Some(p) if reproduced_ok.contains(p) => {}
+                Some(p) => v.add(
+                    Class::Unsupported,
+                    &at,
+                    format!("replay `{p}` is not transcript-consistent"),
+                ),
+                None => v.add(
+                    Class::Unsupported,
+                    &at,
+                    "level `reproduced` requires a transcript-consistent replay",
+                ),
+            }
+            if g.independence == "author" {
+                v.add(
+                    Class::Unsupported,
+                    &at,
+                    "level `reproduced` requires an operator other than the author",
+                );
+            }
+        }
+        _ => {}
     }
-
-    // 6. Obligations reference only what exists (checked at parse); a
-    //    discharged obligation cannot reference a reported-only gate that is
-    //    still the sole basis of acceptance (covered above via open_refs).
 }
 
 fn bad_status(v: &mut Validation, at: &str, status: &str, allowed: &[&str]) {
@@ -1681,457 +2844,281 @@ fn bad_status(v: &mut Validation, at: &str, status: &str, allowed: &[&str]) {
     }
 }
 
-fn check_reproduced(r: &Record, g: &Gate, v: &mut Validation) {
-    let at = format!("gate {}", g.id);
-    if !matches!(g.kind.as_str(), "replay" | "reference-comparison") {
-        v.add(
-            Class::Unsupported,
-            &at,
-            format!(
-                "level `reproduced` applies to replay or reference-comparison gates, not `{}`",
-                g.kind
-            ),
-        );
-        return;
+fn evidence_basis_kinds(name: &str) -> &'static [&'static str] {
+    match name {
+        "written_specification" => &["specification"],
+        "formal_statement" => &["statement-record", "declaration-set"],
+        "proof_kernel_verification" => &["build", "replay", "axiom-policy", "reference-comparison"],
+        "executable_reproduction" => &["replay", "reference-comparison"],
+        "implementation_correspondence" => &["implementation-correspondence"],
+        _ => &[],
     }
-    let Some(p) = g
-        .replay
-        .as_ref()
-        .and_then(|id| r.replays.iter().find(|x| &x.id == id))
-    else {
-        v.add(
-            Class::Unsupported,
-            &at,
-            "level `reproduced` requires a replay entry with a pinned transcript and regenerated artifact hashes",
-        );
-        return;
+}
+
+fn check_dimension(
+    reg: &Registry,
+    r: &Record,
+    name: &str,
+    d: &Dim,
+    open_refs: &BTreeSet<&str>,
+    v: &mut Validation,
+) {
+    let at = format!("dimension {name}");
+    let basis: Vec<&Gate> = d.basis.iter().filter_map(|b| r.gate(b)).collect();
+    let basis_pass = |v: &mut Validation| {
+        for g in &basis {
+            if g.result != "pass" {
+                v.add(
+                    Class::Unsupported,
+                    &at,
+                    format!(
+                        "basis gate {} has result `{}`; only passing gates support a status",
+                        g.id, g.result
+                    ),
+                );
+            }
+        }
     };
-    if p.independence != "independent" || g.independence != "independent" {
-        v.add(
-            Class::Unsupported,
-            &at,
-            "level `reproduced` requires an independent operator",
-        );
-    }
-    if !v
-        .artifacts
-        .get(&p.transcript)
-        .is_some_and(ArtifactState::verified)
-    {
-        v.add(
-            Class::Unsupported,
-            &at,
-            format!(
-                "replay {}: transcript `{}` is not a verified artifact",
-                p.id, p.transcript
-            ),
-        );
-    }
-    if p.regenerated.is_empty() {
-        v.add(
-            Class::Unsupported,
-            &at,
-            format!("replay {} lists no regenerated artifacts", p.id),
-        );
-    }
-    for (a, h) in &p.regenerated {
-        match v.artifacts.get(a).and_then(|s| s.actual_sha256.clone()) {
-            Some(actual) if &actual == h => {}
-            Some(actual) => v.add(
-                Class::Mismatched,
+    if EVIDENCE_DIMS.contains(&name) {
+        if !EVIDENCE_STATUS.contains(&d.status.as_str()) {
+            bad_status(v, &at, &d.status, EVIDENCE_STATUS);
+            return;
+        }
+        if d.status == "not-claimed" {
+            if !d.basis.is_empty() {
+                v.add(Class::Malformed, &at, "`not-claimed` takes no basis");
+            }
+            return;
+        }
+        if basis.is_empty() {
+            v.add(
+                Class::Unsupported,
+                &at,
+                format!("status `{}` claimed with no basis gate", d.status),
+            );
+            return;
+        }
+        basis_pass(v);
+        let kinds = evidence_basis_kinds(name);
+        for g in &basis {
+            if !kinds.contains(&g.kind.as_str()) {
+                v.add(
+                    Class::Unsupported,
+                    &at,
+                    format!(
+                        "gate {} (kind `{}`) cannot support {name}; admissible kinds: {}",
+                        g.id,
+                        g.kind,
+                        kinds.join(", ")
+                    ),
+                );
+            }
+        }
+        if name == "proof_kernel_verification"
+            && !basis
+                .iter()
+                .any(|g| g.kind == "build" || g.kind == "replay")
+        {
+            v.add(
+                Class::Unsupported,
+                &at,
+                "proof-kernel verification needs a build or replay gate: an axiom report alone records dependencies, not kernel acceptance",
+            );
+        }
+        if name == "formal_statement"
+            && level_rank(&d.status) > level_rank("committed")
+            && !basis.iter().any(|g| g.kind == "statement-record")
+        {
+            v.add(
+                Class::Unsupported,
+                &at,
+                "declaration names alone cannot establish statement fidelity: a status above `committed` needs a statement-record basis gate",
+            );
+        }
+        let floor = basis
+            .iter()
+            .map(|g| level_rank(&g.level))
+            .min()
+            .unwrap_or(0);
+        if level_rank(&d.status) > floor {
+            v.add(
+                Class::Unsupported,
                 &at,
                 format!(
-                    "replay {}: regenerated `{a}` has SHA-256 {h}; the reference has {actual}",
-                    p.id
+                    "status `{}` exceeds the weakest basis level `{}`",
+                    d.status, LEVELS[floor]
                 ),
-            ),
-            None => {}
+            );
         }
+        return;
     }
-}
-
-/// The verified text of an artifact, or a finding explaining why the recheck
-/// cannot run.
-fn art_text<'a>(
-    v: &'a Validation,
-    id: Option<&String>,
-    gate: &str,
-    what: &str,
-) -> Result<&'a str, (Class, String)> {
-    let Some(id) = id else {
-        return Err((
-            Class::Unsupported,
-            format!(
-                "gate {gate}: recheck needs the {what} artifact, which the record does not name"
-            ),
-        ));
-    };
-    let st = &v.artifacts[id];
-    if !st.verified() {
-        return Err((
-            Class::Unsupported,
-            format!(
-                "gate {gate}: {what} artifact `{id}` is not verified, so the recheck cannot run"
-            ),
-        ));
-    }
-    st.text().ok_or((
-        Class::Mismatched,
-        format!("gate {gate}: {what} artifact `{id}` is not UTF-8 text"),
-    ))
-}
-
-fn recheck(r: &Record, g: &Gate, v: &mut Validation) {
-    let at = format!("gate {}", g.id);
-    let mut problems: Vec<(Class, String)> = vec![];
-    let mut outcome = String::new();
-    match g.kind.as_str() {
-        "source-identity" | "toolchain-pins" => {
-            let lists: Vec<&Artifact> = r
-                .artifacts
-                .iter()
-                .filter(|a| g.artifacts.contains(&a.id) && a.role == "sha256-list")
-                .collect();
-            let identity_only = g.kind == "toolchain-pins" && r.toolchain.is_some();
-            if lists.is_empty() && !identity_only {
-                problems.push((
-                    Class::Unsupported,
-                    "recheck needs a sha256-list artifact (or, for toolchain-pins, a toolchain block)".into(),
-                ));
-            }
-            let mut matched = 0;
-            for l in lists {
-                let text = match art_text(v, Some(&l.id), &g.id, "sha256-list") {
-                    Ok(t) => t,
-                    Err(e) => {
-                        problems.push(e);
-                        continue;
-                    }
-                };
-                let entries = match parse_sha256_list(text) {
-                    Ok(e) => e,
-                    Err(e) => {
-                        problems.push((Class::Mismatched, format!("{}: {e}", l.id)));
-                        continue;
-                    }
-                };
-                let base = l.list_base.clone().unwrap_or_else(|| ".".into());
-                for (h, p) in entries {
-                    let full = if base == "." {
-                        p.clone()
-                    } else {
-                        format!("{base}/{p}")
-                    };
-                    match r.artifacts.iter().find(|a| a.path == full) {
-                        None => problems.push((
-                            Class::Unsupported,
-                            format!("{} lists `{p}`, which the record does not pin, so it cannot be rechecked", l.id),
-                        )),
-                        Some(a) if !g.artifacts.contains(&a.id) => problems.push((
-                            Class::Unsupported,
-                            format!("{} lists `{p}` (artifact {}), which the gate does not cite", l.id, a.id),
-                        )),
-                        Some(a) => match v.artifacts[&a.id].actual_sha256.as_deref() {
-                            Some(x) if x == h => matched += 1,
-                            Some(x) => problems.push((
-                                Class::Mismatched,
-                                format!("{} lists {h} for `{p}`; the artifact has {x}", l.id),
-                            )),
-                            None => {}
-                        },
-                    }
-                }
-            }
-            outcome = if identity_only && matched == 0 {
-                "no hash list".to_string()
-            } else {
-                format!("{matched} listed hash(es) equal the pinned artifacts")
-            };
-            if g.kind == "toolchain-pins" {
-                if let Some(tc) = &r.toolchain {
-                    if let (Some(lean), Some(_)) = (&tc.lean, &tc.toolchain_artifact) {
-                        match art_text(v, tc.toolchain_artifact.as_ref(), &g.id, "toolchain") {
-                            Ok(t) if t.trim() == lean => {
-                                outcome.push_str("; toolchain identity equal")
-                            }
-                            Ok(t) => problems.push((
-                                Class::Mismatched,
-                                format!(
-                                    "toolchain artifact reads `{}`; the record says `{lean}`",
-                                    t.trim()
-                                ),
-                            )),
-                            Err(e) => problems.push(e),
-                        }
-                    }
-                    if !tc.dependencies.is_empty() {
-                        match art_text(
-                            v,
-                            tc.manifest_artifact.as_ref(),
-                            &g.id,
-                            "dependency manifest",
-                        )
-                        .map(|t| parse_lake_manifest(t).map_err(|e| (Class::Mismatched, e)))
-                        {
-                            Ok(Ok(pkgs)) => {
-                                let got: BTreeMap<_, _> = pkgs.into_iter().collect();
-                                let want: BTreeMap<_, _> =
-                                    tc.dependencies.iter().cloned().collect();
-                                if got == want {
-                                    let _ = write!(
-                                        outcome,
-                                        "; {} dependency revisions equal",
-                                        want.len()
-                                    );
-                                } else {
-                                    problems.push((
-                                        Class::Mismatched,
-                                        "dependency revisions differ from the pinned manifest"
-                                            .into(),
-                                    ));
-                                }
-                            }
-                            Ok(Err(e)) | Err(e) => problems.push(e),
-                        }
-                    }
-                }
-            }
-        }
-        "declaration-set" | "axiom-policy" | "statement-record" => {
-            let Some(d) = &r.declarations else {
-                problems.push((
-                    Class::Unsupported,
-                    "recheck needs a declarations block".into(),
-                ));
-                finish(v, &at, g, problems, outcome);
+    match name {
+        "physical_observation" => {
+            if !PHYSICAL_STATUS.contains(&d.status.as_str()) {
+                bad_status(v, &at, &d.status, PHYSICAL_STATUS);
                 return;
-            };
-            let names: Vec<&str> = d.items.iter().map(|i| i.name.as_str()).collect();
-            let name_set: BTreeSet<&str> = names.iter().copied().collect();
-            match g.kind.as_str() {
-                "declaration-set" => {
-                    match art_text(v, d.expected_artifact.as_ref(), &g.id, "declaration-list") {
-                        Ok(t) => {
-                            let exp = parse_decl_list(t);
-                            let exp_set: BTreeSet<&str> = exp.iter().map(String::as_str).collect();
-                            if exp_set.len() != exp.len() {
-                                problems.push((
-                                    Class::Mismatched,
-                                    "the expected list repeats a declaration".into(),
-                                ));
-                            }
-                            set_diff(
-                                &mut problems,
-                                "expected list",
-                                &exp_set,
-                                "record",
-                                &name_set,
-                            );
-                        }
-                        Err(e) => problems.push(e),
-                    }
-                    match art_text(v, d.axiom_report_artifact.as_ref(), &g.id, "axiom-report")
-                        .map(|t| parse_axiom_report(t).map_err(|e| (Class::Mismatched, e)))
-                    {
-                        Ok(Ok(rep)) => {
-                            let rn: Vec<&str> = rep.iter().map(|(n, _)| n.as_str()).collect();
-                            let rs: BTreeSet<&str> = rn.iter().copied().collect();
-                            if rs.len() != rn.len() {
-                                problems.push((
-                                    Class::Mismatched,
-                                    "the axiom report audits a declaration twice".into(),
-                                ));
-                            }
-                            set_diff(&mut problems, "axiom report", &rs, "record", &name_set);
-                        }
-                        Ok(Err(e)) | Err(e) => problems.push(e),
-                    }
-                    outcome = format!(
-                        "{} declarations; record, expected list and axiom report name the same set, each once",
-                        names.len()
+            }
+            if d.status == "evidence-submitted" {
+                if basis.is_empty() {
+                    v.add(
+                        Class::Unsupported,
+                        &at,
+                        "evidence-submitted with no physical-measurement gate",
                     );
                 }
-                "axiom-policy" => {
-                    let allowed: BTreeSet<&str> =
-                        d.allowed_axioms.iter().map(String::as_str).collect();
-                    match art_text(v, d.axiom_report_artifact.as_ref(), &g.id, "axiom-report")
-                        .map(|t| parse_axiom_report(t).map_err(|e| (Class::Mismatched, e)))
-                    {
-                        Ok(Ok(rep)) => {
-                            let rep: BTreeMap<&str, BTreeSet<&str>> = rep
-                                .iter()
-                                .map(|(n, a)| (n.as_str(), a.iter().map(String::as_str).collect()))
-                                .collect();
-                            let mut within = 0;
-                            for it in &d.items {
-                                let Some(observed) = rep.get(it.name.as_str()) else {
-                                    problems.push((
-                                        Class::Mismatched,
-                                        format!("`{}` is absent from the axiom report", it.name),
-                                    ));
-                                    continue;
-                                };
-                                match &it.axioms {
-                                    None => problems.push((
-                                        Class::Unsupported,
-                                        format!(
-                                            "`{}`: the record states no observed axioms",
-                                            it.name
-                                        ),
-                                    )),
-                                    Some(ax) => {
-                                        let rec: BTreeSet<&str> =
-                                            ax.iter().map(String::as_str).collect();
-                                        if &rec != observed {
-                                            problems.push((
-                                                Class::Mismatched,
-                                                format!("`{}`: the record lists {:?}; the report shows {:?}", it.name, rec, observed),
-                                            ));
-                                        }
-                                    }
-                                }
-                                let bad: Vec<&&str> = observed.difference(&allowed).collect();
-                                if bad.is_empty() {
-                                    within += 1;
-                                } else if g.result == "pass" {
-                                    problems.push((
-                                        Class::Unsupported,
-                                        format!("`{}` depends on disallowed axiom(s) {bad:?}; the gate claims `pass`", it.name),
-                                    ));
-                                }
-                            }
-                            outcome = format!(
-                                "{within} of {} declarations within {{{}}}",
-                                d.items.len(),
-                                d.allowed_axioms.join(", ")
-                            );
-                        }
-                        Ok(Err(e)) | Err(e) => problems.push(e),
+                for g in &basis {
+                    if g.kind != "physical-measurement" || g.artifacts.is_empty() {
+                        v.add(
+                            Class::Unsupported,
+                            &at,
+                            format!(
+                                "gate {} (kind `{}`) is not a physical measurement with pinned evidence; mathematical verification never establishes physical observation",
+                                g.id, g.kind
+                            ),
+                        );
                     }
                 }
-                _ => {
-                    match art_text(v, d.statement_artifact.as_ref(), &g.id, "statement-record")
-                        .map(|t| parse_statement_blocks(t).map_err(|e| (Class::Mismatched, e)))
-                    {
-                        Ok(Ok(blocks)) => {
-                            let mut by: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
-                            for (n, b) in &blocks {
-                                by.entry(n.as_str()).or_default().push(b.as_str());
+                basis_pass(v);
+            } else if !d.basis.is_empty() {
+                v.add(
+                    Class::Malformed,
+                    &at,
+                    format!("`{}` takes no basis", d.status),
+                );
+            }
+        }
+        "research_acceptance" => {
+            if !RESEARCH_STATUS.contains(&d.status.as_str()) {
+                bad_status(v, &at, &d.status, RESEARCH_STATUS);
+                return;
+            }
+            if d.status != "accepted" {
+                if d.authority.is_some() || d.requires.is_some() || !d.basis.is_empty() {
+                    v.add(
+                        Class::Malformed,
+                        &at,
+                        format!("status `{}` takes no authority, requires or basis (record reported decisions as observations)", d.status),
+                    );
+                }
+                return;
+            }
+            let Some(auth) = &d.authority else {
+                v.add(Class::Unsupported, &at, "acceptance names its authority");
+                return;
+            };
+            if d.date.is_none() {
+                v.add(Class::Unsupported, &at, "acceptance names its date");
+            }
+            let Some((_, required)) = reg.acceptance.iter().find(|(a, _)| a == auth) else {
+                v.add(
+                    Class::Unsupported,
+                    &at,
+                    format!("authority `{auth}` has no registered acceptance policy (external/registry.yaml)"),
+                );
+                return;
+            };
+            if let Some(q) = &d.requires {
+                let a: BTreeSet<&String> = q.iter().collect();
+                let b: BTreeSet<&String> = required.iter().collect();
+                if a != b {
+                    v.add(
+                        Class::Unsupported,
+                        &at,
+                        format!(
+                            "requirements are registry-controlled: `{auth}` requires {}; the record states {}",
+                            required.join(", "),
+                            q.join(", ")
+                        ),
+                    );
+                }
+            }
+            basis_pass(v);
+            for q in required {
+                let met = basis.iter().any(|g| {
+                    g.result == "pass"
+                        && match q.as_str() {
+                            "independent-replay" => {
+                                g.kind == "replay"
+                                    && g.independence == "asserted-independent"
+                                    && g.level == "reproduced"
                             }
-                            let (mut pinned, mut gap) = (0, vec![]);
-                            for it in &d.items {
-                                let Some(h) = &it.statement_sha256 else {
-                                    gap.push(it.name.as_str());
-                                    continue;
-                                };
-                                match by.get(it.name.as_str()).map(Vec::as_slice) {
-                                    Some([b]) => {
-                                        let actual = sha256_hex(b.as_bytes());
-                                        if &actual == h {
-                                            pinned += 1;
-                                        } else {
-                                            problems.push((
-                                                Class::Mismatched,
-                                                format!("`{}`: elaborated statement has SHA-256 {actual}; the record pins {h}", it.name),
-                                            ));
-                                        }
-                                    }
-                                    Some(_) => problems.push((
-                                        Class::Mismatched,
-                                        format!("`{}` appears more than once in the statement record", it.name),
-                                    )),
-                                    None => problems.push((
-                                        Class::Mismatched,
-                                        format!("`{}` has a pinned statement but no block in the statement record", it.name),
-                                    )),
-                                }
-                            }
-                            outcome = format!(
-                                "{pinned} of {} elaborated statements equal their pins",
-                                d.items.len()
-                            );
-                            if !gap.is_empty() {
-                                let _ = write!(
-                                    outcome,
-                                    "; without statement evidence: {}",
-                                    gap.join(", ")
-                                );
-                                let acknowledged = r
-                                    .obligations
-                                    .iter()
-                                    .any(|o| o.status == "open" && o.refs.contains(&g.id));
-                                if !acknowledged {
-                                    problems.push((
-                                        Class::Unsupported,
-                                        "declarations without statement evidence must be acknowledged by an open obligation referencing this gate".into(),
-                                    ));
-                                }
-                            }
+                            "rlt-review" => g.kind == "review",
+                            _ => false,
                         }
-                        Ok(Err(e)) | Err(e) => problems.push(e),
-                    }
+                });
+                if !met {
+                    v.add(
+                        Class::Unsupported,
+                        &at,
+                        match q.as_str() {
+                            "independent-replay" => "requirement `independent-replay` needs a passing replay gate, asserted-independent, at level `reproduced` (transcript-consistent); record the decision as a reported observation until then".to_string(),
+                            _ => format!("requirement `{q}` is met by no passing basis gate"),
+                        },
+                    );
+                }
+            }
+            for g in &basis {
+                if g.level == "reported" && !open_refs.contains(g.id.as_str()) {
+                    v.add(
+                        Class::Unsupported,
+                        &at,
+                        format!("basis gate {} is only reported; an open obligation must reference it until its evidence is pinned", g.id),
+                    );
+                }
+            }
+        }
+        "upstream_contribution" => {
+            if UPSTREAM_MAINTAINER_STATES.contains(&d.status.as_str()) {
+                v.add(
+                    Class::Unsupported,
+                    &at,
+                    format!(
+                        "status `{}` is a maintainer action; without a provenance mechanism it is recorded only as a reported observation (observations[])",
+                        d.status
+                    ),
+                );
+                return;
+            }
+            if !UPSTREAM_STATUS.contains(&d.status.as_str()) {
+                bad_status(v, &at, &d.status, UPSTREAM_STATUS);
+                return;
+            }
+            if d.status != "not-submitted"
+                && (d.pull_request.is_none() || d.head_commit.is_none() || d.observed.is_none())
+            {
+                v.add(
+                    Class::Malformed,
+                    &at,
+                    "a submitted contribution names pull_request, head_commit and observed",
+                );
+            }
+            if let Some(h) = &d.head_commit {
+                if h != &r.commit {
+                    v.add(
+                        Class::Mismatched,
+                        &at,
+                        format!(
+                            "head_commit `{h}` differs from source.commit `{}`",
+                            r.commit
+                        ),
+                    );
                 }
             }
         }
         _ => {}
-    }
-    finish(v, &at, g, problems, outcome);
-}
-
-fn set_diff(
-    problems: &mut Vec<(Class, String)>,
-    a_name: &str,
-    a: &BTreeSet<&str>,
-    b_name: &str,
-    b: &BTreeSet<&str>,
-) {
-    let only_a: Vec<&&str> = a.difference(b).collect();
-    let only_b: Vec<&&str> = b.difference(a).collect();
-    if !only_a.is_empty() {
-        problems.push((
-            Class::Mismatched,
-            format!("in the {a_name} but not the {b_name}: {only_a:?}"),
-        ));
-    }
-    if !only_b.is_empty() {
-        problems.push((
-            Class::Mismatched,
-            format!("in the {b_name} but not the {a_name}: {only_b:?}"),
-        ));
-    }
-}
-
-fn finish(v: &mut Validation, at: &str, g: &Gate, problems: Vec<(Class, String)>, outcome: String) {
-    if problems.is_empty() {
-        v.rechecks
-            .push((g.id.clone(), format!("{}: {outcome}", g.kind)));
-    } else {
-        v.rechecks.push((
-            g.id.clone(),
-            format!(
-                "{}: recheck disagrees ({} problem(s))",
-                g.kind,
-                problems.len()
-            ),
-        ));
-        for (c, m) in problems {
-            v.add(c, at, m);
-        }
     }
 }
 
 // ---------------------------------------------------------------------------
 // Listing.
 
-/// Every `external/records/*.yaml`, sorted by file name. Entries that are not
-/// regular `.yaml` files are reported as MALFORMED records.
+/// Every entry of `external/records/`, sorted by file name.
 pub fn list_records(root: &Path) -> Result<Vec<String>, String> {
     let dir = evidence_file_dir(root, RECORDS_DIR)?;
     let mut out = vec![];
     for e in std::fs::read_dir(dir).map_err(|e| format!("{RECORDS_DIR}: {}", e.kind()))? {
         let e = e.map_err(|e| e.to_string())?;
-        let name = e.file_name().to_string_lossy().to_string();
-        out.push(format!("{RECORDS_DIR}/{name}"));
+        out.push(format!("{RECORDS_DIR}/{}", e.file_name().to_string_lossy()));
     }
     out.sort();
     Ok(out)
@@ -2158,12 +3145,18 @@ fn row(t: &mut String, label: &str, value: &str) {
     let _ = writeln!(t, "{label:<16}{value}");
 }
 
-fn dim_status<'a>(r: &'a Record, name: &str) -> &'a str {
-    r.dimensions
-        .iter()
-        .find(|(n, _)| n == name)
-        .map(|(_, d)| d.status.as_str())
-        .unwrap_or("?")
+fn coverage_text(c: &Coverage) -> String {
+    format!(
+        "{} of {} declarations have a pinned elaborated statement",
+        c.pinned, c.total
+    )
+}
+
+fn observation_text(o: &Observation) -> String {
+    format!(
+        "reported {} by {} on {} ({})",
+        o.state, o.by, o.date, o.method
+    )
 }
 
 pub fn render_text(v: &Validation, full: bool) -> String {
@@ -2188,9 +3181,17 @@ pub fn render_text(v: &Validation, full: bool) -> String {
             &format!("{} @ {}", r.repository, r.commit),
         );
         if let Some((br, bc)) = &r.baseline {
-            row(&mut t, "baseline", &format!("{br} @ {bc}"));
+            row(
+                &mut t,
+                "baseline",
+                &format!("{br} @ {bc} (ancestry: scripts/check-external.py --git)"),
+            );
         }
-        let verified = v.artifacts.values().filter(|s| s.verified()).count();
+        let verified = r
+            .artifacts
+            .iter()
+            .filter(|a| v.artifacts.get(&a.id).is_some_and(|s| s.verified()))
+            .count();
         row(
             &mut t,
             "artifacts",
@@ -2205,14 +3206,17 @@ pub fn render_text(v: &Validation, full: bool) -> String {
                 &mut t,
                 "declarations",
                 &format!(
-                    "{} ({} research, {} upstream, {} test); allowed axioms {{{}}}",
+                    "{} ({} research, {} upstream, {} test); axiom policy `{}`",
                     d.items.len(),
                     o("research"),
                     o("upstream"),
                     o("test"),
-                    d.allowed_axioms.join(", ")
+                    d.axiom_policy
                 ),
             );
+        }
+        if let Some(c) = &v.statement_coverage {
+            row(&mut t, "statements", &coverage_text(c));
         }
         if full {
             let _ = writeln!(t);
@@ -2226,6 +3230,9 @@ pub fn render_text(v: &Validation, full: bool) -> String {
                 let _ = writeln!(t, "  {n:<32}{}{basis}", d.status);
                 if let Some(s) = &d.scope {
                     let _ = writeln!(t, "  {:<32}scope: {s}", "");
+                }
+                for o in &d.observations {
+                    let _ = writeln!(t, "  {:<32}{}", "", observation_text(o));
                 }
             }
             let _ = writeln!(t);
@@ -2272,8 +3279,31 @@ pub fn render_text(v: &Validation, full: bool) -> String {
             let _ = writeln!(t);
         }
     }
-    for (g, o) in &v.rechecks {
-        row(&mut t, "recheck", &format!("{g} {o}"));
+    for (n, c) in &v.checks {
+        if c.ran {
+            row(
+                &mut t,
+                "check",
+                &format!(
+                    "{n}: {}{}",
+                    if c.problems == 0 {
+                        ""
+                    } else {
+                        "DISAGREES — "
+                    },
+                    c.outcome
+                ),
+            );
+        } else {
+            row(
+                &mut t,
+                "check",
+                &format!("{n}: not run (evidence not pinned)"),
+            );
+        }
+    }
+    for (id, line) in &v.replays {
+        row(&mut t, "replay", &format!("{id} {line}"));
     }
     if v.findings.is_empty() {
         row(&mut t, "findings", "none");
@@ -2300,7 +3330,7 @@ pub fn to_json(v: &Validation) -> Json {
     let s = |x: &str| Json::Str(x.to_string());
     let strs = |xs: &[String]| Json::Arr(xs.iter().map(|x| s(x)).collect());
     let mut o: Vec<(String, Json)> = vec![
-        ("format".into(), s("rlt-external-validation/1")),
+        ("format".into(), s("rlt-external-validation/2")),
         ("record_path".into(), s(&v.record_path)),
     ];
     if let Some(r) = &v.record {
@@ -2347,6 +3377,15 @@ pub fn to_json(v: &Validation) -> Json {
                             Json::Obj(vec![
                                 ("status".into(), s(&d.status)),
                                 ("basis".into(), strs(&d.basis)),
+                                (
+                                    "reported_observations".into(),
+                                    Json::Arr(
+                                        d.observations
+                                            .iter()
+                                            .map(|x| s(&observation_text(x)))
+                                            .collect(),
+                                    ),
+                                ),
                             ]),
                         )
                     })
@@ -2386,11 +3425,39 @@ pub fn to_json(v: &Validation) -> Json {
         ));
     }
     o.push((
-        "rechecks".into(),
+        "statement_coverage".into(),
+        match &v.statement_coverage {
+            None => Json::Null,
+            Some(c) => Json::Obj(vec![
+                ("pinned".into(), Json::Int(c.pinned as i64)),
+                ("total".into(), Json::Int(c.total as i64)),
+                ("without".into(), strs(&c.without)),
+            ]),
+        },
+    ));
+    o.push((
+        "checks".into(),
         Json::Arr(
-            v.rechecks
+            v.checks
                 .iter()
-                .map(|(g, x)| Json::Obj(vec![("gate".into(), s(g)), ("outcome".into(), s(x))]))
+                .map(|(n, c)| {
+                    Json::Obj(vec![
+                        ("check".into(), s(n)),
+                        ("ran".into(), Json::Bool(c.ran)),
+                        ("complete".into(), Json::Bool(c.complete)),
+                        ("problems".into(), Json::Int(c.problems as i64)),
+                        ("outcome".into(), s(&c.outcome)),
+                    ])
+                })
+                .collect(),
+        ),
+    ));
+    o.push((
+        "replays".into(),
+        Json::Arr(
+            v.replays
+                .iter()
+                .map(|(id, x)| Json::Obj(vec![("id".into(), s(id)), ("outcome".into(), s(x))]))
                 .collect(),
         ),
     ));
@@ -2439,8 +3506,8 @@ pub fn list_report(root: &Path) -> (String, i32) {
         let (id, research, upstream) = match &v.record {
             Some(r) => (
                 r.id.clone(),
-                dim_status(r, "research_acceptance").to_string(),
-                dim_status(r, "upstream_contribution").to_string(),
+                r.dim("research_acceptance").status.clone(),
+                r.dim("upstream_contribution").status.clone(),
             ),
             None => ("-".into(), "-".into(), "-".into()),
         };
