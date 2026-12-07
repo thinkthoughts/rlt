@@ -1,7 +1,7 @@
 import Mathlib
 
 /- RLT-LG-005A: generic peeling, candidate source, compilation pending.
-   The full finite sum and strict-partition indexing are subsequent obligations. -/
+   Generic finite sum candidate included; strict-partition indexing remains pending. -/
 namespace RltLg.Peeling
 
 variable {P : Type*} [PartialOrder P]
@@ -135,5 +135,115 @@ theorem glue_peel (j : ℕ) (f : P → ℕ) :
 #print axioms glue_valid
 #print axioms cut_glue
 #print axioms glue_peel
+
+
+def Ideals (P : Type*) [PartialOrder P] := {I : Set P // Lower I}
+
+def Assignments (D : Set P) (j : ℕ) := {f : P → ℕ // Valid D j f}
+def TwoAssignments (D : Set P) := {f : P → ℕ // TwoValid D f}
+
+def Fibers (D : Set P) (j : ℕ) (I : Ideals P) :=
+  Assignments (restrictD D I.val) j ×
+    TwoAssignments (restrictD D I.valᶜ)
+
+def splitAssignment (D : Set P) (j : ℕ) (f : Assignments D (j+1)) :
+    Σ I : Ideals P, Fibers D j I :=
+  ⟨⟨cut j f.val, cut_lower D j f.property⟩,
+    ⟨⟨fun x => f.val x.val, peel_lower D j f.property⟩,
+     ⟨fun x => f.val x.val - 2*j, peel_upper D j f.property⟩⟩⟩
+
+noncomputable def joinAssignment (D : Set P) (j : ℕ) (hj : 1 ≤ j)
+    (z : Σ I : Ideals P, Fibers D j I) : Assignments D (j+1) :=
+  ⟨glue z.1.val j z.2.1.val z.2.2.val,
+    glue_valid D z.1.val j hj z.1.property z.2.1.property z.2.2.property⟩
+
+theorem join_split (D : Set P) (j : ℕ) (hj : 1 ≤ j)
+    (f : Assignments D (j+1)) :
+    joinAssignment D j hj (splitAssignment D j f) = f := by
+  apply Subtype.ext
+  exact glue_peel j f.val
+
+theorem split_join (D : Set P) (j : ℕ) (hj : 1 ≤ j)
+    (z : Σ I : Ideals P, Fibers D j I) :
+    splitAssignment D j (joinAssignment D j hj z) = z := by
+  classical
+  obtain ⟨⟨I,hI⟩,a,b⟩ := z
+  have hcut : cut j (glue I j a.val b.val) = I :=
+    cut_glue D I j a.property hj
+  -- Sigma equality requires transporting the two restricted domains.
+  have hidx : (splitAssignment D j
+      (joinAssignment D j hj ⟨⟨I,hI⟩,a,b⟩)).1 = ⟨I,hI⟩ :=
+    Subtype.ext hcut
+  apply Sigma.ext hidx
+  -- Eliminate transport by generalizing the computed cut and its equality.
+  change HEq
+    (splitAssignment D j (joinAssignment D j hj ⟨⟨I,hI⟩,a,b⟩)).2
+    (a,b)
+  unfold splitAssignment joinAssignment
+  generalize cut j (glue I j a.val b.val) = J at hcut ⊢
+  subst J
+  apply heq_of_eq
+  apply Prod.ext
+  · apply Subtype.ext
+    funext x
+    simp [glue,x.property]
+  · apply Subtype.ext
+    funext x
+    have hx : x.val ∉ I := x.property
+    simp [glue,hx]
+
+noncomputable def peelingEquiv (D : Set P) (j : ℕ) (hj : 1 ≤ j) :
+    Assignments D (j+1) ≃ (Σ I : Ideals P, Fibers D j I) where
+  toFun := splitAssignment D j
+  invFun := joinAssignment D j hj
+  left_inv := join_split D j hj
+  right_inv := split_join D j hj
+
+noncomputable instance idealsFinite [Finite P] : Finite (Ideals P) :=
+  inferInstanceAs (Finite {I : Set P // Lower I})
+
+noncomputable instance assignmentsFinite [Finite P] (D : Set P) (j : ℕ) :
+    Finite (Assignments D j) := by
+  let e : Assignments D j ↪ (P → Fin (2*j+1)) :=
+    { toFun := fun f x => ⟨f.val x, by
+        have h := (f.property.1 x).2
+        omega⟩
+      inj' := by
+        intro f g h
+        apply Subtype.ext
+        funext x
+        exact congrArg (fun p => (p x).val) h }
+  exact Finite.of_injective e e.injective
+
+noncomputable instance twoAssignmentsFinite [Finite P] (D : Set P) :
+    Finite (TwoAssignments D) := by
+  let e : TwoAssignments D ↪ (P → Fin 2) :=
+    { toFun := fun f x => ⟨f.val x, f.property.1 x⟩
+      inj' := by
+        intro f g h
+        apply Subtype.ext
+        funext x
+        exact congrArg (fun p => (p x).val) h }
+  exact Finite.of_injective e e.injective
+
+/-- Finite counting identity over all lower ideals, including the empty
+    and full ideals. The explicit Fintype parameter fixes the sum index. -/
+theorem peeling_count [Finite P] [Fintype (Ideals P)]
+    (D : Set P) (j : ℕ) (hj : 1 ≤ j) :
+    Nat.card (Assignments D (j+1)) =
+      ∑ I : Ideals P,
+        Nat.card (Assignments (restrictD D I.val) j) *
+        Nat.card (TwoAssignments (restrictD D I.valᶜ)) := by
+  classical
+  letI (I : Ideals P) : Fintype (Fibers D j I) := Fintype.ofFinite _
+  rw [Nat.card_congr (peelingEquiv D j hj), Nat.card_eq_fintype_card,
+    Fintype.card_sigma]
+  apply Finset.sum_congr rfl
+  intro I hI
+  rw [← Nat.card_eq_fintype_card]
+  exact Nat.card_prod
+
+#print axioms peelingEquiv
+#print axioms peeling_count
 
 end RltLg.Peeling
