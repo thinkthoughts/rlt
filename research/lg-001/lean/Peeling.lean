@@ -104,6 +104,7 @@ theorem glue_valid (D I : Set P) (j : ℕ) (hj : 1 ≤ j)
     · have hz := hb.2.2 ⟨x,h⟩ hx
       refine ⟨j,?_⟩
       simp [glue,h,hz,Nat.mul_comm]
+      omega
 
 theorem cut_glue (D I : Set P) (j : ℕ)
     {a : I → ℕ} {b : (↥(Iᶜ : Set P)) → ℕ}
@@ -179,22 +180,26 @@ theorem split_join (D : Set P) (j : ℕ) (hj : 1 ≤ j)
       (joinAssignment D j hj ⟨⟨I,hI⟩,a,b⟩)).1 = ⟨I,hI⟩ :=
     Subtype.ext hcut
   apply Sigma.ext hidx
-  -- Eliminate transport by generalizing the computed cut and its equality.
-  change HEq
-    (splitAssignment D j (joinAssignment D j hj ⟨⟨I,hI⟩,a,b⟩)).2
-    (a,b)
-  unfold splitAssignment joinAssignment
-  generalize cut j (glue I j a.val b.val) = J at hcut ⊢
-  subst J
-  apply heq_of_eq
-  apply Prod.ext
-  · apply Subtype.ext
-    funext x
-    simp [glue,x.property]
-  · apply Subtype.ext
-    funext x
-    have hx : x.val ∉ I := x.property
-    simp [glue,hx]
+  -- Transport an arbitrary fiber along its index equality first.
+  have aux (J : Ideals P) (hJ : J = (⟨I,hI⟩ : Ideals P))
+      (c : Fibers D j J)
+      (hl : ∀ x : J.val, c.1.val x = glue I j a.val b.val x.val)
+      (hu : ∀ x : ↥(J.valᶜ : Set P),
+        c.2.val x = glue I j a.val b.val x.val - 2*j) :
+      HEq c (a,b) := by
+    subst J
+    apply heq_of_eq
+    apply Prod.ext
+    · apply Subtype.ext
+      funext x
+      rw [hl x]
+      simp [glue,x.property]
+    · apply Subtype.ext
+      funext x
+      rw [hu x]
+      have hx : x.val ∉ I := x.property
+      simp [glue,hx]
+  exact aux _ hidx _ (fun _ => rfl) (fun _ => rfl)
 
 noncomputable def peelingEquiv (D : Set P) (j : ℕ) (hj : 1 ≤ j) :
     Assignments D (j+1) ≃ (Σ I : Ideals P, Fibers D j I) where
