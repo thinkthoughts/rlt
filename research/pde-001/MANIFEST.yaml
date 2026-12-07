@@ -1,0 +1,18 @@
+research: RLT-PDE-001
+status: SOURCE_REGISTERED
+acceptance: PENDING
+rlt_base: 58f1d40b3e07fb0e2681e5208da319a1f388a7ce
+lean: leanprover/lean4:v4.36.0
+mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+sources:
+  FloatLib:
+    fork: https://github.com/thinkthoughts/FloatLib
+    commit: cae852a3ad458573386ec4574c0a46960fb5ac30
+  SymLean:
+    fork: https://github.com/thinkthoughts/SymLean
+    commit: 27d1ee4cf3ecfca6255ab19679a7850be10caa10
+    floatlib_dependency: cae852a3ad458573386ec4574c0a46960fb5ac30
+    dslean_dependency: 996f7439f995c28b221306c842edaece8b214a49
+baseline_build: NOT_RUN
+independent_oracle: NOT_RUN
+kernel_replay: NOT_RUN
