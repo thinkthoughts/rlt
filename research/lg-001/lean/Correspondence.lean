@@ -104,7 +104,8 @@ theorem ideal_rows (k : List ℕ) (hk : Window.StrictPartition k)
       (∀ a, Window.height k ≤ a → l a = 0) := by
   dsimp
   have ht := idealImage_triangle k I
-  have hd := idealImage_downward k hk I
+  have hd : IdealRows.Downward (idealImage (Window.Diagram k) I.val) :=
+    idealImage_downward k hk I
   exact ⟨IdealRows.rows_reconstruct _ _ ht hd (idealImage_bound k I),
     IdealRows.extracted_strict _ _ ht hd,
     fun a ha => IdealRows.rowLength_zero_of_ge _ _ _ ht ha⟩
