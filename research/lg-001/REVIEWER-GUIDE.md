@@ -1,6 +1,6 @@
 # RLT-LG — External reviewer guide
 
-Status: fresh project replay PASS, evidence sealing and external review pending (December 7, 2026).
+Status: fresh project replay and evidence publication PASS; external review pending (December 7, 2026).
 
 ## What to review
 
@@ -13,7 +13,7 @@ Source paper: Grandpa Rick and Clio Vega, *Strict reciprocity for Schubert varie
 - [Statement fidelity review](supplement/FIDELITY-007E.md) and [elaborated statement export](supplement/Statements007E.lean).
 - [Fresh replay procedure](supplement/replay_007f.sh), [reported result](supplement/REPLAY-007F-4.md), and [development-to-fresh comparison](supplement/CORRESPONDENCE-007F-5.md).
 - [Computational replay](supplement/REPLAY-007F-2.md).
-- [Evidence sealing candidate](supplement/seal_007g.py). Raw declaration-specific logs are not yet published.
+- [Evidence sealing candidate](supplement/seal_007g.py). Raw declaration-specific logs are published in the [pinned evidence package](https://github.com/thinkthoughts/rlt/tree/ef4a99aa58a9c7a94dca1befa6a72db6a81031de/research/lg-001/evidence/007g). All 25 evidence files passed SHA-256 verification before publication. Manifest digest: `e560859d560f39a11998d88dfee32ff316c4f1a3bc5e4a95c52e21ba67527ed9`.
 
 ## Reported verification
 
