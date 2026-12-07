@@ -34,6 +34,7 @@ theorem ordinary_rank_witness (k : List ℕ) (n : ℕ) (hn : height k ≤ n) :
   constructor
   · intro x
     have h := rank_le_height k x.property
+    change 1 ≤ rank x.val ∧ rank x.val ≤ n
     constructor
     · unfold rank; omega
     · omega
@@ -86,7 +87,7 @@ theorem ordinary_pos_iff (k : List ℕ) (hk : StrictPartition k)
     exact (ordinary_exists_iff k hk hne n).mp ⟨f,hf⟩
   · intro h
     obtain ⟨f,hf⟩ := (ordinary_exists_iff k hk hne n).mpr h
-    exact ⟨⟨f,hf⟩⟩
+    exact ⟨⟨⟨f,hf⟩⟩, inferInstance⟩
 
 theorem ordinary_mono (k : List ℕ) {n m : ℕ} (hnm : n ≤ m) :
     OmegaStrict k n ≤ OmegaStrict k m := by
@@ -96,7 +97,7 @@ theorem ordinary_mono (k : List ℕ) {n m : ℕ} (hnm : n ≤ m) :
       inj' := by
         intro f g h
         apply Subtype.ext
-        exact congrArg Subtype.val h }
+        exact congrArg (fun a : OrdinaryAssignments (Diagram k) m => a.val) h }
   unfold OmegaStrict
   exact Nat.card_le_card_of_injective e e.injective
 
