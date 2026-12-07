@@ -36,6 +36,7 @@ theorem peel_lower (D : Set P) (j : ℕ) {f : P → ℕ}
     have h := x.property
     change f x.val < 2*j at h
     have hp := (hf.1 x.val).1
+    change 1 ≤ f x.val ∧ f x.val ≤ 2*j-1
     omega
   · intro x y h
     exact hf.2.1 h
@@ -50,25 +51,28 @@ theorem peel_upper (D : Set P) (j : ℕ) {f : P → ℕ}
   · intro x
     have hx : ¬ f x.val < 2*j := x.property
     have hu := (hf.1 x.val).2
+    change f x.val - 2*j < 2
     omega
   · intro x y h
     have hx : ¬ f x.val < 2*j := x.property
     have hy : ¬ f y.val < 2*j := y.property
     have hh := hf.2.1 h
+    change f x.val - 2*j < f y.val - 2*j
     omega
   · intro x hx
     obtain ⟨n,hn⟩ := hf.2.2 x.val hx
     have hl : ¬ f x.val < 2*j := x.property
     have hu := (hf.1 x.val).2
+    change f x.val - 2*j = 0
     omega
 
 noncomputable def glue (I : Set P) (j : ℕ)
-    (a : I → ℕ) (b : Iᶜ → ℕ) (x : P) : ℕ := by
+    (a : I → ℕ) (b : (↥(Iᶜ : Set P)) → ℕ) (x : P) : ℕ := by
   classical
   exact if h : x ∈ I then a ⟨x,h⟩ else 2*j + b ⟨x,h⟩
 
 theorem glue_valid (D I : Set P) (j : ℕ) (hj : 1 ≤ j)
-    (hi : Lower I) {a : I → ℕ} {b : Iᶜ → ℕ}
+    (hi : Lower I) {a : I → ℕ} {b : (↥(Iᶜ : Set P)) → ℕ}
     (ha : Valid (restrictD D I) j a)
     (hb : TwoValid (restrictD D Iᶜ) b) :
     Valid D (j+1) (glue I j a b) := by
@@ -91,7 +95,7 @@ theorem glue_valid (D I : Set P) (j : ℕ) (hj : 1 ≤ j)
       omega
     · exact False.elim (hx (hi (le_of_lt hxy) hy))
     · have h := hb.2.1
-        (show (⟨x,hx⟩ : Iᶜ) < ⟨y,hy⟩ from hxy)
+        (show (⟨x,hx⟩ : (↥(Iᶜ : Set P))) < ⟨y,hy⟩ from hxy)
       simp only [glue,dif_neg hx,dif_neg hy]
       omega
   · intro x hx
@@ -102,7 +106,7 @@ theorem glue_valid (D I : Set P) (j : ℕ) (hj : 1 ≤ j)
       simp [glue,h,hz,Nat.mul_comm]
 
 theorem cut_glue (D I : Set P) (j : ℕ)
-    {a : I → ℕ} {b : Iᶜ → ℕ}
+    {a : I → ℕ} {b : (↥(Iᶜ : Set P)) → ℕ}
     (ha : Valid (restrictD D I) j a) (hj : 1 ≤ j) :
     cut j (glue I j a b) = I := by
   classical
@@ -235,13 +239,16 @@ theorem peeling_count [Finite P] [Fintype (Ideals P)]
         Nat.card (Assignments (restrictD D I.val) j) *
         Nat.card (TwoAssignments (restrictD D I.valᶜ)) := by
   classical
+  letI (I : Ideals P) : Finite (Fibers D j I) := by
+    unfold Fibers
+    infer_instance
   letI (I : Ideals P) : Fintype (Fibers D j I) := Fintype.ofFinite _
   rw [Nat.card_congr (peelingEquiv D j hj), Nat.card_eq_fintype_card,
     Fintype.card_sigma]
   apply Finset.sum_congr rfl
   intro I hI
   rw [← Nat.card_eq_fintype_card]
-  exact Nat.card_prod
+  exact Nat.card_prod _ _
 
 #print axioms peelingEquiv
 #print axioms peeling_count
