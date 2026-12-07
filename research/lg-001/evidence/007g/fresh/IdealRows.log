@@ -1,0 +1,4 @@
+'RltLg.IdealRows.rows_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.extracted_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.rows_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.rowLength_mono' depends on axioms: [propext, Classical.choice, Quot.sound]

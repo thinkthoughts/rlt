@@ -1,0 +1,24 @@
+'RltLg.Window.exists_iff_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.assignmentEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.diagram_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShiftedWindow.lean:344:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ShiftedWindow.lean:347:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'RltLg.Window.height_staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.chain_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.N_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.N_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.N_empty' depends on axioms: [propext, Classical.choice, Quot.sound]

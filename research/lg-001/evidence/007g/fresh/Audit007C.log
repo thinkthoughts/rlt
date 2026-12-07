@@ -1,0 +1,149 @@
+'RltLg.Valid' does not depend on any axioms
+'RltLg.ThreeChain' does not depend on any axioms
+'RltLg.BadDiagonal' does not depend on any axioms
+'RltLg.Isolated' does not depend on any axioms
+'RltLg.no_three_chain' depends on axioms: [propext, Quot.sound]
+'RltLg.no_bad_diagonal' depends on axioms: [propext, Quot.sound]
+'RltLg.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.canonical_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.valid_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.forced_lower' depends on axioms: [propext, Quot.sound]
+'RltLg.forced_upper' depends on axioms: [propext, Quot.sound]
+'RltLg.Free' does not depend on any axioms
+'RltLg.Assignments' does not depend on any axioms
+'RltLg.forced_eq_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.extendAssignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.extend_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.assignmentEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.V_zero_of_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.V_eq_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.lemma_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.Box' does not depend on any axioms
+'RltLg.Window.Before' does not depend on any axioms
+'RltLg.Window.rank' does not depend on any axioms
+'RltLg.Window.Diagram' does not depend on any axioms
+'RltLg.Window.StrictPartition' does not depend on any axioms
+'RltLg.Window.Valid' does not depend on any axioms
+'RltLg.Window.Assignments' does not depend on any axioms
+'RltLg.Window.rank_strict' depends on axioms: [propext, Quot.sound]
+'RltLg.Window.rank_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.Staircase' does not depend on any axioms
+'RltLg.Window.chain_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.necessary_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.exists_iff_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.valid_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.assignmentEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.row_end_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.diagram_downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.pathBox' does not depend on any axioms
+'RltLg.Window.path_rank' depends on axioms: [propext, Quot.sound]
+'RltLg.Window.path_before' depends on axioms: [propext, Quot.sound]
+'RltLg.Window.staircase_of_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.diagram_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.rank_le_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.height_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.chain_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.height_staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.diagramEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.diagramFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.boundedEmbedding' depends on axioms: [propext, Quot.sound]
+'RltLg.Window.assignmentsFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.N_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.N_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Window.N_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.Valid' does not depend on any axioms
+'RltLg.Peeling.TwoValid' does not depend on any axioms
+'RltLg.Peeling.Lower' does not depend on any axioms
+'RltLg.Peeling.cut' does not depend on any axioms
+'RltLg.Peeling.cut_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.restrictD' does not depend on any axioms
+'RltLg.Peeling.peel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.peel_upper' depends on axioms: [propext, Quot.sound]
+'RltLg.Peeling.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.glue_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.cut_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.glue_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.Ideals' does not depend on any axioms
+'RltLg.Peeling.Assignments' does not depend on any axioms
+'RltLg.Peeling.TwoAssignments' does not depend on any axioms
+'RltLg.Peeling.Fibers' depends on axioms: [propext]
+'RltLg.Peeling.splitAssignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.joinAssignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.join_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.split_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.peelingEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.idealsFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.assignmentsFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.twoAssignmentsFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.peeling_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.Box' does not depend on any axioms
+'RltLg.IdealRows.Triangle' does not depend on any axioms
+'RltLg.IdealRows.Downward' does not depend on any axioms
+'RltLg.IdealRows.Rows' does not depend on any axioms
+'RltLg.IdealRows.StrictRows' does not depend on any axioms
+'RltLg.IdealRows.rows_triangle' does not depend on any axioms
+'RltLg.IdealRows.rows_downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.rowLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.rowLength_le_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.member_le_rowLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.positive_row_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.rows_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.extracted_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.rows_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.rowLength_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.IdealRows.rowLength_zero_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Correspondence.diagonal' does not depend on any axioms
+'RltLg.Correspondence.before_iff_lt' does not depend on any axioms
+'RltLg.Correspondence.window_valid_iff' depends on axioms: [propext]
+'RltLg.Correspondence.windowEquiv' depends on axioms: [propext]
+'RltLg.Correspondence.twoEquiv' does not depend on any axioms
+'RltLg.Correspondence.N_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Correspondence.V_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Correspondence.idealImage' does not depend on any axioms
+'RltLg.Correspondence.idealImage_subset' does not depend on any axioms
+'RltLg.Correspondence.idealImage_downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Correspondence.idealImage_triangle' depends on axioms: [propext]
+'RltLg.Correspondence.idealImage_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Correspondence.ideal_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Correspondence.diagram_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.PartitionLists.supportLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.PartitionLists.positive_iff_lt_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.PartitionLists.toList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.PartitionLists.toList_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.PartitionLists.toList_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.PartitionLists.diagram_injective_strict' depends on axioms: [propext, Quot.sound]
+'RltLg.PartitionLists.Subpartitions' does not depend on any axioms
+'RltLg.PartitionLists.idealToPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.PartitionLists.partitionToIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.PartitionLists.partition_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.PartitionLists.idealToPartition_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.PartitionLists.idealPartitionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Recursion.skew' does not depend on any axioms
+'RltLg.Recursion.lowerOrderEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Recursion.upperOrderEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Recursion.validOrderEquiv' depends on axioms: [propext, Quot.sound]
+'RltLg.Recursion.twoOrderEquiv' depends on axioms: [propext, Quot.sound]
+'RltLg.Recursion.lower_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Recursion.upper_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Recursion.subpartitionsFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Recursion.lemma_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.OrdinaryValid' does not depend on any axioms
+'RltLg.StatementCoverage.OrdinaryAssignments' does not depend on any axioms
+'RltLg.StatementCoverage.ordinaryEmbedding' depends on axioms: [propext, Quot.sound]
+'RltLg.StatementCoverage.ordinaryFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.OmegaStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.ordinary_rank_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.ordinary_chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.ordinary_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.ordinary_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.ordinary_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.ordinary_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.UpperIn' does not depend on any axioms
+'RltLg.StatementCoverage.diagonal_predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.V_empty_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.V_self_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.StatementCoverage.fullPartition' does not depend on any axioms
+'RltLg.StatementCoverage.lemma_4_2_separated' depends on axioms: [propext, Classical.choice, Quot.sound]

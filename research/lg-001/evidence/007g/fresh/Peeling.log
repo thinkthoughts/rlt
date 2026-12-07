@@ -1,0 +1,38 @@
+Peeling.lean:84:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+Peeling.lean:87:22: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+Peeling.lean:94:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+Peeling.lean:94:33: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+Peeling.lean:99:22: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+Peeling.lean:99:33: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+Peeling.lean:118:20: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+Peeling.lean:122:20: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+Peeling.lean:135:20: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+Peeling.lean:127:0: warning: automatically included section variable(s) unused in theorem `RltLg.Peeling.glue_peel`:
+  [PartialOrder P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [PartialOrder P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'RltLg.Peeling.peel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.peel_upper' depends on axioms: [propext, Quot.sound]
+'RltLg.Peeling.glue_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.cut_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.glue_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Peeling.lean:247:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Peeling.lean:250:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'RltLg.Peeling.peelingEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Peeling.peeling_count' depends on axioms: [propext, Classical.choice, Quot.sound]

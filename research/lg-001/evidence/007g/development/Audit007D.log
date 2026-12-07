@@ -1,0 +1,374 @@
+LG007D	Peeling	RltLg.Peeling.TwoAssignments	
+LG007D	ShiftedWindow	RltLg.Window.chain_length_le._proof_1_5	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.no_bad_diagonal._proof_1_1	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.assignmentsFinite	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.twoEquiv._closed_0	
+LG007D	ShiftedWindow	RltLg.Window.rank_witness._proof_1_4	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.upperOrderEquiv._proof_9	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.positive_iff_lt_support._proof_1_1	propext,Quot.sound
+LG007D	Peeling	RltLg.Peeling.twoAssignmentsFinite	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.canonical	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.fullPartition._redArg	
+LG007D	ShiftedWindow	RltLg.Window.exists_iff_window._proof_1_1	propext,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.windowEquiv._proof_2	propext
+LG007D	ShiftedWindow	RltLg.Window.height_staircase	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.windowEquiv._proof_3	propext
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._boxed	
+LG007D	PartitionLists	RltLg.PartitionLists.supportLength	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.windowEquiv._proof_4	propext
+LG007D	Peeling	RltLg.Peeling.glue_peel._proof_1_2	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.diagram_downward._proof_1_3	propext,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_exists_iff._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.idealToPartition._proof_3	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._proof_1	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.windowEquiv._proof_5	propext
+LG007D	ShiftedWindow	RltLg.Window.row_end_mono._proof_1	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._closed_1	
+LG007D	ShiftedWindow	RltLg.Window.path_before._proof_1_2	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._proof_2	
+LG007D	Recursion	RltLg.Recursion.validOrderEquiv._boxed	
+LG007D	Recursion	RltLg.Recursion.twoOrderEquiv._redArg	
+LG007D	StatementCoverage	RltLg.StatementCoverage.OmegaStrict	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.cut_glue._proof_1_2	propext,Quot.sound
+LG007D	Peeling	RltLg.Peeling.assignmentsFinite	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.staircase_of_box._proof_1_4	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.diagram_downward	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.twoEquiv._lam_0	
+LG007D	IdealRows	RltLg.IdealRows.rowLength_le_of_bound	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.height_attained._proof_1_3	propext,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.twoEquiv._proof_6	
+LG007D	PartitionLists	RltLg.PartitionLists.idealPartitionEquiv._proof_2	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.path_before._proof_1_3	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.row_end_mono._proof_1_6	propext,Quot.sound
+LG007D	TwoValue	RltLg.extendAssignment	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.Valid	
+LG007D	Correspondence	RltLg.Correspondence.idealImage_subset	
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_exists_iff._proof_1_2	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.Triangle	
+LG007D	StatementCoverage	RltLg.StatementCoverage.diagonal_predecessor._proof_1_5	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lower_count	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rows_reconstruct._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.upperOrderEquiv._proof_7	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.chain_length_le._proof_1_2	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_mono	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._proof_8	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.glue.eq_1	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_pos_iff	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.twoOrderEquiv._proof_4	propext,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.diagram_injective_strict._proof_1_5	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.twoOrderEquiv._proof_2	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.rank	
+LG007D	Peeling	RltLg.Peeling.split_join	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.fullPartition._redArg._boxed	
+LG007D	Peeling	RltLg.Peeling.cut_glue	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rows_reconstruct._proof_1_2	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.positive_iff_lt_support._proof_1_6	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.windowEquiv._closed_1	
+LG007D	Peeling	RltLg.Peeling.assignmentsFinite._proof_1	propext,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.V_empty_type	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.no_three_chain._proof_1_1	propext,Quot.sound
+LG007D	TwoValue	RltLg.ThreeChain	
+LG007D	IdealRows	RltLg.IdealRows.rows_injective	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.glue_valid._proof_1_5	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.diagramEmbedding._proof_1	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.idealsFinite	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_rank_witness	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.forced_upper	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.path_before	propext,Quot.sound
+LG007D	TwoValue	RltLg.canonical_valid._proof_1_1	propext,Quot.sound
+LG007D	Peeling	RltLg.Peeling.joinAssignment	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinaryEmbedding	propext,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_exists_iff	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.twoEquiv	
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._proof_4	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.extracted_strict._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.Diagram	
+LG007D	IdealRows	RltLg.IdealRows.rows_injective._proof_1_6	propext,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.positive_iff_lt_support._proof_1_4	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.partitionToIdeal._boxed	
+LG007D	Recursion	RltLg.Recursion.twoOrderEquiv	propext,Quot.sound
+LG007D	TwoValue	RltLg.extendAssignment.eq_1	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rowLength_mono	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.necessary_window._proof_1_1	propext,Quot.sound
+LG007D	Peeling	RltLg.Peeling.glue_valid._proof_1_4	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.boundedEmbedding	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.chain_lower_bound._proof_1_1	propext,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.idealImage_downward	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.toList	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rows_downward._proof_1_2	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_exists_iff._proof_1_3	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.twoOrderEquiv._proof_1	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.height_attained._proof_1_2	propext,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rows_injective._proof_1_5	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.assignmentEquiv._proof_5	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.assignmentEquiv._proof_3	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.toList_strict	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rows_reconstruct._proof_1_3	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.diagramFinite	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.extend_valid	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	_private.PartitionLists.0.RltLg.PartitionLists.toList_get	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.peel_lower._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lemma_4_2	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.positive_iff_lt_support._proof_1_5	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.restrictD	
+LG007D	ShiftedWindow	RltLg.Window.necessary_window	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.staircase_of_box._proof_1_5	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.rank_witness._proof_1_2	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.assignmentEmbedding._closed_0	
+LG007D	IdealRows	RltLg.IdealRows.extracted_strict._proof_1_3	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.cut	
+LG007D	ShiftedWindow	RltLg.Window.assignmentEmbedding._lam_0	
+LG007D	StatementCoverage	RltLg.StatementCoverage.lemma_4_2_separated	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.toList_diagram	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.canonical_valid	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.windowEquiv._proof_6	propext
+LG007D	TwoValue	RltLg.V_zero_of_obstruction	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.diagonal_predecessor._proof_1_2	propext,Quot.sound
+LG007D	Peeling	RltLg.Peeling.peel_upper._proof_1_3	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._proof_5	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.splitAssignment._redArg._lam_1._boxed	
+LG007D	PartitionLists	RltLg.PartitionLists.Subpartitions	
+LG007D	ShiftedWindow	RltLg.Window.chain_lower_bound._proof_1_3	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.exists_iff_window._proof_1_2	propext,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.diagram_injective_strict._proof_1_2	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.validOrderEquiv._redArg._lam_1	
+LG007D	Correspondence	RltLg.Correspondence.windowEquiv._lam_0	
+LG007D	TwoValue	RltLg.Assignments	
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_chain_bound	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.Rows	
+LG007D	Peeling	RltLg.Peeling.peelingEquiv	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.glue	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_chain_bound._proof_1_1	propext,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rowLength_zero_of_ge._proof_1_1	propext,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.positive_iff_lt_support._proof_1_3	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.lemma_4_1	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.boundedEmbedding._proof_3	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.row_end_mono._proof_1_4	propext,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.V_correspondence	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.windowEquiv	propext
+LG007D	TwoValue	RltLg.no_three_chain	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.row_end_mono._proof_1_2	propext,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.positive_row_endpoint	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.height_attained._proof_1_1	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.chain_length_le._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_empty	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.diagram_injective_strict._proof_1_4	propext,Quot.sound
+LG007D	Peeling	RltLg.Peeling.peel_lower	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.N_mono	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.validOrderEquiv	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.rank_le_height	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.Staircase	
+LG007D	StatementCoverage	RltLg.StatementCoverage.diagonal_predecessor._proof_1_4	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.StrictPartition	
+LG007D	PartitionLists	RltLg.PartitionLists.diagram_injective_strict._proof_1_7	propext,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.OrdinaryValid	
+LG007D	ShiftedWindow	RltLg.Window.Assignments	
+LG007D	ShiftedWindow	RltLg.Window.rank_witness._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.twoOrderEquiv._proof_3	propext,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.twoEquiv._proof_4	
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._proof_9	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.validOrderEquiv._proof_3	propext,Quot.sound
+LG007D	TwoValue	RltLg.forced_eq_canonical	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.canonical_valid._proof_1_2	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.N_pos_iff	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rows_injective._proof_1_3	propext,Quot.sound
+LG007D	Peeling	RltLg.Peeling.glue_peel	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.row_end_mono._proof_1_1	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.boundedEmbedding._proof_2	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.assignmentEmbedding._proof_2	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.diagram_window._proof_1_1	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.diagramEmbedding._proof_2	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.diagram_peeling	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.upperOrderEquiv._boxed	
+LG007D	ShiftedWindow	RltLg.Window.exists_iff_window	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rows_reconstruct	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.diagonal_predecessor._proof_1_3	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.boundedEmbedding._proof_1	propext,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.fullPartition._proof_1	
+LG007D	PartitionLists	_private.PartitionLists.0.RltLg.PartitionLists.toList_get._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.upperOrderEquiv._proof_5	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.fullPartition.eq_1	
+LG007D	Correspondence	RltLg.Correspondence.windowEquiv._boxed	
+LG007D	Peeling	RltLg.Peeling.splitAssignment._proof_1	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._lam_0	
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinaryEmbedding._proof_2	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.staircase_of_box	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.idealToPartition_diagram	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.validOrderEquiv._proof_1	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.upperOrderEquiv	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.row_end_mono	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.cut_lower	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.skew	
+LG007D	TwoValue	RltLg.forced_upper._proof_1_1	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.row_end_mono._proof_1_5	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.chain_lower_bound._proof_1_2	propext,Quot.sound
+LG007D	TwoValue	RltLg.forced_lower._proof_1_1	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.rank_witness	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.diagram_injective_strict._proof_1_1	propext,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rowLength_zero_of_ge	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.extracted_strict	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.twoEquiv._proof_1	
+LG007D	ShiftedWindow	RltLg.Window.row_end_mono._proof_1_3	propext,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.idealToPartition._proof_2	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.StrictRows	
+LG007D	PartitionLists	RltLg.PartitionLists.toList.eq_1	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.Free	
+LG007D	ShiftedWindow	RltLg.Window.diagram_window	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.rank.eq_1	
+LG007D	Peeling	RltLg.Peeling.splitAssignment	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.pathBox.eq_1	
+LG007D	Peeling	RltLg.Peeling.splitAssignment._proof_2	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.BadDiagonal	
+LG007D	Correspondence	RltLg.Correspondence.before_iff_lt	
+LG007D	PartitionLists	RltLg.PartitionLists.diagram_injective_strict	propext,Quot.sound
+LG007D	Peeling	RltLg.Peeling.peel_upper	propext,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.Downward	
+LG007D	ShiftedWindow	RltLg.Window.rank_strict._proof_1_2	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.height	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.Ideals	
+LG007D	Correspondence	RltLg.Correspondence.twoEquiv._closed_1	
+LG007D	Peeling	RltLg.Peeling.TwoValid	
+LG007D	Correspondence	RltLg.Correspondence.idealImage_bound._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.peeling_count	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.diagram_injective_strict._proof_1_6	propext,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.fullPartition._boxed	
+LG007D	Recursion	RltLg.Recursion.validOrderEquiv._proof_6	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.subpartitionsFinite	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.assignmentEquiv._proof_4	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.rank_strict._proof_1_3	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.path_rank._proof_1_3	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.diagramEmbedding._proof_4	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.diagonal	
+LG007D	Correspondence	RltLg.Correspondence.idealImage_triangle	propext
+LG007D	Correspondence	RltLg.Correspondence.twoEquiv._boxed	
+LG007D	Recursion	RltLg.Recursion.upper_count	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.validOrderEquiv._redArg	
+LG007D	Peeling	RltLg.Peeling.join_split	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.Assignments	
+LG007D	PartitionLists	RltLg.PartitionLists.toList_diagram._proof_1_1	propext,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.member_le_rowLength	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.cut_lower._proof_1_1	propext,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.N_correspondence	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.OrdinaryAssignments	
+LG007D	TwoValue	RltLg.V	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.diagonal_predecessor	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.chain_length_le._proof_1_3	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.idealImage_bound	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.Isolated	
+LG007D	ShiftedWindow	RltLg.Window.staircase_of_box._proof_1_3	propext,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.UpperIn	
+LG007D	ShiftedWindow	RltLg.Window.assignmentEmbedding._boxed	
+LG007D	Peeling	RltLg.Peeling.glue_valid._proof_1_6	propext,Quot.sound
+LG007D	TwoValue	RltLg.V_eq_pow	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.idealPartitionEquiv._proof_1	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.twoOrderEquiv._boxed	
+LG007D	ShiftedWindow	RltLg.Window.chain_length_le._proof_1_4	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.diagram_injective_strict._proof_1_8	propext,Quot.sound
+LG007D	Peeling	RltLg.Peeling.peel_upper._proof_1_1	propext,Quot.sound
+LG007D	TwoValue	RltLg.assignmentEquiv	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.Lower	
+LG007D	PartitionLists	RltLg.PartitionLists.partition_image	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_chain_bound._proof_1_2	propext,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.partitionToIdeal	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.diagram_injective_strict._proof_1_3	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.height_attained._proof_1_5	propext,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.idealImage	
+LG007D	ShiftedWindow	RltLg.Window.path_before._proof_1_4	propext,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_rank_witness._proof_1_2	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.twoEquiv._proof_3	
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._proof_7	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.twoOrderEquiv._proof_6	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.valid_mono._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.diagramEmbedding._proof_3	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rows_injective._proof_1_2	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rows_injective._proof_1_1	propext,Quot.sound
+LG007D	TwoValue	RltLg.Valid	
+LG007D	ShiftedWindow	RltLg.Window.necessary_window._proof_1_2	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.rank._boxed	
+LG007D	ShiftedWindow	RltLg.Window.rank_le_height._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.Fibers	propext
+LG007D	PartitionLists	RltLg.PartitionLists.diagram_injective_strict._proof_1_9	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.upperOrderEquiv._proof_1	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.fullPartition	
+LG007D	TwoValue	RltLg.valid_exists_iff	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.glue_valid._proof_1_2	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.twoEquiv._proof_2	
+LG007D	Peeling	RltLg.Peeling.glue_valid._proof_1_3	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.ideal_rows	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.toList_strict._proof_1_2	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.V_self_skew	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.assignmentEmbedding._proof_1	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.extracted_strict._proof_1_2	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.positive_iff_lt_support._proof_1_7	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rowLength	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinary_rank_witness._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.splitAssignment._boxed	
+LG007D	Peeling	RltLg.Peeling.splitAssignment._redArg	
+LG007D	PartitionLists	RltLg.PartitionLists.partitionToIdeal._proof_1	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.assignmentEquiv._proof_2	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.N	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.validOrderEquiv._proof_5	propext,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.idealPartitionEquiv	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rows_downward._proof_1_1	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.rank_strict	propext,Quot.sound
+LG007D	TwoValue	RltLg.forced_lower	propext,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinaryEmbedding._proof_1	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.chain_lower_bound	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._lam_0._boxed	
+LG007D	PartitionLists	RltLg.PartitionLists.positive_iff_lt_support	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.splitAssignment._proof_3	propext,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinaryEmbedding._proof_3	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.validOrderEquiv._proof_4	propext,Quot.sound
+LG007D	Peeling	RltLg.Peeling.joinAssignment._proof_1	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.chain_length_le	propext,Classical.choice,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.windowEquiv._closed_0	
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._proof_6	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.Box	
+LG007D	ShiftedWindow	RltLg.Window.height_attained	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.Valid	
+LG007D	Peeling	RltLg.Peeling.cut_glue._proof_1_3	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.diagram_downward._proof_1_2	propext,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.windowEquiv._proof_1	propext
+LG007D	Peeling	RltLg.Peeling.glue_valid	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.no_bad_diagonal	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.twoOrderEquiv._proof_5	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.upperOrderEquiv._proof_6	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.idealToPartition._proof_1	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.height_attained._proof_1_4	propext,Quot.sound
+LG007D	Recursion	RltLg.Recursion.validOrderEquiv._proof_2	propext,Quot.sound
+LG007D	Correspondence	RltLg.Correspondence.window_valid_iff	propext
+LG007D	ShiftedWindow	RltLg.Window.N_empty	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.Before	
+LG007D	StatementCoverage	RltLg.StatementCoverage.diagonal_predecessor._proof_1_1	propext,Quot.sound
+LG007D	TwoValue	RltLg.assignmentEquiv._proof_1	
+LG007D	ShiftedWindow	RltLg.Window.diagramEmbedding	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.assignmentEmbedding	propext,Classical.choice,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.diagram_downward._proof_1_1	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.chain_length_le._proof_1_6	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.splitAssignment._redArg._lam_1	
+LG007D	IdealRows	RltLg.IdealRows.rows_injective._proof_1_4	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.path_rank	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.pathBox	
+LG007D	IdealRows	RltLg.IdealRows.rows_triangle	
+LG007D	Recursion	RltLg.Recursion.upperOrderEquiv._proof_8	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.upperOrderEquiv._proof_3	
+LG007D	Peeling	RltLg.Peeling.splitAssignment._redArg._lam_0	
+LG007D	Recursion	RltLg.Recursion.validOrderEquiv._redArg._lam_0	
+LG007D	Correspondence	RltLg.Correspondence.twoEquiv._proof_5	
+LG007D	TwoValue	RltLg.canonical.eq_1	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._closed_0	
+LG007D	PartitionLists	RltLg.PartitionLists.idealToPartition	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.upperOrderEquiv._proof_2	
+LG007D	ShiftedWindow	RltLg.Window.diagramEmbedding._proof_5	propext,Classical.choice,Quot.sound
+LG007D	IdealRows	RltLg.IdealRows.rows_downward	propext,Classical.choice,Quot.sound
+LG007D	TwoValue	RltLg.V_eq_pow._proof_1_1	propext,Classical.choice,Quot.sound
+LG007D	Peeling	RltLg.Peeling.peel_upper._proof_1_2	propext,Quot.sound
+LG007D	Peeling	RltLg.Peeling.idealsFinite._proof_1	propext,Classical.choice,Quot.sound
+LG007D	StatementCoverage	RltLg.StatementCoverage.ordinaryFinite	propext,Classical.choice,Quot.sound
+LG007D	PartitionLists	RltLg.PartitionLists.positive_iff_lt_support._proof_1_2	propext,Quot.sound
+LG007D	ShiftedWindow	RltLg.Window.valid_mono	propext,Classical.choice,Quot.sound
+LG007D	Recursion	RltLg.Recursion.lowerOrderEquiv._proof_3	
+LG007D	ShiftedWindow	RltLg.Window.Box	
+LG007D	Recursion	RltLg.Recursion.upperOrderEquiv._proof_4	propext,Classical.choice,Quot.sound
+LG007D_TOTAL	373

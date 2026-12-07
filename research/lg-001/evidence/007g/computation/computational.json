@@ -1,0 +1,8 @@
+{
+  "tableChecks": 70,
+  "reciprocity": 35,
+  "window": 80,
+  "coefficients": 126,
+  "recursion": 64,
+  "status": "PASS"
+}

@@ -1,0 +1,207 @@
+RltLg.Window.chain_length_le (k : List.{0} Nat) (n : Nat)
+  (c : Fin n → @Set.Elem.{0} RltLg.Window.Box (RltLg.Window.Diagram k))
+  (hc :
+    ∀ (i j : Fin n),
+      @LT.lt.{0} Nat instLTNat (@Fin.val n i) (@Fin.val n j) →
+        RltLg.Window.Before
+          (@Subtype.val.{1} RltLg.Window.Box
+            (fun x =>
+              @Membership.mem.{0, 0} RltLg.Window.Box (Set.{0} RltLg.Window.Box)
+                (@Set.instMembership.{0} RltLg.Window.Box) (RltLg.Window.Diagram k) x)
+            (c i))
+          (@Subtype.val.{1} RltLg.Window.Box
+            (fun x =>
+              @Membership.mem.{0, 0} RltLg.Window.Box (Set.{0} RltLg.Window.Box)
+                (@Set.instMembership.{0} RltLg.Window.Box) (RltLg.Window.Diagram k) x)
+            (c j))) :
+  @LE.le.{0} Nat instLENat n (RltLg.Window.height k)
+RltLg.Window.height_staircase (k : List.{0} Nat) (hk : RltLg.Window.StrictPartition k)
+  (hn :
+    @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (@List.length.{0} Nat k)) :
+  RltLg.Window.Staircase (RltLg.Window.Diagram k) (RltLg.Window.height k)
+RltLg.Window.N_pos_iff (k : List.{0} Nat) (hk : RltLg.Window.StrictPartition k)
+  (hn : @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (@List.length.{0} Nat k))
+  (j : Nat) :
+  Iff (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (RltLg.Window.N k j))
+    (@LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (RltLg.Window.height k)
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      j)
+RltLg.Window.N_mono (k : List.{0} Nat) {j l : Nat} (hjl : @LE.le.{0} Nat instLENat j l) :
+  @LE.le.{0} Nat instLENat (RltLg.Window.N k j) (RltLg.Window.N k l)
+RltLg.Window.N_empty (j : Nat) :
+  @Eq.{1} Nat (RltLg.Window.N (@List.nil.{0} Nat) j) (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+RltLg.StatementCoverage.ordinary_pos_iff (k : List.{0} Nat) (hk : RltLg.Window.StrictPartition k)
+  (hne :
+    @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (@List.length.{0} Nat k))
+  (n : Nat) :
+  Iff
+    (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+      (RltLg.StatementCoverage.OmegaStrict k n))
+    (@LE.le.{0} Nat instLENat (RltLg.Window.height k) n)
+RltLg.StatementCoverage.ordinary_mono (k : List.{0} Nat) {n m : Nat} (hnm : @LE.le.{0} Nat instLENat n m) :
+  @LE.le.{0} Nat instLENat (RltLg.StatementCoverage.OmegaStrict k n) (RltLg.StatementCoverage.OmegaStrict k m)
+RltLg.StatementCoverage.ordinary_empty (n : Nat) :
+  @Eq.{1} Nat (RltLg.StatementCoverage.OmegaStrict (@List.nil.{0} Nat) n)
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+RltLg.lemma_4_1.{u_1} {P : Type u_1} [PartialOrder.{u_1} P] [Finite.{u_1 + 1} P] (D : Set.{u_1} P) :
+  And
+    (Or (@RltLg.ThreeChain.{u_1} P inst✝) (@RltLg.BadDiagonal.{u_1} P inst✝ D) →
+      @Eq.{1} Nat (@RltLg.V.{u_1} P inst✝ D) (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+    (Not (@RltLg.ThreeChain.{u_1} P inst✝) →
+      Not (@RltLg.BadDiagonal.{u_1} P inst✝ D) →
+        @Eq.{1} Nat (@RltLg.V.{u_1} P inst✝ D)
+          (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+            (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+            (Nat.card.{u_1} (@RltLg.Free.{u_1} P inst✝ D))))
+RltLg.StatementCoverage.diagonal_predecessor (k : List.{0} Nat) (hk : RltLg.Window.StrictPartition k)
+  (T : Set.{0} RltLg.Window.Box)
+  (hsub : @LE.le.{0} (Set.{0} RltLg.Window.Box) (@Set.instLE.{0} RltLg.Window.Box) T (RltLg.Window.Diagram k))
+  (hu : RltLg.StatementCoverage.UpperIn (RltLg.Window.Diagram k) T) (c : Nat)
+  (hc :
+    @Membership.mem.{0, 0} (Prod.{0, 0} Nat Nat) (Set.{0} RltLg.Window.Box) (@Set.instMembership.{0} RltLg.Window.Box) T
+      (@Prod.mk.{0, 0} Nat Nat c c)) :
+  Iff
+    (∃ x,
+      And
+        (@Membership.mem.{0, 0} RltLg.Window.Box (Set.{0} RltLg.Window.Box) (@Set.instMembership.{0} RltLg.Window.Box) T
+          x)
+        (RltLg.Window.Before x (@Prod.mk.{0, 0} Nat Nat c c)))
+    (And (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) c)
+      (@Membership.mem.{0, 0} (Prod.{0, 0} Nat Nat) (Set.{0} RltLg.Window.Box)
+        (@Set.instMembership.{0} RltLg.Window.Box) T
+        (@Prod.mk.{0, 0} Nat Nat
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) c
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          c)))
+RltLg.PartitionLists.idealPartitionEquiv (k : List.{0} Nat) (hk : RltLg.Window.StrictPartition k) :
+  Equiv.{1, 1}
+    (@RltLg.Peeling.Ideals.{0} (@Set.Elem.{0} RltLg.Window.Box (RltLg.Window.Diagram k))
+      (@Subtype.partialOrder.{0} RltLg.Window.Box
+        (@Prod.instPartialOrder.{0, 0} Nat Nat Nat.instPartialOrder Nat.instPartialOrder) fun x =>
+        @Membership.mem.{0, 0} RltLg.Window.Box (Set.{0} RltLg.Window.Box) (@Set.instMembership.{0} RltLg.Window.Box)
+          (RltLg.Window.Diagram k) x))
+    (RltLg.PartitionLists.Subpartitions k)
+RltLg.Recursion.lemma_4_2 (k : List.{0} Nat) (hk : RltLg.Window.StrictPartition k)
+  [Fintype.{0}
+      (@RltLg.Peeling.Ideals.{0} (@Set.Elem.{0} RltLg.Window.Box (RltLg.Window.Diagram k))
+        (@Subtype.partialOrder.{0} RltLg.Window.Box
+          (@Prod.instPartialOrder.{0, 0} Nat Nat Nat.instPartialOrder Nat.instPartialOrder) fun x =>
+          @Membership.mem.{0, 0} RltLg.Window.Box (Set.{0} RltLg.Window.Box) (@Set.instMembership.{0} RltLg.Window.Box)
+            (RltLg.Window.Diagram k) x))]
+  [Fintype.{0} (RltLg.PartitionLists.Subpartitions k)] (j : Nat)
+  (hj : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) j) :
+  @Eq.{1} Nat
+    (RltLg.Window.N k
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) j
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (∑ q,
+      @HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (RltLg.Window.N
+          (@Subtype.val.{1} (List.{0} Nat)
+            (fun q =>
+              And (RltLg.Window.StrictPartition q)
+                (@LE.le.{0} (Set.{0} RltLg.Window.Box) (@Set.instLE.{0} RltLg.Window.Box) (RltLg.Window.Diagram q)
+                  (RltLg.Window.Diagram k)))
+            q)
+          j)
+        (@RltLg.V.{0}
+          (@Set.Elem.{0} RltLg.Window.Box
+            (RltLg.Recursion.skew k
+              (@Subtype.val.{1} (List.{0} Nat)
+                (fun q =>
+                  And (RltLg.Window.StrictPartition q)
+                    (@LE.le.{0} (Set.{0} RltLg.Window.Box) (@Set.instLE.{0} RltLg.Window.Box) (RltLg.Window.Diagram q)
+                      (RltLg.Window.Diagram k)))
+                q)))
+          (@Subtype.partialOrder.{0} RltLg.Window.Box
+            (@Prod.instPartialOrder.{0, 0} Nat Nat Nat.instPartialOrder Nat.instPartialOrder) fun x =>
+            @Membership.mem.{0, 0} RltLg.Window.Box (Set.{0} RltLg.Window.Box)
+              (@Set.instMembership.{0} RltLg.Window.Box)
+              (RltLg.Recursion.skew k
+                (@Subtype.val.{1} (List.{0} Nat)
+                  (fun q =>
+                    And (RltLg.Window.StrictPartition q)
+                      (@LE.le.{0} (Set.{0} RltLg.Window.Box) (@Set.instLE.{0} RltLg.Window.Box) (RltLg.Window.Diagram q)
+                        (RltLg.Window.Diagram k)))
+                  q))
+              x)
+          (RltLg.Correspondence.diagonal
+            (RltLg.Recursion.skew k
+              (@Subtype.val.{1} (List.{0} Nat)
+                (fun q =>
+                  And (RltLg.Window.StrictPartition q)
+                    (@LE.le.{0} (Set.{0} RltLg.Window.Box) (@Set.instLE.{0} RltLg.Window.Box) (RltLg.Window.Diagram q)
+                      (RltLg.Window.Diagram k)))
+                q)))))
+RltLg.StatementCoverage.V_self_skew (k : List.{0} Nat) :
+  @Eq.{1} Nat
+    (@RltLg.V.{0} (@Set.Elem.{0} RltLg.Window.Box (RltLg.Recursion.skew k k))
+      (@Subtype.partialOrder.{0} RltLg.Window.Box
+        (@Prod.instPartialOrder.{0, 0} Nat Nat Nat.instPartialOrder Nat.instPartialOrder) fun x =>
+        @Membership.mem.{0, 0} RltLg.Window.Box (Set.{0} RltLg.Window.Box) (@Set.instMembership.{0} RltLg.Window.Box)
+          (RltLg.Recursion.skew k k) x)
+      (RltLg.Correspondence.diagonal (RltLg.Recursion.skew k k)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+RltLg.StatementCoverage.lemma_4_2_separated (k : List.{0} Nat) (hk : RltLg.Window.StrictPartition k)
+  [Fintype.{0}
+      (@RltLg.Peeling.Ideals.{0} (@Set.Elem.{0} RltLg.Window.Box (RltLg.Window.Diagram k))
+        (@Subtype.partialOrder.{0} RltLg.Window.Box
+          (@Prod.instPartialOrder.{0, 0} Nat Nat Nat.instPartialOrder Nat.instPartialOrder) fun x =>
+          @Membership.mem.{0, 0} RltLg.Window.Box (Set.{0} RltLg.Window.Box) (@Set.instMembership.{0} RltLg.Window.Box)
+            (RltLg.Window.Diagram k) x))]
+  [Fintype.{0} (RltLg.PartitionLists.Subpartitions k)] [DecidableEq.{1} (RltLg.PartitionLists.Subpartitions k)]
+  (j : Nat) (hj : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) j) :
+  @Eq.{1} Nat
+    (RltLg.Window.N k
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) j
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (RltLg.Window.N k j)
+      (∑
+        q ∈
+          @Finset.erase.{0} (RltLg.PartitionLists.Subpartitions k) inst✝
+            (@Finset.univ.{0} (RltLg.PartitionLists.Subpartitions k) inst✝¹)
+            (RltLg.StatementCoverage.fullPartition k hk),
+        @HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@RltLg.V.{0}
+            (@Set.Elem.{0} RltLg.Window.Box
+              (RltLg.Recursion.skew k
+                (@Subtype.val.{1} (List.{0} Nat)
+                  (fun q =>
+                    And (RltLg.Window.StrictPartition q)
+                      (@LE.le.{0} (Set.{0} RltLg.Window.Box) (@Set.instLE.{0} RltLg.Window.Box) (RltLg.Window.Diagram q)
+                        (RltLg.Window.Diagram k)))
+                  q)))
+            (@Subtype.partialOrder.{0} RltLg.Window.Box
+              (@Prod.instPartialOrder.{0, 0} Nat Nat Nat.instPartialOrder Nat.instPartialOrder) fun x =>
+              @Membership.mem.{0, 0} RltLg.Window.Box (Set.{0} RltLg.Window.Box)
+                (@Set.instMembership.{0} RltLg.Window.Box)
+                (RltLg.Recursion.skew k
+                  (@Subtype.val.{1} (List.{0} Nat)
+                    (fun q =>
+                      And (RltLg.Window.StrictPartition q)
+                        (@LE.le.{0} (Set.{0} RltLg.Window.Box) (@Set.instLE.{0} RltLg.Window.Box)
+                          (RltLg.Window.Diagram q) (RltLg.Window.Diagram k)))
+                    q))
+                x)
+            (RltLg.Correspondence.diagonal
+              (RltLg.Recursion.skew k
+                (@Subtype.val.{1} (List.{0} Nat)
+                  (fun q =>
+                    And (RltLg.Window.StrictPartition q)
+                      (@LE.le.{0} (Set.{0} RltLg.Window.Box) (@Set.instLE.{0} RltLg.Window.Box) (RltLg.Window.Diagram q)
+                        (RltLg.Window.Diagram k)))
+                  q))))
+          (RltLg.Window.N
+            (@Subtype.val.{1} (List.{0} Nat)
+              (fun q =>
+                And (RltLg.Window.StrictPartition q)
+                  (@LE.le.{0} (Set.{0} RltLg.Window.Box) (@Set.instLE.{0} RltLg.Window.Box) (RltLg.Window.Diagram q)
+                    (RltLg.Window.Diagram k)))
+              q)
+            j)))

@@ -1,0 +1,28 @@
+Correspondence.lean:41:11: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Correspondence.lean:42:12: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Correspondence.lean:48:11: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Correspondence.lean:49:12: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'RltLg.Correspondence.windowEquiv' depends on axioms: [propext]
+'RltLg.Correspondence.twoEquiv' does not depend on any axioms
+'RltLg.Correspondence.ideal_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RltLg.Correspondence.diagram_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]
