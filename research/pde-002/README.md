@@ -1,6 +1,6 @@
 # RLT-PDE-002 — Certified interval arithmetic
 
-Status: SPECIFICATION_REGISTERED; acceptance PENDING. December 7, 2026 local date.
+Status: ACCEPTED within the registered finite 002A–002D scope. December 7, 2026 local date. See [final scoped assessment](ASSESSMENT-002D.md). External fresh replication remains pending.
 
 Predecessor: RLT-PDE-001, accepted finite rounding scope, assessment c1fe7a9f98635c628636b6a59e7a327e81a2aff4; manifest c957df32000ddb9728e4de7fe667c7908dca1d03. FloatLib pin cae852a3ad458573386ec4574c0a46960fb5ac30; Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
 
@@ -22,7 +22,7 @@ Pinned FloatLib files inspected:
 002B: generated closed endpoint equalities against Exact and dyadicHull, using targeted imports; inspect proof dependencies and report any failed obligations.
 002C: domain rejection, unary-square dependency, containment and adversarial statement audits. Distinguish partial API failure from total exact operations outside their contract.
 002D: independent checker replay, named export inventory, correspondence, sealed publication.
-002E: selected polynomial and expression enclosure applications; compare dependency-sensitive and naive bounds.
+002E: selected polynomial and expression enclosure applications; compare dependency-sensitive and naive bounds. Outside the accepted 002A–002D scope; carried forward as proposed RLT-PDE-003.
 
 No source implementation changes proposed yet. No universal theorem, certified PDE solver, native host floating-point verification, or physical correspondence claim. SymLean integration is a separate later phase.
 
