@@ -14,6 +14,12 @@
 #                      --git column, cross-check --git)
 #   --expect-head SHA  require HEAD to be exactly this commit
 #   --h1-repeats N     repeated parallel H1 rounds (default 10; at least 1)
+#   --resume           continue an interrupted run in the same --out DIR for
+#                      the same HEAD: gates the earlier segment recorded as
+#                      PASS are reported "PASS (earlier segment)" and their
+#                      logs kept; every other gate runs. The identity gate and
+#                      both preflights always run again. summary.tsv records
+#                      which segment produced each result.
 #
 # Inputs it fetches nothing for: the commits 58f1d40 (native baseline),
 # 5b6495fa (original EXT-001 candidate) and e61e62eb (EXT-001D candidate)
@@ -27,19 +33,26 @@ NATIVE=58f1d40b3e07fb0e2681e5208da319a1f388a7ce
 EXT001=5b6495fa53311bf798fb534a32f8d0295c1b3593
 PARENT=e61e62ebc3c89116797198da8849307bc71eeff6
 LEAN_WANT="4.34.0-rc2"
-OUT=""; CLONE=""; WANT_HEAD=""; REPEATS=10
+OUT=""; CLONE=""; WANT_HEAD=""; REPEATS=10; RESUME=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --out) OUT="$2"; shift 2 ;;
     --floatspec) CLONE="$2"; shift 2 ;;
     --expect-head) WANT_HEAD="$2"; shift 2 ;;
     --h1-repeats) REPEATS="$2"; shift 2 ;;
+    --resume) RESUME=1; shift ;;
     *) sed -n 2,24p "$0"; exit 2 ;;
   esac
 done
 if [ -z "$OUT" ] || [ -z "$CLONE" ]; then sed -n 2,24p "$0"; exit 2; fi
 case "$REPEATS" in ''|*[!0-9]*|0) echo "--h1-repeats needs a positive integer"; exit 2 ;; esac
-if [ -e "$OUT" ] && [ -n "$(ls -A "$OUT" 2>/dev/null)" ]; then echo "$OUT exists and is not empty"; exit 2; fi
+HEAD=$(git rev-parse HEAD)
+if [ "$RESUME" = 1 ]; then
+  [ -f "$OUT/identity.txt" ] && grep -qx "candidate $HEAD" "$OUT/identity.txt" || { echo "--resume: $OUT holds no run of $HEAD"; exit 2; }
+  rm -f "$OUT/SHA256SUMS"
+  SEGMENT=$(( $(grep -c '^# segment' "$OUT/summary.tsv") + 1 ))
+elif [ -e "$OUT" ] && [ -n "$(ls -A "$OUT" 2>/dev/null)" ]; then echo "$OUT exists and is not empty"; exit 2
+else SEGMENT=1; fi
 mkdir -p "$OUT" && OUT=$(cd "$OUT" && pwd)
 [ -d "$CLONE" ] && CLONE=$(cd "$CLONE" && pwd) || { echo "--floatspec $CLONE: not a directory"; exit 2; }
 export PATH="$HOME/.elan/bin:$PATH"
@@ -47,11 +60,17 @@ PY=(python3 -I)
 WT="$REPO/target/ext001f-worktrees"
 V=verification/rlt-ext-001f
 fail=0; n=0
-: > "$OUT/summary.tsv"
+[ "$SEGMENT" = 1 ] && : > "$OUT/summary.tsv"
+echo "# segment $SEGMENT started $(date -u +%Y-%m-%dT%H:%M:%SZ) head $HEAD" >> "$OUT/summary.tsv"
+ALWAYS="source and parent identity|mandatory Python dependency preflight|mandatory toolchain preflight"
 gate() {
   local name="$1"; shift; n=$((n + 1))
   local log; log=$(printf '%s/%02d-%s.log' "$OUT" "$n" "$(echo "$name" | tr -c 'A-Za-z0-9._-' '-' | cut -c1-60)")
   printf '== %02d %-60s ' "$n" "$name"
+  if [ "$SEGMENT" -gt 1 ] && ! echo "$name" | grep -qE "^($ALWAYS)" \
+     && grep -qxF "$(printf '%02d\t%s\tPASS' "$n" "$name")" "$OUT/summary.tsv" && [ -f "$log" ]; then
+    echo "PASS (earlier segment)"; return
+  fi
   if "$@" >"$log" 2>&1; then echo PASS; printf '%02d\t%s\tPASS\n' "$n" "$name" >> "$OUT/summary.tsv"
   else echo FAIL; tail -20 "$log"; fail=1; printf '%02d\t%s\tFAIL\n' "$n" "$name" >> "$OUT/summary.tsv"; fi
 }
@@ -62,9 +81,8 @@ finish() {
   else echo "evidence manifest: FAILED verification"; fail=1; fi
 }
 
-HEAD=$(git rev-parse HEAD)
-echo "candidate $HEAD"
-{
+echo "candidate $HEAD (segment $SEGMENT)"
+[ "$SEGMENT" -gt 1 ] || {
   echo "candidate $HEAD"
   echo "branch $(git rev-parse --abbrev-ref HEAD)"
   echo "native-baseline $NATIVE"
