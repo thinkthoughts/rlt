@@ -1,0 +1,15 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/m3d.rs (target/release/deps/m3d-6e88f8e9cf20a593)
+
+running 8 tests
+test cr_lt_an_edited_order_definition_breaks_its_pin ... ok
+test ct1_da01_has_exactly_the_scheme_s_steps ... ok
+test accepted_proofs_are_unconditional_theorems_under_robinson_q ... ok
+test ct2_the_checked_goal_is_the_enumeration_below_thirty ... ok
+test ct2_the_companions_state_the_intended_bounds ... ok
+test ct3_da05_cites_the_exact_enumeration_theorem ... ok
+test size_da01_stays_inside_the_documented_bounds ... ok
+test rejected_cases_fail_for_their_stated_reason ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.38s
+

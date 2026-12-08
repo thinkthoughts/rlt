@@ -1,0 +1,30 @@
+# rlt-ext-probes/1 repo-head e53562e7068cc1ff55a7f4303c0358f6a5b91257 rlt-sha256 c66873a299f4b82b318df557e099af0c27f5d7abcbd919cefb5e66bac5f8e0a1 git on
+# probe	finding	rust_verdict	rust_exit	python_exit	python_git_exit	result
+CTRL-C	control	CONSISTENT	0	0	0	as expected
+CTRL-D	control	CONSISTENT	0	0	0	as expected
+B1a	B1 (001C P1)	UNSUPPORTED	1	1	-	as expected
+B1b	B1 (001C P3)	MISMATCHED	3	1	-	as expected
+B2	B2 (001C P10)	UNSUPPORTED	1	1	-	as expected
+B3a	B3 (001C P4)	UNSUPPORTED	1	1	-	as expected
+B3r	B3 residual	UNSUPPORTED	1	1	-	as expected
+B4	B4 (001C P2)	UNSUPPORTED	1	1	-	as expected
+H1a	H1 (001C P8)	UNSUPPORTED	1	1	-	as expected
+H1b	H1 (001C P9)	UNSUPPORTED	1	1	-	as expected
+H2a	H2 (001C P16)	MALFORMED	2	1	-	as expected
+H2b	H2	MALFORMED	2	1	-	as expected
+H3a	H3 (001C P5)	MALFORMED	2	1	-	as expected
+H3b	H3 (001C P6)	MISMATCHED	3	1	1	as expected
+H3c	H3 (001C P6)	CONSISTENT	0	0	1	as expected
+M1	M1 (001C P11)	UNSUPPORTED	1	1	-	as expected
+M3	M3 (001C P12)	UNSUPPORTED	1	1	-	as expected
+M2a	M2 (001C P13)	MALFORMED	2	1	-	as expected
+M2b	M2 (001C P14)	CONSISTENT	0	0	-	as expected
+M2c	M2 (001C P15)	MISMATCHED	3	1	-	as expected
+M2d	M2	MALFORMED	2	1	-	as expected
+F04a	F04 fabricated acceptance	UNSUPPORTED	1	1	-	as expected
+F04b	F04 self-issued review	UNSUPPORTED	1	1	-	as expected
+F05a	F05 tool omitted	UNSUPPORTED	1	1	-	as expected
+F05b	F05 tool not reported	UNSUPPORTED	1	1	-	as expected
+F05c	F05 axiom tool omitted	UNSUPPORTED	1	1	-	as expected
+F05r	F05 residual (R1)	CONSISTENT	0	0	-	as expected
+# RESULT all probes as expected

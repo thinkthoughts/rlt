@@ -1,0 +1,20 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/rlt006.rs (target/release/deps/rlt006-c874768673d44c1d)
+
+running 9 tests
+test a_missing_certificate_is_never_accepted has been running for over 60 seconds
+test a_modified_certificate_is_never_accepted has been running for over 60 seconds
+test a_modified_certificate_is_never_accepted ... ok
+test an_unlisted_item_names_exactly_one_path ... ok
+test every_rejected_case_is_refused_for_its_reason ... ok
+test explain_reports_the_four_outcomes ... ok
+test a_missing_certificate_is_never_accepted ... ok
+test record_fixtures_give_their_exit_codes ... ok
+test fourteen_per_prime_theorems_within_the_citation_budget has been running for over 60 seconds
+test fourteen_per_prime_theorems_within_the_citation_budget ... ok
+test validate_refuses_a_malformed_transcribed_source ... ok
+test the_manifest_pins_630_accepted_certificates has been running for over 60 seconds
+test the_manifest_pins_630_accepted_certificates ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 763.85s
+

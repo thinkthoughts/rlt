@@ -1,0 +1,21 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/m3b.rs (target/release/deps/m3b-9177c36577d094ba)
+
+running 14 tests
+test b_r11_b_r12_b_r23_recursive_cyclic_and_open_definitions_are_refused ... ok
+test accepted_demonstrations_are_theorems_under_robinson_q ... ok
+test b_r17_source_substitution_is_refused ... ok
+test b_r1_an_edited_axiom_breaks_its_pin ... ok
+test b_r26_a_bound_index_is_never_an_axiom_binding ... ok
+test b_r27_an_axiom_variable_shadowed_by_its_own_binder_is_refused ... ok
+test b_r18_a_residue_record_cannot_claim_a_theorem ... ok
+test b_r2_a_registered_hash_edited_to_match_differs_from_the_binary ... ok
+test b_r30_reports_separate_the_registered_set_from_the_axioms_used ... ok
+test b_r3_shared_axioms_must_equal_peano_arith ... ok
+test b_r32_a_quoted_convention_reads_the_definitions_too ... ok
+test b_r9_edited_definitions_break_their_pin ... ok
+test earlier_axiom_sets_and_conventions_are_unchanged ... ok
+test rejected_cases_fail_for_their_stated_reason ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+

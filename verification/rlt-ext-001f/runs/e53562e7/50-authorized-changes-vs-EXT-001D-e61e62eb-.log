@@ -1,0 +1,23 @@
+ok M cli/src/external.rs
+ok M cli/tests/def001a_h1.rs
+ok M cli/tests/external.rs
+ok A docs/RLT-EXT-001F-SPEC.md
+ok M external/README.md
+ok M external/records/floatspec-rlt-fp-001c.yaml
+ok M external/records/floatspec-rlt-fp-001d.yaml
+ok M external/registry.yaml
+ok M scripts/check-external.py
+ok M scripts/ext-mutants.py
+ok M scripts/ext-probes.py
+ok A scripts/test-verify-deps.py
+ok A scripts/verify-deps.py
+ok A scripts/verify-ext-001f.sh
+ok A verification/rlt-ext-001f/EVIDENCE-INTAKE.md
+ok A verification/rlt-ext-001f/authorized-changes.tsv
+ok A verification/rlt-ext-001f/expect-e61e62eb.tsv
+ok A verification/rlt-ext-001f/expect-rlt-ext-001f.tsv
+ok A verification/rlt-ext-001f/h1-loop-663d001.tsv
+ok A verification/rlt-ext-001f/h1-loop-e61e62eb.tsv
+ok A verification/rlt-ext-001f/requirements-verify.txt
+ok A verification/rlt-ext-001f/scan-test-scratch.py
+22 change(s) relative to e61e62eb; 0 unauthorized

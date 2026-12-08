@@ -1,0 +1,28 @@
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running tests/definitions.rs (target/release/deps/definitions-5545f5a4b4e03cad)
+
+running 18 tests
+test audit_d1_many_uses_are_refused_with_an_error_not_oom ... ok
+test audit_d4_lean_comparison_script_checks_text_not_just_definitional_equality ... ok
+test audit_d5_lean_comparison_refuses_hidden_or_misplaced_declarations ... ok
+test audit_d6_lean_layer_compares_elaborated_declarations has been running for over 60 seconds
+test audit_h1_kernel_replay_refuses_unchecked_declarations has been running for over 60 seconds
+test audit_h1_kernel_replay_refuses_unchecked_declarations ... ok
+test case10_goals_outside_the_bounds_are_not_found_without_a_truth_claim ... ok
+test case1_stage_goals_are_proved_replayed_and_reproduced ... ok
+test case2_unfolding_under_quantifiers_never_captures ... ok
+test case3_recursive_and_cyclic_definitions_are_refused ... ok
+test case4_an_unbound_variable_is_refused ... ok
+test case5_a_changed_definition_invalidates_the_proof ... ok
+test case6_conflicting_definitions_of_one_name_are_refused ... ok
+test case7_a_certificate_bound_to_another_definition_is_refused ... ok
+test case8_an_attempted_axiom_is_refused ... ok
+test case9_reading_point_relationship_and_context_labels_are_refused ... ok
+test discovery_record_verifies_and_every_tamper_is_refused ... ok
+test discovery_reproduces_the_committed_record has been running for over 60 seconds
+test audit_d6_lean_layer_compares_elaborated_declarations ... ok
+test earlier_conventions_read_exactly_as_before ... ok
+test discovery_reproduces_the_committed_record ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 252.93s
+

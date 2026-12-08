@@ -1,0 +1,54 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/prover.rs (target/release/deps/prover-6a30b05a5e2ae5f3)
+
+running 47 tests
+test a_false_equation_is_not_found_and_its_negation_is_proved ... ok
+test an_invalid_inference_cannot_be_certified ... ok
+test assumptions_cannot_be_introduced_silently ... ok
+test arithmetic_claims_stay_within_robinson_q ... ok
+test committed_discoveries_verify ... ok
+test conditional_goals_report_exactly_the_declared_assumptions_used ... ok
+test d5_a_changed_axiom_set_label_is_refused ... ok
+test d5_a_conditional_proof_cannot_be_presented_as_unconditional ... ok
+test committed_certificates_are_reproduced_byte_for_byte_and_accepted ... ok
+test d5_a_duplicate_manifest_row_is_refused ... ok
+test d5_a_fabricated_step_count_is_refused ... ok
+test d5_certificate_paths_cannot_escape_the_discovery_directory ... ok
+test d5_incorrect_axiom_dependencies_are_refused ... ok
+test d5_the_unmodified_copy_verifies ... ok
+test d6_a_row_relabelled_with_another_valid_id_is_refused ... ok
+test d5_inconsistent_metadata_is_refused_although_the_kernel_accepts ... ok
+test d6_two_level_discovery_writes_t_ids_that_verify ... ok
+test d6_ids_name_one_candidate_of_one_grammar ... ok
+test d7_rerunning_discovery_removes_its_own_stale_certificates_only ... ok
+test f1_semantic_assertions_in_a_discovery_certificate_are_refused ... ok
+test f1_the_header_must_be_the_generated_one_in_content_and_order ... ok
+test f2_a_limited_run_is_verified_as_the_prefix_it_covers ... ok
+test discovery_stores_only_kernel_verified_theorems_and_detects_tampering ... ok
+test f2_a_proved_theorem_listed_as_not_found_is_refused ... ok
+test f2_a_row_of_another_grammar_is_refused ... ok
+test f2_a_silently_dropped_theorem_is_refused ... ok
+test f2_omitted_added_or_reordered_candidates_are_refused ... ok
+test f2_the_committed_record_is_complete ... ok
+test f2_a_summary_claiming_other_counts_or_another_grammar_is_refused ... ok
+test f3_comments_beyond_the_generator_header_are_refused ... ok
+test f4_prove_never_overwrites_a_tracked_fixture ... ok
+test goal_files_must_not_carry_proofs_or_unknown_fields ... ok
+test k8_discover_refuses_a_directory_holding_other_files_of_those_names ... ok
+test f4_discover_never_writes_into_a_directory_holding_committed_files ... ok
+test k8_prove_refuses_to_overwrite_a_file_it_did_not_write ... ok
+test kernel_replay_cannot_be_bypassed ... ok
+test not_found_goals_are_reported_without_a_truth_claim ... ok
+test k9_the_reported_hash_is_of_the_replayed_certificate_bytes ... ok
+test phase3_goals_are_proved_and_independently_replayed ... ok
+test prover001_a_fabricated_proved_line_for_a_not_found_candidate_is_refused ... ok
+test prover001_an_injected_manifest_comment_is_refused ... ok
+test prover001_altered_line_endings_are_refused ... ok
+test prover001_the_committed_manifest_is_its_canonical_serialization ... ok
+test search_bounds_are_enforced_and_reported ... ok
+test the_four_requested_goals_have_the_requested_shape ... ok
+test prover001_extra_blank_lines_are_refused ... ok
+test unregistered_axioms_are_refused ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.96s
+
