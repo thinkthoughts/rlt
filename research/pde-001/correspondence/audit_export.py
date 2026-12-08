@@ -55,12 +55,17 @@ def check_coverage(theorems, roots, count=504):
     actual = {name for name in theorems if name[:1] == ("RltPde001B",)
               and len(name) >= 2 and isinstance(name[1], str)
               and name[1].startswith("case_")}
-    require(actual == expected, "missing or unexpected research theorem")
-    require(all(theorems[name] == 1 for name in expected), "duplicate theorem")
+    direct = {name for name in actual if len(name) == 2}
+    nested = actual - direct
+    auxiliary = {name + ("_proof_1_1",) for name in expected}
+    require(direct == expected, "missing or unexpected direct research theorem")
+    require(nested == auxiliary, "missing or unexpected auxiliary theorem")
+    require(all(theorems[name] == 1 for name in expected | auxiliary),
+            "duplicate research or auxiliary theorem")
     expected_roots = [".".join(("RltPde001B", f"case_{i:04d}"))
                       for i in range(1, count+1)]
     require(roots == expected_roots, "root inventory mismatch")
-    return len(actual)
+    return len(direct)
 
 
 def main():
@@ -77,6 +82,7 @@ def main():
     count = check_coverage(theorems, roots.decode().splitlines())
     print("Requested roots:", count)
     print("Exported research theorems:", count)
+    print("Verified auxiliary theorems:", count)
     print("Total theorem records:", sum(theorems.values()))
     print("Record inventory:", dict(sorted(records.items())))
     print("EXPORTED THEOREM COVERAGE: PASS")
