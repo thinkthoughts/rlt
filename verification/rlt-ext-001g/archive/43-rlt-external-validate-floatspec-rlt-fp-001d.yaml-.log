@@ -1,0 +1,18 @@
+record          external/records/floatspec-rlt-fp-001d.yaml
+id              ext.floatspec.rlt-fp-001d
+format          rlt-external/2
+title           RLT-FP-001D — Sterbenz exact-subtraction lemmas proposed upstream (FloatSpec PR #10)
+authority       external-evidence-only — never a native RLT theorem, citation target or registered axiom set
+research spec   RLT-FP-001D
+source          https://github.com/thinkthoughts/FloatSpec @ 3efa1e2fa2e233ddbd11d7e8da65feccf0940b5c
+baseline        https://github.com/Beneficial-AI-Foundation/FloatSpec @ 158263e983ec3925e02b10f5b312498bf414e0f1 (ancestry: scripts/check-external.py --git)
+artifacts       6 of 6 verified (SHA-256, offline)
+declarations    9 (0 research, 2 upstream, 7 test); axiom policy `lean4-standard`
+statements      0 of 9 declarations have a pinned elaborated statement
+check           axiom-policy: not run (evidence not pinned)
+check           declaration-set: not run (evidence not pinned)
+check           statement-record: not run (evidence not pinned)
+check           toolchain: toolchain identity equal; 10 dependency revisions equal
+findings        none
+verdict         CONSISTENT — record well formed and bound to its registered source; every pinned artifact present with its SHA-256; every check the pinned evidence permits agrees; every claimed status backed at the level claimed. Mathematical truth, authenticated operator identity and execution, implementation and physical correspondence are not established by this verdict
+exit            0

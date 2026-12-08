@@ -1,0 +1,77 @@
+   Compiling rlt v0.1.0 (/home/dan/rlt-ext-001f-replay/cli)
+    Finished `release` profile [optimized] target(s) in 2.77s
+     Running tests/golden.rs (target/release/deps/golden-5ae5b897eb157453)
+
+running 69 tests
+test a2_c02_reject_scope_line_claims_nothing ... ok
+test a2_c01_control_characters_cannot_forge_report_lines ... ok
+test a2_c06_lean_names_and_vacuity ... ok
+test a2_c03_record_id_must_equal_file_name ... ok
+test a2_c04_conversation_wording_is_pinned ... ok
+test a2_c07_axiom_registry_variants_are_refused ... ok
+test accepted_derivations ... ok
+test a2_c05_relationship_mode_and_assumptions_are_bound ... ok
+test a2_c10_binding_edges ... ok
+test axiom_sets_are_registered_and_hash_locked ... ok
+test a2_c09_evidence_and_kinds ... ok
+test m1_accepted_theorems_state_exactly_what_was_proved ... ok
+test m1_generator_reproduces_committed_proofs_and_refuses_false_equations ... ok
+test generated_lean_replay_is_current ... ok
+test m1_records_keep_the_proofs_assumptions ... ok
+test m1_rejected_and_malformed_cases ... ok
+test audit_counterexamples_stay_refused ... ok
+test m1_incorrect_axiom_cannot_bypass_the_pin ... ok
+test r3_q2_names_cannot_forge_report_lines ... ok
+test r3_q3_record_files_and_proof_paths ... ok
+test r3_q4_registry_content_is_pinned ... ok
+test r4_d1_judgment_statuses_are_refused ... ok
+test r4_d2_submitted_evidence_stays_unestablished ... ok
+test r4_d1_status_vocabulary_is_pinned ... ok
+test r4_d3_registry_pin_is_checked_by_every_command ... ok
+test r4_d2_evidence_is_linked_to_its_claim ... ok
+test r4_m1_list_fields_cannot_forge_report_lines ... ok
+test r4_d4_confusable_identifiers_are_refused ... ok
+test r4_m2_references_stay_in_readingpoints ... ok
+test r4_m3_refused_counts_report_accurately ... ok
+test r4_m4_links_fifos_and_stray_paths_are_refused ... ok
+test rejected_derivations ... ok
+test r4_m5_stricter_records ... ok
+test reports_are_deterministic ... ok
+test relationships_are_bound_to_their_proofs ... ok
+test t6_bindings_preserve_identities ... ok
+test t6_counts_are_bound_to_their_proof ... ok
+test t6_equal_counts_never_establish_equivalence ... ok
+test t6_scope_is_retained ... ok
+test t6_shared_equation_keeps_distinct_reading_points ... ok
+test t6_records_reference_without_duplicating ... ok
+test t6_unestablished_relation_is_reported_as_unestablished ... ok
+test t7_a1_a2_registered_formulas_are_interpreted ... ok
+test t7_a3_demonstration_keeps_layers_apart ... ok
+test t7_a4_bond_claim_stays_unestablished ... ok
+test t7_audit_invisible_variants_are_refused ... ok
+test t7_audit_m1_m2_composition_hardening ... ok
+test t7_audit_m3_class_cannot_forge_species_text ... ok
+test t7_audit_m4_pin_failures_are_named ... ok
+test t7_audit_s1_same_species_cannot_be_diluted ... ok
+test reading_points_and_records ... ok
+test t7_audit_s2_unique_ids_and_one_composition_per_molecule ... ok
+test t7_invalid_record_differs_from_unestablished_correspondence ... ok
+test t7_r10_rejected_proof_keeps_kernel_verdict_separate ... ok
+test t7_convention_pins_cover_executable_fields_and_prose ... ok
+test t7_r13_points_never_copy_meanings ... ok
+test t7_r1_r2_unregistered_formulas_stay_uninterpreted ... ok
+test t7_r3_unregistered_species_is_an_invalid_record ... ok
+test t7_r11_r12_species_table_is_pinned_and_closed ... ok
+test t7_r7_same_species_conflict_with_registered_entries ... ok
+test t7_r8_counts_never_evidence_structure ... ok
+test t7_r9_judgment_status_invalidates_the_record ... ok
+test t7_r4_r5_r6_compositions_match_registered_entries ... ok
+test t7_shared_record_ids_mark_each_record_invalid ... ok
+test t7_a5_math5_is_preserved ... ok
+test written_layer ... ok
+test validator_keeps_imagined_separate_from_evidence ... ok
+test validator_enforces_verbatim_whole_units_and_completeness ... ok
+test m1_tampered_generated_steps_are_rejected ... ok
+
+test result: ok. 69 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.13s
+

@@ -1,0 +1,21 @@
+   Compiling rlt v0.1.0 (/home/dan/rlt-ext-001f-replay/cli)
+    Finished `release` profile [optimized] target(s) in 1.79s
+     Running tests/deps.rs (target/release/deps/deps-8cf8a1b49993a6cf)
+
+running 9 tests
+test audit_regressions ... ok
+test a_reviewed_replacement_with_history_is_accepted ... ok
+test identity_registry_is_append_only ... ok
+test e_t1_graph_counts_limits_and_links ... ok
+test the_fingerprint_changes_with_every_part_that_fixes_meaning ... ok
+630 element certificates written to tests/rlt006/gen/
+test citations_cycles_and_limits ... ok
+44 per-element theorems written to tests/rlt007s1/gen/
+1485 element certificates written to tests/rlt007s4/gen/
+test negative_cases_on_scratch_repositories ... ok
+test every_proof_agrees_with_rlt_check ... ok
+test the_library_is_valid_and_every_entry_current has been running for over 60 seconds
+test the_library_is_valid_and_every_entry_current ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 496.96s
+

@@ -1,0 +1,14 @@
+# rlt-verify-deps/1
+interpreter.executable /home/dan/rlt-verify-venv/bin/python3
+interpreter.implementation CPython
+interpreter.version 3.13.18
+interpreter.isolated 1
+interpreter.platform Linux-6.8.0-138-generic-x86_64-with-glibc2.35
+spec verification/rlt-ext-001f/requirements-verify.txt
+dependency pyyaml pinned 6.0.3 installed 6.0.3
+dependency jsonschema pinned 4.26.0 installed 4.26.0
+dependency attrs pinned 26.1.0 installed 26.1.0
+dependency jsonschema-specifications pinned 2025.9.1 installed 2025.9.1
+dependency referencing pinned 0.37.0 installed 0.37.0
+dependency rpds-py pinned 2026.6.3 installed 2026.6.3
+# RESULT mandatory dependencies present, pinned and working

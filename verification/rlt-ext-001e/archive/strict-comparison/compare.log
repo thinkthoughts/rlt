@@ -1,0 +1,24 @@
+== base: worktree 58f1d40b3e07fb0e2681e5208da319a1f388a7ce
+Preparing worktree (detached HEAD 58f1d40)
+HEAD is now at 58f1d40 Merge RLT-CI-001: experimental push concurrency
+== base: cargo build --release
+== base: binary 9dc40f9f8aa5b8b29f1b6c67ebd43db319b16316f9554b9d8f61258998cddcf6
+630 element certificates written to tests/rlt006/gen/
+630 generated, 0 differ from the manifest
+44 per-element theorems written to tests/rlt007s1/gen/
+44 generated, 0 differ from the manifest
+1485 element certificates written to tests/rlt007s4/gen/
+1485 generated, 0 differ from the manifest
+== cand: worktree e61e62ebc3c89116797198da8849307bc71eeff6
+Preparing worktree (detached HEAD e61e62e)
+HEAD is now at e61e62e RLT-EXT-001D: report; output comparison; operator-reported VPS comparison
+== cand: cargo build --release
+== cand: binary ac0f7058359ec01786775e73d7e18625e58fa995812963d7c11b64ca28b96323
+630 element certificates written to tests/rlt006/gen/
+630 generated, 0 differ from the manifest
+44 per-element theorems written to tests/rlt007s1/gen/
+44 generated, 0 differ from the manifest
+1485 element certificates written to tests/rlt007s4/gen/
+1485 generated, 0 differ from the manifest
+== compare-outputs
+inventory: 3651 files identical (2159 generated); commands: 3479 planned, 3479 completed, 3479 identical, 0 differ, 0 incomplete; exit 0

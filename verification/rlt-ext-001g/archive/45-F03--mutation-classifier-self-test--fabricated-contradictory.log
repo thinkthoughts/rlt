@@ -1,0 +1,25 @@
+PASS	both designated fail, exit 101	expected KILLED	got KILLED (every designated test failed)
+PASS	one designated passes	expected SURVIVED	got SURVIVED (designated test(s) passed: d2)
+PASS	only an unrelated test fails	expected SURVIVED	got SURVIVED (designated test(s) passed: d1 d2)
+PASS	everything passes	expected SURVIVED	got SURVIVED (designated test(s) passed: d1 d2)
+PASS	compile error	expected BUILD_ERROR	got BUILD_ERROR (the mutant does not compile)
+PASS	exit 0 but designated FAILED (contradictory)	expected EXECUTION_ERROR	got EXECUTION_ERROR (exit 0 with failed tests)
+PASS	exit 101, no failed test (unrelated process failure)	expected EXECUTION_ERROR	got EXECUTION_ERROR (nonzero exit with no failed test)
+PASS	summary count disagrees with lines (fabricated)	expected EXECUTION_ERROR	got EXECUTION_ERROR (summary disagrees with the per-test lines)
+PASS	summary word disagrees (fabricated)	expected EXECUTION_ERROR	got EXECUTION_ERROR (summary word disagrees with its failure count)
+PASS	designated test absent from the run	expected EXECUTION_ERROR	got EXECUTION_ERROR (designated test(s) did not run: d2)
+PASS	failed names without a summary (fabricated)	expected EXECUTION_ERROR	got EXECUTION_ERROR (no test summary)
+PASS	test both ok and FAILED (fabricated)	expected EXECUTION_ERROR	got EXECUTION_ERROR (a test reported both ok and FAILED)
+PASS	two summaries for one target	expected EXECUTION_ERROR	got EXECUTION_ERROR (2 test summaries for one target)
+PASS	timeout	expected EXECUTION_ERROR	got EXECUTION_ERROR (timed out or killed by a signal)
+PASS	killed by a signal	expected EXECUTION_ERROR	got EXECUTION_ERROR (timed out or killed by a signal)
+PASS	no output at all	expected EXECUTION_ERROR	got EXECUTION_ERROR (no test summary)
+PASS	killed but restoration failed	expected RESTORE_ERROR	got RESTORE_ERROR (source not byte-identical to its recorded identity)
+PASS	overall ['KILLED', 'KILLED', 'KILLED']	expected 0	got 0
+PASS	overall ['KILLED', 'SURVIVED']	expected 1	got 1
+PASS	overall ['KILLED', 'BUILD_ERROR']	expected 2	got 2
+PASS	overall ['SURVIVED', 'EXECUTION_ERROR']	expected 2	got 2
+PASS	overall ['KILLED', 'RESTORE_ERROR']	expected 2	got 2
+PASS	overall []	expected 2	got 2
+PASS	overall all KILLED but a post-check failed	expected 2	got 2
+# RESULT classifier self-test holds

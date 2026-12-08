@@ -1,0 +1,14 @@
+PASS verify-deps exits 2 in empty
+PASS check-external.py exits 2 in empty
+PASS verify-deps exits 2 in yaml-only
+PASS check-external.py exits 2 in yaml-only
+PASS verify-deps exits 2 in old-schema
+PASS check-external.py exits 2 in old-schema
+PASS verify-deps exits 2 in broken-schema
+PASS check-external.py exits 2 in broken-schema
+PASS ext-probes.py exits 2 without PyYAML
+PASS verify-deps exits 0 in the pinned interpreter
+PASS check-external.py exits 0 on the committed records
+PASS historical probes without jsonschema differ exactly at M2b (Python 0, expected 1)
+PASS historical probes in the pinned interpreter equal expect-5b6495fa.tsv
+# RESULT 13 of 13 dependency cases as required

@@ -1,0 +1,14 @@
+== base: worktree 58f1d40b3e07fb0e2681e5208da319a1f388a7ce
+== base: cargo build --release
+== base: binary 9dc40f9f8aa5b8b29f1b6c67ebd43db319b16316f9554b9d8f61258998cddcf6
+630 generated, 0 differ from the manifest
+44 generated, 0 differ from the manifest
+1485 generated, 0 differ from the manifest
+== cand: worktree HEAD
+== cand: cargo build --release
+== cand: binary b6ba5869d318f2d483ea7b0143fcf8fe32df7e2ad331ab0b2e35c50788a551c5
+630 generated, 0 differ from the manifest
+44 generated, 0 differ from the manifest
+1485 generated, 0 differ from the manifest
+== compare-outputs
+inventory: 3651 files identical (2159 generated); commands: 3479 planned, 3479 completed, 3479 identical, 0 differ, 0 incomplete; exit 0
