@@ -132,16 +132,38 @@ abort_if_failed
 gate "cargo fmt --check" cargo fmt --all -- --check
 gate "cargo clippy -D warnings" cargo clippy --release --locked --all-targets -q -- -D warnings
 gate "cargo build --release --locked" cargo build --release --locked -q
-full() {
-  cargo test --release --locked --no-fail-fast 2>&1 | tee "$OUT/full-regression.out" | grep -E '^test result:|Running' || true
-  code=${PIPESTATUS[0]}
+# The full regression runs as one gate per cargo test target (each binary
+# with libtest's default parallel threads, as `cargo test` runs them), so an
+# interrupted run resumes per target; a totals gate then requires every
+# target of the workspace, 29 result lines and no failure.
+mkdir -p "$OUT/regression"
+regress() {  # regress NAME CARGO-TEST-ARGS...
+  local name=$1; shift
+  cargo test --release --locked --no-fail-fast "$@" > "$OUT/regression/$name.out" 2>&1
+  local code=$?
+  grep -E '^test result:' "$OUT/regression/$name.out"
+  echo "exit $code"
+  return $code
+}
+gate "regression: unit tests (cli lib and bin, kernel, syntax)" regress units --workspace --lib --bins
+gate "regression: doc tests" regress doc --workspace --doc
+for t in $(git ls-tree --name-only HEAD cli/tests/ | grep '\.rs$' | xargs -n1 basename | sed 's/\.rs$//'); do
+  gate "regression: cli/tests/$t.rs" regress "test-$t" -p rlt --test "$t"
+done
+totals() {
+  set -e
+  want=$(git ls-tree --name-only HEAD cli/tests/ | grep -c '\.rs$')
+  have=$(ls "$OUT/regression" | grep -c '^test-.*\.out$')
+  test "$have" = "$want" || { echo "$have test targets run; $want in cli/tests"; exit 1; }
+  cat "$OUT"/regression/*.out > "$OUT/full-regression.out"
+  r=$(grep -cE '^test result:' "$OUT/full-regression.out")
   p=$(grep -E '^test result:' "$OUT/full-regression.out" | awk '{s+=$4} END {print s+0}')
   f=$(grep -E '^test result:' "$OUT/full-regression.out" | awk '{s+=$6} END {print s+0}')
-  r=$(grep -cE '^test result:' "$OUT/full-regression.out")
-  echo "exit $code; $r result lines; $p passed; $f failed"
-  test "$code" = 0 && test "$f" = 0 && test "$p" -gt 0
+  bad=$(grep -E '^test result:' "$OUT/full-regression.out" | grep -vc '^test result: ok\.' || true)
+  echo "$want test targets + units + doc tests; $r result lines; $p passed; $f failed; $bad result line(s) not ok"
+  test "$r" = 29 && test "$f" = 0 && test "$bad" = 0 && test "$p" -gt 0
 }
-gate "full parallel regression (cargo test, default threads)" full
+gate "full regression totals (every target, 29 result lines, 0 failed)" totals
 h1() {
   cargo test --release --locked --test def001a_h1 --no-run -q || exit 1
   bad=0

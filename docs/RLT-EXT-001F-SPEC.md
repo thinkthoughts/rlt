@@ -116,13 +116,13 @@ Columns: Rust verdict / Rust exit / Python exit. Bold marks the defect before re
 
 ## Acceptance gates (`scripts/verify-ext-001f.sh`)
 
-Complete verification only; every missing input is a FAIL. Required: `--out DIR` (empty evidence directory) and `--floatspec CLONE`; optional `--expect-head SHA`, `--h1-repeats N`.
+Complete verification only; every missing input is a FAIL. Required: `--out DIR` (empty evidence directory) and `--floatspec CLONE`; optional `--expect-head SHA`, `--h1-repeats N`, `--resume` (continue an interrupted run of the same HEAD in the same directory: identity and preflights rerun, earlier PASS gates are kept and labelled, `summary.tsv` records each segment).
 
 1. Source and parent identity: HEAD (optionally exact); the first commit after `e61e62eb` has that parent; linear history; tracked files equal HEAD; the three reference commits present.
 2. Mandatory Python dependency preflight (stops the run on failure).
 3. Mandatory toolchain preflight: Lean 4.34.0-rc2, the pinned Rust, the FloatSpec commits (stops the run on failure).
 4. `cargo fmt --check`; clippy `-D warnings`; `cargo build --release --locked`.
-5. Full parallel regression (`cargo test --release --locked --no-fail-fast`, default threads).
+5. Full parallel regression: `cargo test --release --locked --no-fail-fast` per target (unit tests, doc tests, each of the 22 `cli/tests` binaries; libtest's default parallel threads), then a totals gate requiring every target, 29 result lines and 0 failed. Per-target gates let `--resume` continue an interrupted run.
 6. Repeated parallel H1 regression (N rounds × 2 processes × 8 threads).
 7. External tests.
 8. Fresh built worktrees of `5b6495fa` and `e61e62eb`; historical probes with the EXT-001D runner and expectations; F04/F05 probes before repair; candidate probes; `check-external.py --git`; F01 dependency tests with the historical reproduction; `rlt external validate` on both records; `rlt external list`.
