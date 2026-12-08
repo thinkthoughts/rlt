@@ -8,6 +8,9 @@ pub mod deps;
 pub mod discover;
 pub mod discover_defs;
 pub mod explain;
+// RLT-EXT-001: the external verification registry. Outside the trusted
+// computing base and every native authority path (see the module header).
+pub mod external;
 pub mod gen;
 pub mod prove;
 pub mod residues;

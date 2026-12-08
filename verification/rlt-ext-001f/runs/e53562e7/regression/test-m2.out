@@ -1,0 +1,51 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/m2.rs (target/release/deps/m2-78e6b79bc0d61919)
+
+running 44 tests
+test a2_kinds_of_line_are_kept_apart ... ok
+test a1_the_record_is_valid_and_reports_the_registered_classification ... ok
+test a4_the_generator_reproduces_every_division_witness ... ok
+test a3_all_111_proof_files_are_unconditional_theorems ... ok
+test a5_validate_includes_the_witness_record ... ok
+test a7_classify_is_the_registered_rule ... ok
+test a6_accurate_quotation_is_identified_and_leaves_its_source_unchanged ... ok
+test a8_report_matches_its_golden_file ... ok
+test audit_f1_conditional_verdict_is_labelled_refused ... ok
+test audit_duplicate_class_witness_and_unconstrained_example ... ok
+test audit_f1_record_text_cannot_forge_a_theorem_line ... ok
+test audit_f4_witnesses_must_use_peano_arith ... ok
+test b1_missing_bound_is_malformed ... ok
+test audit_f5_distinct_proof_files_are_counted_by_canonical_path ... ok
+test b2_bound_for_another_remainder ... ok
+test b3_remainder_at_least_the_divisor_has_no_bound ... ok
+test b4_bound_proof_that_proves_something_else ... ok
+test c1_duplicate_residue ... ok
+test c2_missing_residue ... ok
+test c3_residue_out_of_range ... ok
+test c4_missing_and_extra_witnesses ... ok
+test l2_records_cannot_declare_assumptions_or_modes ... ok
+test l1_conditional_proof_cannot_serve_as_a_witness ... ok
+test m1_a_record_cannot_mark_a_reading_as_a_theorem ... ok
+test m2_a_residues_file_is_not_a_proof_file ... ok
+test l3_proof_outside_the_repository_is_refused ... ok
+test m4_residues_file_must_be_in_residues_dir ... ok
+test p1_altered_convention_representatives_break_the_pin ... ok
+test p2_altered_representatives_differ_from_the_quote_and_the_table ... ok
+test m3_the_classification_is_never_reported_as_a_theorem ... ok
+test p3_tally_binds_an_altered_set ... ok
+test p5_rule_cannot_be_replaced ... ok
+test p4_tally_binds_a_representative_twice ... ok
+test r1_written_equation_differs_from_the_proof ... ok
+test r2_proof_of_another_residue ... ok
+test r4_false_division_cannot_be_generated ... ok
+test r3_tampered_proof_step ... ok
+test r5_tampered_class_witness ... ok
+test s1_basis_source_substituted ... ok
+test s2_quotation_source_substituted ... ok
+test s3_inaccurate_quotation ... ok
+test s5_quotation_cannot_redefine_its_source ... ok
+test s6_convention_quote_source_substituted_breaks_the_pin ... ok
+test s4_unregistered_source_and_unknown_reference ... ok
+
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.57s
+

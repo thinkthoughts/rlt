@@ -1,0 +1,20 @@
+candidate e61e62ebc3c89116797198da8849307bc71eeff6
+== cargo fmt --check                                    PASS
+== cargo clippy -D warnings                             PASS
+== cargo build --release                                PASS
+== external tests (controls, adversarial, 001C findings) PASS
+== rlt external list exits 0                            PASS
+== validate floatspec-rlt-fp-001c.yaml                  PASS
+== validate floatspec-rlt-fp-001d.yaml                  PASS
+== EXT-001C evidence SHA256SUMS                         PASS
+== check-external.py --git (remote, ancestry, blobs)    PASS
+== probes: hardened candidate                           PASS
+== probes: original candidate reproduces 001C           PASS
+== compare-outputs self-test (stdout/stderr/exit/gen)   PASS
+== preservation vs 58f1d40b (authorized changes only)   PASS
+== preservation vs 5b6495fa (authorized changes only)   PASS
+== tree id of kernel equals 58f1d40b                    PASS
+== tree id of syntax equals 58f1d40b                    PASS
+== tree id of spec equals 58f1d40b                      PASS
+== tree id of certificates equals 58f1d40b              PASS
+RESULT all EXT-001D gates hold

@@ -1,0 +1,17 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/rlt007s2a.rs (target/release/deps/rlt007s2a-1c736514e80d1078)
+
+running 9 tests
+test a_missing_or_modified_cited_theorem_is_never_accepted ... ok
+test citation_costs ... ok
+test deps_agrees_with_check_on_the_committed_proofs has been running for over 60 seconds
+test every_rejected_case_is_refused_for_its_reason ... ok
+test every_statement_is_exactly_the_approved_one ... ok
+test nineteen_theorems_are_accepted_and_state_prime_b_explicitly ... ok
+test the_generator_reproduces_every_output_and_refuses_altered_ranges ... ok
+test the_seven_statement_records_are_valid_current_and_accepted ... ok
+test zero_and_one_are_refuted_in_the_first_certificate ... ok
+test deps_agrees_with_check_on_the_committed_proofs ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 127.57s
+

@@ -1,0 +1,17 @@
+   Compiling rlt v0.1.0 (/home/dan/rlt-ext-001f-replay/cli)
+    Finished `release` profile [optimized] target(s) in 0.56s
+     Running tests/hardening.rs (target/release/deps/hardening-b1da817aa7ae5fe7)
+
+running 9 tests
+test h1_tags_cannot_retype_a_value ... ok
+test h1_alias_expansion_is_refused_quickly_in_every_record_family ... ok
+test h1_a_single_anchor_or_alias_is_refused ... ok
+test h3_decimal_spelling_rule ... ok
+test h2_symlinked_subdirectory_and_file_stay_refused ... ok
+test h2_symlinked_tests_directory_is_refused ... ok
+test h3_quoted_hex_text_stays_text ... ok
+test h0_every_committed_record_keeps_its_meaning ... ok
+test h3_non_decimal_numerals_are_refused ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
+

@@ -1,0 +1,78 @@
+/tmp/ci-like/bin/python3
+3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/external.rs (target/release/deps/external-203a65b31a85ad26)
+
+running 2 tests
+test p10_python_cross_check_agrees_on_pilots ... FAILED
+test p11_probe_runner_reproduces_expectations ... FAILED
+
+failures:
+
+---- p10_python_cross_check_agrees_on_pilots stdout ----
+
+thread 'p10_python_cross_check_agrees_on_pilots' (362) panicked at cli/tests/external.rs:518:5:
+assertion `left == right` failed: ERROR mandatory dependency jsonschema unavailable (ModuleNotFoundError: No module named 'jsonschema'); install verification/rlt-ext-001f/requirements-verify.txt
+
+  left: Some(2)
+ right: Some(0)
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::assert_failed_inner
+   3: core::panicking::assert_failed::<core::option::Option<i32>, core::option::Option<i32>>
+   4: <external::p10_python_cross_check_agrees_on_pilots::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- p11_probe_runner_reproduces_expectations stdout ----
+
+thread 'p11_probe_runner_reproduces_expectations' (363) panicked at cli/tests/external.rs:539:5:
+assertion `left == right` failed: # rlt-ext-probes/1 repo-head 4f4a4a63027330c2debd807148d71b862691f1de rlt-sha256 c66873a299f4b82b318df557e099af0c27f5d7abcbd919cefb5e66bac5f8e0a1 git off
+# probe	finding	rust_verdict	rust_exit	python_exit	python_git_exit	result
+CTRL-C	control	CONSISTENT	0	2	-	DIFFERS (expected CONSISTENT 0 0 -)
+CTRL-D	control	CONSISTENT	0	2	-	DIFFERS (expected CONSISTENT 0 0 -)
+B1a	B1 (001C P1)	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+B1b	B1 (001C P3)	MISMATCHED	3	2	-	DIFFERS (expected MISMATCHED 3 1 -)
+B2	B2 (001C P10)	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+B3a	B3 (001C P4)	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+B3r	B3 residual	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+B4	B4 (001C P2)	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+H1a	H1 (001C P8)	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+H1b	H1 (001C P9)	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+H2a	H2 (001C P16)	MALFORMED	2	2	-	DIFFERS (expected MALFORMED 2 1 -)
+H2b	H2	MALFORMED	2	2	-	DIFFERS (expected MALFORMED 2 1 -)
+H3a	H3 (001C P5)	MALFORMED	2	2	-	DIFFERS (expected MALFORMED 2 1 -)
+H3b	H3 (001C P6)	MISMATCHED	3	2	-	DIFFERS (expected MISMATCHED 3 1 -)
+H3c	H3 (001C P6)	CONSISTENT	0	2	-	DIFFERS (expected CONSISTENT 0 0 -)
+M1	M1 (001C P11)	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+M3	M3 (001C P12)	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+M2a	M2 (001C P13)	MALFORMED	2	2	-	DIFFERS (expected MALFORMED 2 1 -)
+M2b	M2 (001C P14)	CONSISTENT	0	2	-	DIFFERS (expected CONSISTENT 0 0 -)
+M2c	M2 (001C P15)	MISMATCHED	3	2	-	DIFFERS (expected MISMATCHED 3 1 -)
+M2d	M2	MALFORMED	2	2	-	DIFFERS (expected MALFORMED 2 1 -)
+F04a	F04 fabricated acceptance	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+F04b	F04 self-issued review	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+F05a	F05 tool omitted	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+F05b	F05 tool not reported	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+F05c	F05 axiom tool omitted	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+F05r	F05 residual (R1)	CONSISTENT	0	2	-	DIFFERS (expected CONSISTENT 0 0 -)
+# RESULT a probe differs from its expectation
+
+  left: Some(1)
+ right: Some(0)
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::assert_failed_inner
+   3: core::panicking::assert_failed::<core::option::Option<i32>, core::option::Option<i32>>
+   4: <external::p11_probe_runner_reproduces_expectations::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    p10_python_cross_check_agrees_on_pilots
+    p11_probe_runner_reproduces_expectations
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 89 filtered out; finished in 5.31s
+
+error: test failed, to rerun pass `-p rlt --test external`

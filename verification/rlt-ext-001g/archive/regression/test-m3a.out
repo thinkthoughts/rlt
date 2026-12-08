@@ -1,0 +1,17 @@
+   Compiling rlt v0.1.0 (/home/dan/rlt-ext-001f-replay/cli)
+    Finished `release` profile [optimized] target(s) in 0.77s
+     Running tests/m3a.rs (target/release/deps/m3a-1eddfe8533827b79)
+
+running 8 tests
+test o8_open_refuses_an_instantiation_over_the_node_limit ... ok
+test r08_r33_capture_is_impossible_and_named_in_the_reason ... ok
+test accepted_controls_are_unconditional_theorems ... ok
+test r26_an_axiom_file_edited_to_hold_a_parameter_breaks_its_pin ... ok
+test r28_a_formula_over_the_node_limit_is_refused ... ok
+test rejected_cases_fail_for_their_stated_reason ... ok
+test earlier_proofs_keep_their_verdicts_under_nat_dec ... ok
+test o9_result_kind_never_decides_a_verdict has been running for over 60 seconds
+test o9_result_kind_never_decides_a_verdict ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 86.51s
+

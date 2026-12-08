@@ -1,0 +1,20 @@
+record          external/records/floatspec-rlt-fp-001c.yaml
+id              ext.floatspec.rlt-fp-001c
+format          rlt-external/2
+title           RLT-FP-001C — exact subtraction and operand accuracy (FloatSpec research module)
+authority       external-evidence-only — never a native RLT theorem, citation target or registered axiom set
+research spec   RLT-FP-001C
+source          https://github.com/thinkthoughts/FloatSpec @ 1511f2b5ef3e5354533ca2691c55802df9e70433
+baseline        https://github.com/Beneficial-AI-Foundation/FloatSpec @ 158263e983ec3925e02b10f5b312498bf414e0f1 (ancestry: scripts/check-external.py --git)
+artifacts       15 of 15 verified (SHA-256, offline)
+declarations    31 (23 research, 8 upstream, 0 test); axiom policy `lean4-standard`
+statements      27 of 31 declarations have a pinned elaborated statement
+check           axiom-policy: 31 of 31 declarations within policy `lean4-standard` {Classical.choice, Quot.sound, propext}
+check           declaration-set: 31 declarations; record, expected list and axiom report name the same set, each once
+check           sha256-list pins-ref: 3 of 3 listed hashes equal pinned artifacts
+check           sha256-list source-ref: 5 of 5 listed hashes equal pinned artifacts
+check           statement-record: 27 of 31 elaborated statements pinned and equal; without statement evidence: RLTFP001C.toy_round_13_10, RLTFP001C.toy_round_11_10, RLTFP001C.toy_round_6_5, FloatSpec.Core.Raux.mag_unique_pos
+check           toolchain: toolchain identity equal; 10 dependency revisions equal
+findings        none
+verdict         CONSISTENT — record well formed and bound to its registered source; every pinned artifact present with its SHA-256; every check the pinned evidence permits agrees; every claimed status backed at the level claimed. Mathematical truth, authenticated operator identity and execution, implementation and physical correspondence are not established by this verdict
+exit            0

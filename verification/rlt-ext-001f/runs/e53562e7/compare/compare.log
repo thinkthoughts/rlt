@@ -1,0 +1,24 @@
+== base: worktree 58f1d40b3e07fb0e2681e5208da319a1f388a7ce
+Preparing worktree (detached HEAD 58f1d40)
+HEAD is now at 58f1d40 Merge RLT-CI-001: experimental push concurrency
+== base: cargo build --release
+== base: binary da49aee185bba74f5fe170aedeefe14d97ba6b7d6c62e641566cbfa78af9721d
+630 element certificates written to tests/rlt006/gen/
+630 generated, 0 differ from the manifest
+44 per-element theorems written to tests/rlt007s1/gen/
+44 generated, 0 differ from the manifest
+1485 element certificates written to tests/rlt007s4/gen/
+1485 generated, 0 differ from the manifest
+== cand: worktree HEAD
+Preparing worktree (detached HEAD e53562e)
+HEAD is now at e53562e RLT-EXT-001F: full regression as one gate per cargo test target
+== cand: cargo build --release
+== cand: binary c66873a299f4b82b318df557e099af0c27f5d7abcbd919cefb5e66bac5f8e0a1
+630 element certificates written to tests/rlt006/gen/
+630 generated, 0 differ from the manifest
+44 per-element theorems written to tests/rlt007s1/gen/
+44 generated, 0 differ from the manifest
+1485 element certificates written to tests/rlt007s4/gen/
+1485 generated, 0 differ from the manifest
+== compare-outputs
+inventory: 3651 files identical (2159 generated); commands: 3479 planned, 3479 completed, 3479 identical, 0 differ, 0 incomplete; exit 0

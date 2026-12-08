@@ -1,0 +1,14 @@
+
+   0: backtrace::backtrace::trace::<<backtrace::capture::Backtrace>::create::{closure#0}>
+   1: <backtrace::capture::Backtrace>::create
+   lean 4.34.0-rc2 required
+e::imp::InternalBacktrace>::new
+   3: <error_chain::State as core::default::Default>::default
+   4: <elan::config::Cfg>::toolchain_for_dir
+   5: elan_init::proxy_mode::main
+   6: elan_init::main
+   7: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+   8: std::rt::lang_start::<()>::{closure#0}
+   9: std::rt::lang_start_internal
+  10: main
+

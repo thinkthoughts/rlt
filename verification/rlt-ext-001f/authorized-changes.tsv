@@ -1,0 +1,48 @@
+# RLT-EXT-001F: every change the candidate may carry relative to each base.
+# Fields: base commit, git status letters allowed, path glob (fnmatch).
+# scripts/verify-ext-001f.sh refuses any other entry of
+# `git diff --name-status --no-renames BASE HEAD`. kernel/, syntax/, spec/
+# and certificates/ appear nowhere here (their tree ids are also checked).
+#
+# Relative to the native preservation baseline (main, 58f1d40):
+# the RLT-EXT-001/001D entries, unchanged in scope ...
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	M	cli/src/lib.rs
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	M	cli/src/main.rs
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	cli/src/external.rs
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	cli/tests/external.rs
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	docs/RLT-EXT-001*.md
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	external/*
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/check-external.py
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/verify-ext-001.sh
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/verify-ext-001d.sh
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/ext-probes.py
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/ext-mutants.py
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/compare-outputs.py
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/compare-ext-001d.sh
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	verification/rlt-ext-001c/*
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	verification/rlt-ext-001d/*
+# ... and the RLT-EXT-001F additions. The one native file modified is the
+# H1 test (F02: test infrastructure only; assertions and exit codes kept).
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	M	cli/tests/def001a_h1.rs
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/verify-deps.py
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/test-verify-deps.py
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/verify-ext-001f.sh
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	verification/rlt-ext-001f/*
+#
+# Relative to the RLT-EXT-001D candidate (parent, e61e62eb):
+e61e62ebc3c89116797198da8849307bc71eeff6	M	cli/src/external.rs
+e61e62ebc3c89116797198da8849307bc71eeff6	M	cli/tests/external.rs
+e61e62ebc3c89116797198da8849307bc71eeff6	M	cli/tests/def001a_h1.rs
+e61e62ebc3c89116797198da8849307bc71eeff6	M	external/README.md
+e61e62ebc3c89116797198da8849307bc71eeff6	M	external/registry.yaml
+e61e62ebc3c89116797198da8849307bc71eeff6	M	external/records/floatspec-rlt-fp-001c.yaml
+e61e62ebc3c89116797198da8849307bc71eeff6	M	external/records/floatspec-rlt-fp-001d.yaml
+e61e62ebc3c89116797198da8849307bc71eeff6	M	scripts/check-external.py
+e61e62ebc3c89116797198da8849307bc71eeff6	M	scripts/ext-probes.py
+e61e62ebc3c89116797198da8849307bc71eeff6	M	scripts/ext-mutants.py
+e61e62ebc3c89116797198da8849307bc71eeff6	A	scripts/verify-deps.py
+e61e62ebc3c89116797198da8849307bc71eeff6	A	scripts/test-verify-deps.py
+e61e62ebc3c89116797198da8849307bc71eeff6	A	scripts/verify-ext-001f.sh
+e61e62ebc3c89116797198da8849307bc71eeff6	A	docs/RLT-EXT-001F-SPEC.md
+e61e62ebc3c89116797198da8849307bc71eeff6	A	docs/RLT-EXT-001F-REPORT.md
+e61e62ebc3c89116797198da8849307bc71eeff6	A	verification/rlt-ext-001f/*

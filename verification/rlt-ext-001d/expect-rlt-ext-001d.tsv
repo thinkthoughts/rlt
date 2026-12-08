@@ -1,0 +1,30 @@
+# Expected probe results on the RLT-EXT-001D candidate (rlt-external/2).
+# Every B/H/M probe that reproduced a defect on 5b6495fa is refused here.
+# Documented residuals (docs/RLT-EXT-001D-SPEC.md section 9):
+#   B3r  a well-formed transcript anyone can write is transcript-consistent;
+#        it is recorded with operator identity asserted, unauthenticated.
+#   H3c  baseline ancestry needs git history: offline validators cannot see
+#        it; check-external.py --git refuses it (python_git_exit 1).
+#   M2b  an unquoted ISO date is a string in YAML 1.2; both validators agree.
+# probe	rust_verdict	rust_exit	python_exit	python_git_exit
+CTRL-C	CONSISTENT	0	0	0
+CTRL-D	CONSISTENT	0	0	0
+B1a	UNSUPPORTED	1	1	-
+B1b	MISMATCHED	3	1	-
+B2	UNSUPPORTED	1	1	-
+B3a	UNSUPPORTED	1	1	-
+B3r	CONSISTENT	0	0	-
+B4	UNSUPPORTED	1	1	-
+H1a	UNSUPPORTED	1	1	-
+H1b	UNSUPPORTED	1	1	-
+H2a	MALFORMED	2	1	-
+H2b	MALFORMED	2	1	-
+H3a	MALFORMED	2	1	-
+H3b	MISMATCHED	3	1	1
+H3c	CONSISTENT	0	0	1
+M1	UNSUPPORTED	1	1	-
+M3	UNSUPPORTED	1	1	-
+M2a	MALFORMED	2	1	-
+M2b	CONSISTENT	0	0	-
+M2c	MISMATCHED	3	1	-
+M2d	MALFORMED	2	1	-

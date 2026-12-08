@@ -1,0 +1,41 @@
+B0c    rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+B0d    rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+P1     rust=CONSISTENT  exit=0  python=RESULT 1 failure(s)
+         findings        none
+P2     rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+P3     rust=CONSISTENT  exit=0  python=RESULT 3 failure(s)
+         findings        none
+P4     rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+P5     rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+         list: CONSISTENT  ext.floatspec.rlt-fp-001c         research accepted  upstream not-submitted external/records/floatspec-rlt-fp-001c.yaml
+         list: CONSISTENT  ext.floatspec.rlt-fp-001d         research accepted  upstream submitted     external/records/floatspec-rlt-fp-001d.yaml
+         list: CONSISTENT  ext.floatspec.rlt-fp-001c         research accepted  upstream not-submitted external/records/floatspec-rlt-fp-001e.yaml
+         list: 3 record(s); exit 0
+P6     rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+         --git: RESULT all checks hold
+P8     rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+P9     rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+P10    rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+P11    rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+P12    rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+P13    rust=MALFORMED   exit=2  python=RESULT all checks hold
+         finding         MALFORMED record: gates[0]: gate id "g spec": identifiers use lower-case ASCII letters, digits, `.`, `_` and `-`
+P14    rust=CONSISTENT  exit=0  python=RESULT 1 failure(s)
+         findings        none
+P15    rust=MISMATCHED  exit=3  python=RESULT all checks hold
+         finding         MISMATCHED gate G-DECL: line 1: text before the first axiom report
+         finding         MISMATCHED gate G-AX: line 1: text before the first axiom report
+P16    rust=CONSISTENT  exit=0  python=RESULT all checks hold
+         findings        none
+P17    list exit=2

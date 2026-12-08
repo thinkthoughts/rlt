@@ -1,0 +1,83 @@
+id: RLT-FP-001C
+title: Exact subtraction and operand accuracy
+status: PENDING            # acceptance requires independent VPS replay and RLT review
+parent: RLT-FP-001
+repository: https://github.com/thinkthoughts/FloatSpec
+branch: rlt-fp-001
+baselines:
+  upstream_floatspec: 158263e983ec3925e02b10f5b312498bf414e0f1
+  original_flocq: 7aab8f55bceec0cfafc3b3bc0e77e0dbb5a70c5f
+toolchain:
+  lean: leanprover/lean4:v4.34.0-rc2
+  lean_commit: 6a10ac8c22beadecabdbb0919c2b50214762f91d
+  pins_sha256:
+    lean-toolchain: 8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88
+    lake-manifest.json: 830902dcf210827a66531784268081aec6a74ab0515b9adb8a62cd5d58d4197a
+    lakefile.lean: 7b0fc21ee0b95f819880b5eb6390fb47619d4a3dee9be80be65384208369df98
+upstream_changes: none      # gate R1; research/ is the only added path
+module:
+  path: research/rlt-fp-001c/RLTFP001C/Subtraction.lean
+  module_name: RLTFP001C.Subtraction
+  namespace: RLTFP001C
+  imports: [FloatSpec.src.Prop.Sterbenz, FloatSpec.src.Prop.Relative]
+  build: lake env lean -DwarningAsError=true --root=research/rlt-fp-001c ...   # see replay.sh R4
+axiom_policy:
+  allowed: [propext, Classical.choice, Quot.sound]
+  forbidden_source_tokens: [sorry, admit, axiom, native_decide, implemented_by, extern, unsafe, ofReduceBool]
+targets:
+  C01: {declarations: [C01_operand_error_decomposition], kind: real_identity, overlap: "Mathlib sub_sub_sub_comm"}
+  C02: {declarations: [C02_abs_sub_error_le], kind: real_inequality, overlap: "Mathlib sub_sub_sub_comm + abs_sub"}
+  C03: {declarations: [C03_abs_sub_error_of_rel, C03_abs_sub_error_of_rel_common], kind: real_inequality}
+  C04: {declarations: [C04_rel_sub_error, subCond, one_le_subCond], kind: real_inequality, hypotheses: ["x ≠ y"]}
+  C05:
+    declarations: [C05_sterbenz_rounded_operands]
+    kind: representability
+    upstream_used: [sterbenz, FloatSpec.Core.Generic_fmt.generic_format_roundR]
+    hypotheses: ["ValidRadix beta", "1 < beta", "Valid_exp fexp", "Monotone_exp fexp", "Valid_rnd rx", "Valid_rnd ry", "ry(y)/2 ≤ rx(x) ≤ 2·ry(y) on rounded operands"]
+  C06:
+    declarations: [C06_round_sub_eq]
+    kind: operation_behaviour
+    upstream_used: [FloatSpec.Core.Generic_fmt.roundR_generic]
+    hypotheses: ["C05 hypotheses", "Valid_rnd rs"]
+    overlap: "Flocq examples/Triangle.v ab_exact (example-local)"
+  C07:
+    declarations: [C07_total_error_eq_operand_error, C07_generic_bounds, FLX_operand_bound, FLX_N_operand_bound, C07_FLX, C07_FLX_N, FLT_operand_bound, C07_FLT, C07_FLT_N]
+    kind: composition
+    upstream_used: [relative_error_FLX_ex, relative_error_N_FLX, relative_error_FLT_ex, relative_error_N_FLT, u_ro]
+    hypotheses_added: {FLX: ["Prec_gt_0 prec"], FLT: ["Prec_gt_0 prec", "beta^(emin+prec-1) ≤ |x|", "beta^(emin+prec-1) ≤ |y|"]}
+  C08:
+    declarations: [C08a_exact_sub_inaccurate, C08b_exact_sub_total_loss, roundR_toy, Znearest_below_half, Znearest_above_half, toy_round_13_10, toy_round_11_10, toy_round_6_5, toy_u_ro, mag_two_of_one_le_lt_two, precThreePos]
+    kind: witness
+    format: {radix: 2, exponent: FLX, precision: 3, operand_rounding: "Znearest, any tie-break", subtraction_rounding: "any Valid_rnd"}
+    results:
+      C08a: {x: "13/10", y: "11/10", xt: "5/4", yt: "1", computed: "1/4", true_difference: "1/5", relative_error: "1/4 = 2·u_ro"}
+      C08b: {x: "13/10", y: "6/5", xt: "5/4", yt: "5/4", computed: "0", true_difference: "1/10", relative_error: "1"}
+scope:
+  model: "FloatSpec real-valued generic-format rounding (roundR); hardware and IEEE-754 bit-level correspondence are outside scope"
+  novelty_claim: none
+files:
+  - RLTFP001C/Subtraction.lean
+  - Audit.lean
+  - Statements.lean
+  - replay.sh
+  - SPEC.md
+  - ASSESSMENT.md
+  - MANIFEST.yaml
+  - expected_declarations.txt    # exact R6 name set (31)
+  - reference/statements.txt     # committed baseline, compared by R8
+  - reference/axioms.txt
+  - reference/source.sha256
+  - reference/pins.sha256
+  - .gitignore                   # excludes .build/ (regenerated evidence and oleans)
+gates: [R0 pins, R1 upstream unchanged, R2 source hygiene, R3 prerequisites, R4 compile (warningAsError), R5 statement record, R6 axiom policy (exact 31-name set, duplicates rejected), R7 source hashes, R8 reference comparison]
+scope_note: "C05–C07 use one exponent function fexp for operand rounding and subtraction; mixed-format pipelines are outside current statements (ASSESSMENT §4.4)"
+reference_hashes:
+  RLTFP001C/Subtraction.lean: c600f0a11ee168c52a28686ccda54b6bc49ef2d1f4b79949c5c19396336bc4e2
+  reference/statements.txt: 9c1db04e3148695fc611e8504fe757336af676dcb751f29b733e8cdcf35ac277
+workspace_replay:
+  date: 2026-12-06
+  result: ALL GATES PASS
+  environment: "Anthropic cloud workspace (Linux x86_64, 2 vCPU, 7 GB RAM)"
+acceptance:
+  - independent VPS replay of replay.sh reaching R8 PASS against the committed reference/
+  - RLT review of SPEC.md, ASSESSMENT.md and reference/statements.txt

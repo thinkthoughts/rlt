@@ -1,0 +1,25 @@
+# Expected probe results on the ORIGINAL candidate 5b6495fa (rlt-external/1),
+# transcribed from the RLT-EXT-001C review before any repair.
+# A CONSISTENT/0 row on a B, H or M probe is the defect reproducing.
+# probe	rust_verdict	rust_exit	python_exit	python_git_exit
+CTRL-C	CONSISTENT	0	0	0
+CTRL-D	CONSISTENT	0	0	0
+B1a	CONSISTENT	0	1	-
+B1b	CONSISTENT	0	1	-
+B2	CONSISTENT	0	0	-
+B3a	CONSISTENT	0	0	-
+B3r	n/a	n/a	n/a	n/a
+B4	CONSISTENT	0	0	-
+H1a	CONSISTENT	0	0	-
+H1b	CONSISTENT	0	0	-
+H2a	CONSISTENT	0	0	-
+H2b	CONSISTENT	0	0	-
+H3a	CONSISTENT	0	0	-
+H3b	CONSISTENT	0	0	0
+H3c	CONSISTENT	0	0	0
+M1	CONSISTENT	0	0	-
+M3	CONSISTENT	0	0	-
+M2a	MALFORMED	2	0	-
+M2b	CONSISTENT	0	1	-
+M2c	MISMATCHED	3	0	-
+M2d	MALFORMED	2	0	-

@@ -1,0 +1,70 @@
+# RLT-EXT-001D/001F: registry-controlled policy for external verification records.
+#
+# This file sets the policies that records may narrow but never expand.
+# Its SHA-256 is pinned in cli/src/external.rs (PINNED_EXTERNAL_REGISTRY_SHA);
+# `rlt external` refuses every record while this file differs from the pin,
+# so a policy change needs a reviewed edit of both. scripts/check-external.py
+# reads the same file and the same pin.
+format: rlt-external-registry/1
+
+# Axioms no external record may admit, under any policy.
+always_refused_axioms: [sorryAx, Lean.ofReduceBool, Lean.trustCompiler]
+
+# Authorized axiom policies. A record names one (declarations.axiom_policy)
+# and may list a subset as allowed_axioms.
+axiom_policies:
+  - id: lean4-standard
+    axioms: [propext, Classical.choice, Quot.sound]
+
+# Research-acceptance requirements per authority. A record cannot choose its
+# own requirements; an authority absent here cannot hold `accepted`.
+#   independent-replay: a passing `replay` gate, independence
+#     asserted-independent, at level `reproduced` (transcript-consistent)
+#   rlt-review: a passing `review` gate
+# trust_root (RLT-EXT-001F F04): the procedure that binds an acceptance
+# decision to its authority. `none` means no such procedure is specified or
+# implemented: the requirements above are still checked, but `accepted`
+# stays a reported observation (research_acceptance.observations[]) and is
+# refused as a status. Any other value is refused until the validator
+# implements it.
+acceptance_policies:
+  - authority: RLT FRO review
+    requires: [independent-replay, rlt-review]
+    trust_root: none
+
+# Source bindings: evidence slug, the repository verified, its upstream.
+# Record ids are ext.<slug>.<lower-case research spec id>.
+sources:
+  - slug: floatspec
+    repository: https://github.com/thinkthoughts/FloatSpec
+    upstream: https://github.com/Beneficial-AI-Foundation/FloatSpec
+
+# Tool declarations each gate kind must carry (required_tools). `tools`
+# names tools that must be declared; `min_tools` a minimum count; `levels`
+# (RLT-EXT-001F F05), when present, limits a requirement to gates at those
+# levels. Kinds absent here are either rechecked by this registry from
+# pinned bytes (its own parser is the tool) or are judgments (specification,
+# correspondence, review, physical measurement); see RLT-EXT-001F spec F05.
+tool_requirements:
+  - {kind: source-hygiene, tools: [], min_tools: 1}
+  - {kind: build, tools: [lake, lean], min_tools: 2}
+  - {kind: replay, tools: [lake, lean], min_tools: 2}
+  - {kind: reference-comparison, tools: [lake, lean], min_tools: 2, levels: [reproduced]}
+  - {kind: axiom-policy, tools: [lean], min_tools: 1, levels: [reported, committed]}
+
+# Artifact roles each gate kind may cite.
+gate_roles:
+  - {kind: specification, roles: [specification, manifest]}
+  - {kind: source-identity, roles: [sha256-list, source, declaration-list, toolchain-pin, dependency-manifest, specification, manifest]}
+  - {kind: toolchain-pins, roles: [sha256-list, toolchain-pin, dependency-manifest]}
+  - {kind: source-hygiene, roles: [source, transcript]}
+  - {kind: build, roles: [transcript, manifest]}
+  - {kind: declaration-set, roles: [declaration-list, axiom-report, source, statement-record]}
+  - {kind: axiom-policy, roles: [axiom-report]}
+  - {kind: statement-record, roles: [statement-record]}
+  - {kind: reference-comparison, roles: [transcript, axiom-report, statement-record, sha256-list]}
+  - {kind: replay, roles: [transcript, manifest]}
+  - {kind: correspondence, roles: [source, transcript]}
+  - {kind: implementation-correspondence, roles: [source, transcript, specification]}
+  - {kind: physical-measurement, roles: [measurement]}
+  - {kind: review, roles: [specification, transcript, decision]}

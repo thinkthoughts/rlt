@@ -1,0 +1,8 @@
+candidate bd2291ea5ea9badea5249b2040d848e0714ea972
+branch rlt-ext-001f
+native-baseline 58f1d40b3e07fb0e2681e5208da319a1f388a7ce
+ext001-candidate 5b6495fa53311bf798fb534a32f8d0295c1b3593
+parent e61e62ebc3c89116797198da8849307bc71eeff6
+floatspec-clone-origin https://github.com/thinkthoughts/FloatSpec
+h1-repeats 10
+uname Linux 6.18.44-fc-v1300 x86_64

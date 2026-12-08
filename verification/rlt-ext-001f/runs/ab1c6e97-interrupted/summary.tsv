@@ -1,0 +1,7 @@
+# segment 1 started 2026-12-08T00:59:36Z head ab1c6e973cc3c5a0dfd4774b64768cddb74b1d00
+01	source and parent identity	PASS
+02	mandatory Python dependency preflight	PASS
+03	mandatory toolchain preflight (Lean 4.34.0-rc2, Rust, FloatSpec clone)	PASS
+04	cargo fmt --check	PASS
+05	cargo clippy -D warnings	PASS
+06	cargo build --release --locked	PASS
