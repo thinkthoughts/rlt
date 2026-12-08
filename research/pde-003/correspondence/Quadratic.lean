@@ -17,7 +17,7 @@ theorem square_bounds (l h x : ℚ) (hl : l ≤ x) (hh : x ≤ h) :
     · rename_i hn
       by_cases hz : 0 ≤ l
       · have hx : 0 ≤ x := le_trans hz hl
-        have hs : l^2 ≤ x^2 := by nlinarith [mul_nonneg (x-l) (x+l)]
+        have hs : l^2 ≤ x^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hl) (show 0 ≤ x+l by linarith)]
         exact le_trans (min_le_left _ _) hs
       · have hh0 : h ≤ 0 := by
           by_contra! hp
@@ -29,7 +29,7 @@ theorem square_bounds (l h x : ℚ) (hl : l ≤ x) (hh : x ≤ h) :
         exact le_trans (min_le_right _ _) hs
   · by_cases hx : 0 ≤ x
     · have hs : x^2 ≤ h^2 := by
-        nlinarith [mul_nonneg (h-x) (h+x)]
+        nlinarith [mul_nonneg (sub_nonneg.mpr hh) (show 0 ≤ h+x by linarith)]
       exact le_trans hs (le_max_right _ _)
     · have hs : x^2 ≤ l^2 := by
         have hm : 0 ≤ (x-l)*(-l-x) :=
@@ -42,11 +42,11 @@ theorem affine_bounds (a c L U y : ℚ) (hl : L ≤ y) (hh : y ≤ U) :
       a*y+c ≤ max (a*L+c) (a*U+c) := by
   by_cases ha : 0 ≤ a
   · constructor
-    · exact le_trans (min_le_left _ _) (by nlinarith [mul_nonneg a (y-L)])
-    · exact le_trans (by nlinarith [mul_nonneg a (U-y)]) (le_max_right _ _)
+    · exact le_trans (min_le_left _ _) (by nlinarith [mul_nonneg ha (sub_nonneg.mpr hl)])
+    · exact le_trans (by nlinarith [mul_nonneg ha (sub_nonneg.mpr hh)]) (le_max_right _ _)
   · constructor
-    · exact le_trans (min_le_right _ _) (by nlinarith [mul_nonneg (-a) (U-y)])
-    · exact le_trans (by nlinarith [mul_nonneg (-a) (y-L)]) (le_max_left _ _)
+    · exact le_trans (min_le_right _ _) (by nlinarith [mul_nonneg (show 0 ≤ -a by linarith) (sub_nonneg.mpr hh)])
+    · exact le_trans (by nlinarith [mul_nonneg (show 0 ≤ -a by linarith) (sub_nonneg.mpr hl)]) (le_max_left _ _)
 
 theorem quadratic_bounds (a b c l h x : ℚ)
     (ha : a ≠ 0) (hl : l ≤ x) (hh : x ≤ h) :
