@@ -24,7 +24,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(thms[("RltPde001B","case_0001","0")],1)
 
     def test_coverage(self):
-        thms, _ = parse(encode(fixture()[:6]))
+        thms, _ = parse(encode(fixture()[:6]+[
+            {"in":5,"str":{"pre":2,"str":"_proof_1_1"}},
+            {"thm":{"name":5}},
+        ]))
         self.assertEqual(check_coverage(thms,["RltPde001B.case_0001"],1),1)
 
     def test_rejections(self):
@@ -40,15 +43,19 @@ class Tests(unittest.TestCase):
         for variant in variants:
             with self.assertRaises((ValueError, KeyError)):
                 parse(encode(variant))
+        good = rows[:6]+[{"in":5,"str":{"pre":2,"str":"_proof_1_1"}},
+                         {"thm":{"name":5}}]
         for variant, roots in [
             (rows[:5],["RltPde001B.case_0001"]),
-            (rows[:6]+[rows[5]],["RltPde001B.case_0001"]),
-            (rows,["RltPde001B.case_0001"]),
-            (rows[:6],["RltPde001B.case_0002"]),
+            (good+[rows[5]],["RltPde001B.case_0001"]),
+            (good+rows[6:],["RltPde001B.case_0001"]),
+            (good,["RltPde001B.case_0002"]),
+            (rows[:6],["RltPde001B.case_0001"]),
+            (good+[good[-1]],["RltPde001B.case_0001"]),
         ]:
             with self.assertRaises(ValueError):
                 check_coverage(parse(encode(variant))[0],roots,1)
-        print("Inventory mutations rejected:",len(variants)+4)
+        print("Inventory mutations rejected:",len(variants)+6)
 
 if __name__ == "__main__":
     unittest.main()
