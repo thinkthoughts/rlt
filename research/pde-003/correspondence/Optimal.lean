@@ -65,9 +65,11 @@ theorem quadratic_attainment (a b c l h : ℚ) (ha : a ≠ 0) (hlh : l ≤ h) :
   obtain ⟨⟨u, hul, huh, hu⟩, ⟨v, hvl, hvh, hv⟩⟩ := ht
   constructor
   · refine ⟨u, hul, huh, ?_⟩
+    change a*u^2+b*u+c = _
     rw [completed_square a b c u ha]
     exact hu
   · refine ⟨v, hvl, hvh, ?_⟩
+    change a*v^2+b*v+c = _
     rw [completed_square a b c v ha]
     exact hv
 
