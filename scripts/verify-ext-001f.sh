@@ -95,8 +95,11 @@ gate "source and parent identity" identity
 gate "mandatory Python dependency preflight" "${PY[@]}" scripts/verify-deps.py --record "$OUT/deps.txt"
 toolchain() {
   set -e
-  lean --version | tee /dev/stderr | grep -qF "version $LEAN_WANT" || { echo "lean $LEAN_WANT required"; exit 1; }
-  lake --version
+  # Lean as the native Lean tests run it: from lean/, whose lean-toolchain
+  # selects the elan toolchain.
+  grep -qF "v$LEAN_WANT" lean/lean-toolchain || { echo "lean/lean-toolchain does not name $LEAN_WANT"; exit 1; }
+  (cd lean && lean --version) | tee /dev/stderr | grep -qF "version $LEAN_WANT" || { echo "lean $LEAN_WANT required"; exit 1; }
+  (cd lean && lake --version)
   want=$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)
   rustc --version | tee /dev/stderr | grep -qF "rustc $want" || { echo "rustc $want required"; exit 1; }
   cargo --version; git --version; sha256sum --version | head -1
