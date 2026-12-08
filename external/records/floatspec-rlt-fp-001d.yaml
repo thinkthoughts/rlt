@@ -145,6 +145,8 @@ gates:
     independence: author
     reported_by: "RLT-FP-001D session"
     date: "2026-12-06"
+    required_tools:
+      - {name: lean, observed: unrecorded}
     summary: "Nine declaration axiom audits reported within {propext, Classical.choice, Quot.sound}; the audited names and #print axioms output are not pinned (O1)"
   - id: G-CORR
     kind: correspondence
@@ -163,6 +165,7 @@ gates:
     date: "2026-12-06"
     required_tools:
       - {name: lake, observed: unrecorded}
+      - {name: lean, observed: unrecorded}
     summary: "Successful 6186-job build of the integration commit reported; no build log is pinned (O3)"
   - id: G-REVIEW
     kind: review

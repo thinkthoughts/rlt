@@ -1,0 +1,47 @@
+# Expected probe results on the RLT-EXT-001F candidate (rlt-external/2 with
+# the F04 trust-root rule and the F05 level-scoped tool requirements).
+# Rows CTRL-C .. M2d are the 21 EXT-001D probes. Each equals
+# verification/rlt-ext-001d/expect-rlt-ext-001d.tsv except:
+#   B3r  CONSISTENT 0 0 -> UNSUPPORTED 1 1. The EXT-001D probe declares only
+#        `lake` and writes no `rlt-replay: tool` lines; F05 requires `lake`
+#        and `lean` for replay gates and, at `reproduced`, each declared tool
+#        reported by the transcript. The residual it documented (R1: a
+#        well-formed transcript anyone can write is transcript-consistent)
+#        is unchanged and is now carried by F05r.
+# Rows F04a .. F05r are new. On the EXT-001D candidate e61e62eb every one is
+# CONSISTENT 0 0 (verification/rlt-ext-001f/expect-e61e62eb.tsv): the
+# defect reproducing before repair.
+#   F04a  fabricated transcript + asserted review promote acceptance
+#   F04b  the author's own committed review promotes acceptance
+#   F05a  reference-comparison at `reproduced` with no tool declared
+#   F05b  tools declared `available` but reported by no transcript line
+#   F05c  axiom-policy result reported with no Lean declared
+#   F05r  residual R1 with tool lines: transcript-consistent, CONSISTENT
+# probe	rust_verdict	rust_exit	python_exit	python_git_exit
+CTRL-C	CONSISTENT	0	0	0
+CTRL-D	CONSISTENT	0	0	0
+B1a	UNSUPPORTED	1	1	-
+B1b	MISMATCHED	3	1	-
+B2	UNSUPPORTED	1	1	-
+B3a	UNSUPPORTED	1	1	-
+B3r	UNSUPPORTED	1	1	-
+B4	UNSUPPORTED	1	1	-
+H1a	UNSUPPORTED	1	1	-
+H1b	UNSUPPORTED	1	1	-
+H2a	MALFORMED	2	1	-
+H2b	MALFORMED	2	1	-
+H3a	MALFORMED	2	1	-
+H3b	MISMATCHED	3	1	1
+H3c	CONSISTENT	0	0	1
+M1	UNSUPPORTED	1	1	-
+M3	UNSUPPORTED	1	1	-
+M2a	MALFORMED	2	1	-
+M2b	CONSISTENT	0	0	-
+M2c	MISMATCHED	3	1	-
+M2d	MALFORMED	2	1	-
+F04a	UNSUPPORTED	1	1	-
+F04b	UNSUPPORTED	1	1	-
+F05a	UNSUPPORTED	1	1	-
+F05b	UNSUPPORTED	1	1	-
+F05c	UNSUPPORTED	1	1	-
+F05r	CONSISTENT	0	0	-

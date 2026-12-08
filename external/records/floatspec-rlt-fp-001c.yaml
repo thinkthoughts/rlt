@@ -338,6 +338,7 @@ gates:
     date: "2026-12-06"
     required_tools:
       - {name: lake, observed: unrecorded}
+      - {name: lean, observed: unrecorded}
     artifacts: [manifest]
     summary: "Workspace replay of replay.sh R0–R8 by the authoring session (Anthropic cloud workspace); the manifest records the claim, and no transcript is pinned"
   - id: G-VPS
@@ -349,6 +350,7 @@ gates:
     date: "2026-12-06"
     required_tools:
       - {name: lake, observed: unrecorded}
+      - {name: lean, observed: unrecorded}
     summary: "Independent VPS replay of replay.sh reached R8 PASS: the four committed reference records (statements.txt, axioms.txt, source.sha256, pins.sha256) matched byte for byte"
   - id: G-REVIEW
     kind: review

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RLT-EXT-001D: portable adversarial probe runner for the external registry.
+"""RLT-EXT-001D/001F: portable adversarial probe runner for the external registry.
 
 Re-runs the RLT-EXT-001C probes (verification/rlt-ext-001c/) against any
 checkout and any `rlt` binary, without hard-coded paths:
@@ -35,7 +35,12 @@ import subprocess
 import sys
 import tempfile
 
-import yaml
+try:  # mandatory (RLT-EXT-001F F01): no probe runs without PyYAML
+    import yaml
+except ImportError as e:
+    print(f"ERROR mandatory dependency PyYAML unavailable ({e}); "
+          "install verification/rlt-ext-001f/requirements-verify.txt")
+    sys.exit(2)
 
 C = "external/records/floatspec-rlt-fp-001c.yaml"
 D = "external/records/floatspec-rlt-fp-001d.yaml"
@@ -411,6 +416,112 @@ def p_m2_duplicate_key(ctx):
     return C, False
 
 
+# --------------------------------------------------------------------------
+# RLT-EXT-001F probes (F04 acceptance authority, F05 tool requirements). On
+# a tree whose validator predates F05 (no `rlt-replay: tool` field), the
+# fabricated transcript carries no tool lines and only the tools that tree's
+# registry requires are declared, so the probe exercises the same claim.
+
+def has_tool_lines(ctx):
+    src = os.path.join(ctx.root, "cli", "src", "external.rs")
+    return os.path.exists(src) and '"tool" => {' in open(src, encoding="utf-8").read()
+
+
+def fabricate(ctx, tools=True, declare=("lake", "lean")):
+    """A transcript-consistent replay of 001C written by this probe (nothing
+    executed), with G-VPS at `reproduced`."""
+    v2(ctx, C)
+    r = ctx.rec(C)
+    refs = ["statements-ref", "axioms-ref", "source-ref", "pins-ref"]
+    root = f"external/replays/{r['id']}/r-fab"
+    os.makedirs(os.path.join(ctx.root, root))
+    lines = ["rlt-replay-transcript/1",
+             "free log text: written by a probe; nothing was executed",
+             f"rlt-replay: source-repository {r['source']['repository']}",
+             f"rlt-replay: source-commit {r['source']['commit']}",
+             f"rlt-replay: toolchain {r['toolchain']['lean']}"]
+    if tools and has_tool_lines(ctx):
+        lines += ["rlt-replay: tool lake Lake version 5.0.0-src+6a10ac8",
+                  "rlt-replay: tool lean Lean (version 4.34.0-rc2, commit 6a10ac8c)"]
+    lines += [f"rlt-replay: dependency {d['name']} {d['rev']}" for d in r["toolchain"]["dependencies"]]
+    regen = []
+    for a in refs:
+        art = [x for x in r["artifacts"] if x["id"] == a][0]
+        name = "regenerated-" + os.path.basename(art["path"])
+        shutil.copy(os.path.join(ctx.evroot(C), art["path"]), os.path.join(ctx.root, root, name))
+        lines.append(f"rlt-replay: regenerated {art['sha256']}  {name}")
+        regen.append({"reference": a, "path": name, "sha256": art["sha256"]})
+    lines.append("rlt-replay: exit 0")
+    tp = os.path.join(ctx.root, root, "transcript.txt")
+    open(tp, "w").write("\n".join(lines) + "\n")
+    r["replays"] = [{"id": "R-FAB", "evidence_root": root, "operator": "anyone",
+                     "operator_identity": "asserted", "environment": "unspecified",
+                     "date": "2026-12-06", "independence": "asserted-independent",
+                     "transcript": {"path": "transcript.txt", "sha256": hashlib.sha256(open(tp, "rb").read()).hexdigest()},
+                     "regenerated": regen}]
+    g = gate(r, "G-VPS")
+    need(g["level"] == "reported", "G-VPS level")
+    g["level"] = "reproduced"
+    g["replay"] = "R-FAB"
+    g["required_tools"] = [{"name": n, "observed": "available"} for n in declare]
+    r["dimensions"]["executable_reproduction"]["status"] = "reproduced"
+    return r
+
+
+def promote(r):
+    a = r["dimensions"]["research_acceptance"]
+    need(a["status"] == "pending", "research_acceptance pending")
+    a["status"] = "accepted"
+    a["authority"] = "RLT FRO review"
+    a["date"] = "2026-12-06"
+    a["basis"] = ["G-VPS", "G-REVIEW"]
+
+
+def p_f04_fabricated_acceptance(ctx):      # F04: promotion from stored bytes
+    promote(fabricate(ctx))
+    return C, False
+
+
+def p_f04_self_issued_review(ctx):         # F04: the author's own review
+    r = fabricate(ctx)
+    g = gate(r, "G-REVIEW")
+    need(g["level"] == "reported" and g.get("artifacts"), "G-REVIEW")
+    g["level"] = "committed"
+    g["independence"] = "author"
+    g.pop("reported_by", None)
+    promote(r)
+    return C, False
+
+
+def p_f05_reference_comparison_without_tools(ctx):  # F05
+    r = fabricate(ctx)
+    i = [n for n, x in enumerate(r["gates"]) if x["id"] == "G-REVIEW"]
+    need(len(i) == 1, "G-REVIEW")
+    r["gates"].insert(i[0], {"id": "G-CMP", "kind": "reference-comparison", "result": "pass",
+                             "level": "reproduced", "independence": "asserted-independent",
+                             "replay": "R-FAB", "date": "2026-12-06",
+                             "summary": "regenerated files compared with the references"})
+    return C, False
+
+
+def p_f05_tools_not_in_transcript(ctx):    # F05: recorded vs transcript-reported
+    fabricate(ctx, tools=False)
+    return C, False
+
+
+def p_f05_axiom_policy_without_lean(ctx):  # F05
+    r = ctx.rec(D)
+    g = gate(r, "G-AX")
+    need(g["kind"] == "axiom-policy" and g["level"] == "reported", "G-AX")
+    g.pop("required_tools", None)
+    return D, False
+
+
+def p_f05_residual(ctx):                   # R1 persists with tool lines
+    fabricate(ctx)
+    return C, False
+
+
 PROBES = [
     ("CTRL-C", "control", p_control_c),
     ("CTRL-D", "control", p_control_d),
@@ -433,6 +544,12 @@ PROBES = [
     ("M2b", "M2 (001C P14)", p_m2_unquoted_date),
     ("M2c", "M2 (001C P15)", p_m2_junk_axiom_line),
     ("M2d", "M2", p_m2_duplicate_key),
+    ("F04a", "F04 fabricated acceptance", p_f04_fabricated_acceptance),
+    ("F04b", "F04 self-issued review", p_f04_self_issued_review),
+    ("F05a", "F05 tool omitted", p_f05_reference_comparison_without_tools),
+    ("F05b", "F05 tool not reported", p_f05_tools_not_in_transcript),
+    ("F05c", "F05 axiom tool omitted", p_f05_axiom_policy_without_lean),
+    ("F05r", "F05 residual (R1)", p_f05_residual),
 ]
 
 
@@ -508,7 +625,10 @@ def main():
             worst = 2
             continue
         exp = expect.get(pid)
-        if args.no_git and exp:
+        if args.no_git and exp and exp[3] != "n/a":
+            # (RLT-EXT-001F: an n/a row stays n/a; the EXT-001D runner
+            # turned it into "-" and so reported every n/a probe as
+            # differing under --no-git.)
             exp = exp[:3] + ("-",)
         ok = exp == got
         if exp is None:

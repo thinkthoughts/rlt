@@ -150,6 +150,8 @@ fn add_replay(
         "rlt-replay: source-repository https://github.com/thinkthoughts/FloatSpec".to_string(),
         format!("rlt-replay: source-commit {COMMIT_C}"),
         "rlt-replay: toolchain leanprover/lean4:v4.34.0-rc2".to_string(),
+        "rlt-replay: tool lake Lake version 5.0.0-src+6a10ac8".to_string(),
+        "rlt-replay: tool lean Lean (version 4.34.0-rc2, commit 6a10ac8c)".to_string(),
     ];
     lines.extend(deps);
     let mut regen = String::new();
@@ -175,8 +177,8 @@ fn add_replay(
     edit(
         dir,
         C,
-        "  - id: G-VPS\n    kind: replay\n    result: pass\n    level: reported\n    independence: asserted-independent\n    reported_by: \"RLT FRO operator (thinkthoughts), independent VPS replay; transcript not pinned in this registry\"\n    date: \"2026-12-06\"\n    required_tools:\n      - {name: lake, observed: unrecorded}",
-        "  - id: G-VPS\n    kind: replay\n    result: pass\n    level: reproduced\n    independence: asserted-independent\n    replay: R-VPS\n    reported_by: \"RLT FRO operator (thinkthoughts), independent VPS replay\"\n    date: \"2026-12-06\"\n    required_tools:\n      - {name: lake, observed: available}",
+        "  - id: G-VPS\n    kind: replay\n    result: pass\n    level: reported\n    independence: asserted-independent\n    reported_by: \"RLT FRO operator (thinkthoughts), independent VPS replay; transcript not pinned in this registry\"\n    date: \"2026-12-06\"\n    required_tools:\n      - {name: lake, observed: unrecorded}\n      - {name: lean, observed: unrecorded}",
+        "  - id: G-VPS\n    kind: replay\n    result: pass\n    level: reproduced\n    independence: asserted-independent\n    replay: R-VPS\n    reported_by: \"RLT FRO operator (thinkthoughts), independent VPS replay\"\n    date: \"2026-12-06\"\n    required_tools:\n      - {name: lake, observed: available}\n      - {name: lean, observed: available}",
     );
     edit(
         dir,
@@ -490,7 +492,10 @@ fn p9_transcript_consistent_replay_reaches_reproduced_with_identity_asserted() {
     let (t, _) = rlt(&d, &["external", "validate", C]);
     assert!(t.contains("replay          R-VPS transcript-consistent: 4 regenerated file(s) equal their references; operator `RLT FRO operator` asserted, unauthenticated"), "{t}");
     // With a reproduced, asserted-independent replay and the review, the
-    // registry's acceptance policy is met.
+    // registry's acceptance requirements are met; RLT-EXT-001F F04 still
+    // refuses `accepted` as a status, because the authority has no trust
+    // root: these bytes (written by this test) establish consistency, not
+    // that the authority decided. Before F04 this case was CONSISTENT.
     edit(
         &d,
         C,
@@ -498,7 +503,9 @@ fn p9_transcript_consistent_replay_reaches_reproduced_with_identity_asserted() {
         "  research_acceptance:\n    status: accepted\n    authority: RLT FRO review\n    date: \"2026-12-06\"\n    basis: [G-VPS, G-REVIEW]\n    observations:\n      - state: accepted\n        by: RLT FRO review\n        date: \"2026-12-06\"\n",
     );
     let (c, f, _) = verdict(&d, C);
-    assert_eq!(c, Class::Consistent, "{f:#?}");
+    assert_eq!(c, Class::Unsupported, "{f:#?}");
+    assert_eq!(f.len(), 1, "only the trust-root rule refuses: {f:#?}");
+    assert!(f[0].message.contains("has trust root `none`"), "{f:#?}");
 }
 
 #[test]
@@ -526,7 +533,7 @@ fn p11_probe_runner_reproduces_expectations() {
         .arg("--rlt")
         .arg(env!("CARGO_BIN_EXE_rlt"))
         .args(["--no-git", "--expect"])
-        .arg(root().join("verification/rlt-ext-001d/expect-rlt-ext-001d.tsv"))
+        .arg(root().join("verification/rlt-ext-001f/expect-rlt-ext-001f.tsv"))
         .output()
         .expect("python3");
     assert_eq!(
@@ -1516,7 +1523,7 @@ fn h2b_replay_and_build_must_declare_lake() {
         "    artifacts: [manifest]\n    summary: \"Workspace replay",
         "    artifacts: [manifest]\n    summary: \"Workspace replay",
     );
-    edit(&d, C, "    date: \"2026-12-06\"\n    required_tools:\n      - {name: lake, observed: unrecorded}\n    artifacts: [manifest]", "    date: \"2026-12-06\"\n    artifacts: [manifest]");
+    edit(&d, C, "    date: \"2026-12-06\"\n    required_tools:\n      - {name: lake, observed: unrecorded}\n      - {name: lean, observed: unrecorded}\n    artifacts: [manifest]", "    date: \"2026-12-06\"\n    artifacts: [manifest]");
     expect(
         &d,
         C,
@@ -1667,4 +1674,285 @@ fn m3_artifact_role_must_fit_the_gate_kind() {
         1,
         "kind `specification` cites only",
     );
+}
+
+// ---------------------------------------------------------------------------
+// RLT-EXT-001F F04: acceptance authority and independence.
+
+const ACCEPT_C: &str = "  research_acceptance:\n    status: accepted\n    authority: RLT FRO review\n    date: \"2026-12-06\"\n    basis: [G-VPS, G-REVIEW]\n    observations:\n      - state: accepted\n        by: RLT FRO review\n        date: \"2026-12-06\"\n";
+const PENDING_C: &str = "  research_acceptance:\n    status: pending\n    observations:\n      - state: accepted\n        by: RLT FRO review\n        date: \"2026-12-06\"\n";
+
+fn trust_root_only(f: &[external::Finding]) -> bool {
+    f.len() == 1 && f[0].message.contains("has trust root `none`")
+}
+
+/// A transcript this test writes itself (no execution behind it) and the
+/// record's own asserted review meet every acceptance requirement; the
+/// promotion is still refused, and only by the trust-root rule.
+#[test]
+fn f04a_fabricated_replay_and_asserted_review_cannot_promote_acceptance() {
+    let d = scratch("f04a");
+    add_replay(
+        &d,
+        |mut l| {
+            l.insert(
+                1,
+                "nothing was executed; this file was written by a test".into(),
+            );
+            l
+        },
+        |_, b| b,
+    );
+    assert_eq!(verdict(&d, C).0, Class::Consistent);
+    edit(&d, C, PENDING_C, ACCEPT_C);
+    let (c, f, code) = verdict(&d, C);
+    assert_eq!((c, code), (Class::Unsupported, 1), "{f:#?}");
+    assert!(trust_root_only(&f), "{f:#?}");
+}
+
+/// A self-issued review: the author's own committed review gate.
+#[test]
+fn f04b_self_issued_review_cannot_promote_acceptance() {
+    let d = scratch("f04b");
+    add_replay(&d, |l| l, |_, b| b);
+    edit(
+        &d,
+        C,
+        "    level: reported\n    independence: asserted-independent\n    reported_by: \"RLT FRO review (findings H1–H4, resolved in ASSESSMENT.md §4.8)\"",
+        "    level: committed\n    independence: author",
+    );
+    edit(&d, C, PENDING_C, ACCEPT_C);
+    let (c, f, _) = verdict(&d, C);
+    assert_eq!(c, Class::Unsupported, "{f:#?}");
+    assert!(trust_root_only(&f), "{f:#?}");
+}
+
+/// Cross-record substitution: 001C's acceptance block placed in 001D names a
+/// gate 001D lacks; 001C's replay stored under 001D's replay root cites
+/// references 001D does not pin.
+#[test]
+fn f04c_cross_record_acceptance_substitution() {
+    let d = scratch("f04c");
+    edit(
+        &d,
+        D,
+        "  research_acceptance:\n    status: pending\n",
+        "  research_acceptance:\n    status: accepted\n    authority: RLT FRO review\n    date: \"2026-12-06\"\n    basis: [G-VPS, G-REVIEW]\n",
+    );
+    expect(
+        &d,
+        D,
+        Class::Malformed,
+        2,
+        "basis names unknown gate `G-VPS`",
+    );
+
+    let d = scratch("f04c2");
+    add_replay(&d, |l| l, |_, b| b);
+    let from = d.join("external/replays/ext.floatspec.rlt-fp-001c/r-vps");
+    let to = d.join("external/replays/ext.floatspec.rlt-fp-001d/r-vps");
+    copy_dir(&from, &to);
+    let rec_c = std::fs::read_to_string(d.join(C)).unwrap();
+    let start = rec_c.find("replays:\n").unwrap();
+    let end = rec_c.find("dimensions:\n").unwrap();
+    let block = rec_c[start..end].replace("ext.floatspec.rlt-fp-001c", "ext.floatspec.rlt-fp-001d");
+    edit(&d, D, "dimensions:\n", &format!("{block}dimensions:\n"));
+    // Refused before any transcript is read: the replay's references are
+    // 001C artifacts, unknown to 001D. (A replay whose references do exist
+    // in the receiving record still names the other record's commit in its
+    // transcript: b3b.)
+    expect(
+        &d,
+        D,
+        Class::Malformed,
+        2,
+        "unknown artifact `statements-ref`",
+    );
+}
+
+/// The registry admits no trust root it does not implement.
+#[test]
+fn f04d_registry_trust_root_must_be_implemented() {
+    let reg = std::fs::read_to_string(root().join("external/registry.yaml")).unwrap();
+    assert!(external::parse_registry_text(&reg).is_ok());
+    let signed = reg.replacen(
+        "    trust_root: none",
+        "    trust_root: rlt-fro-signature",
+        1,
+    );
+    assert_ne!(signed, reg);
+    let e = external::parse_registry_text(&signed).unwrap_err();
+    assert!(e.contains("is not implemented"), "{e}");
+    let absent = reg.replacen("    trust_root: none\n", "", 1);
+    assert!(external::parse_registry_text(&absent).is_err());
+    // And the pinned registry refuses every record once its bytes change.
+    let d = scratch("f04d");
+    std::fs::write(d.join("external/registry.yaml"), &signed).unwrap();
+    expect(
+        &d,
+        C,
+        Class::Malformed,
+        2,
+        "Registry policy changes need a reviewed update of the pin",
+    );
+}
+
+/// A reported acceptance observation is not a status: both pilots stay
+/// pending, CONSISTENT, with the observation reported as such.
+#[test]
+fn f04e_pilot_acceptance_stays_pending() {
+    for r in [C, D] {
+        let v = external::validate(&root(), r);
+        assert_eq!(v.class(), Class::Consistent, "{r}: {:#?}", v.findings);
+        let rec = v.record.as_ref().unwrap();
+        assert_eq!(rec.dim("research_acceptance").status, "pending", "{r}");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// RLT-EXT-001F F05: mandatory tool requirements.
+
+const REF_CMP_GATE: &str = "  - id: G-CMP\n    kind: reference-comparison\n    result: pass\n    level: reproduced\n    independence: asserted-independent\n    replay: R-VPS\n    date: \"2026-12-06\"\n    summary: \"regenerated files compared with the references\"\n  - id: G-REVIEW\n";
+
+/// A reference-comparison gate at `reproduced` that omits the replay
+/// toolchain is refused; declared and transcript-reported, it holds.
+#[test]
+fn f05a_reproduced_reference_comparison_needs_its_tools() {
+    let d = scratch("f05a");
+    add_replay(&d, |l| l, |_, b| b);
+    edit(&d, C, "  - id: G-REVIEW\n", REF_CMP_GATE);
+    expect(
+        &d,
+        C,
+        Class::Unsupported,
+        1,
+        "kind `reference-comparison` must declare its required tools (registry: lake, lean",
+    );
+    edit(
+        &d,
+        C,
+        "    summary: \"regenerated files compared with the references\"\n",
+        "    required_tools:\n      - {name: lake, observed: available}\n      - {name: lean, observed: available}\n    summary: \"regenerated files compared with the references\"\n",
+    );
+    let (c, f, _) = verdict(&d, C);
+    assert_eq!(c, Class::Consistent, "{f:#?}");
+}
+
+/// Recorded availability is not transcript-reported availability.
+#[test]
+fn f05b_declared_tool_must_be_reported_by_the_transcript() {
+    let d = scratch("f05b");
+    add_replay(
+        &d,
+        |l| {
+            l.into_iter()
+                .filter(|x| !x.starts_with("rlt-replay: tool lean"))
+                .collect()
+        },
+        |_, b| b,
+    );
+    expect(
+        &d,
+        C,
+        Class::Unsupported,
+        1,
+        "not reported by replay `R-VPS`'s transcript",
+    );
+}
+
+/// An axiom-policy result reported (not rechecked) names Lean.
+#[test]
+fn f05c_reported_axiom_policy_must_declare_lean() {
+    let d = scratch("f05c");
+    edit(&d, D, "    required_tools:\n      - {name: lean, observed: unrecorded}\n    summary: \"Nine declaration axiom audits", "    summary: \"Nine declaration axiom audits");
+    expect(
+        &d,
+        D,
+        Class::Unsupported,
+        1,
+        "kind `axiom-policy` must declare its required tools (registry: lean",
+    );
+}
+
+/// A rechecked axiom-policy gate is re-derived by this registry from the
+/// pinned report: no producing tool is required, and none is claimed.
+#[test]
+fn f05d_rechecked_gates_need_no_tool_declaration() {
+    let reg = external::parse_registry_text(
+        &std::fs::read_to_string(root().join("external/registry.yaml")).unwrap(),
+    )
+    .unwrap();
+    for (kind, _, _, levels) in &reg.tools {
+        assert!(
+            !levels.iter().any(|l| l == "rechecked"),
+            "{kind}: a rechecked gate's tool is this registry"
+        );
+    }
+    let (c, f, _) = verdict(&root(), C);
+    assert_eq!(c, Class::Consistent, "{f:#?}");
+}
+
+#[test]
+fn f05e_build_must_declare_lean() {
+    let d = scratch("f05e");
+    edit(
+        &d,
+        C,
+        "      - {name: lean, observed: unrecorded}\n      - {name: lake, observed: unrecorded}",
+        "      - {name: lake, observed: unrecorded}",
+    );
+    expect(
+        &d,
+        C,
+        Class::Unsupported,
+        1,
+        "kind `build` must declare its required tools (registry: lake, lean",
+    );
+}
+
+/// Unrecorded or unavailable tools never reach `reproduced`.
+#[test]
+fn f05f_unrecorded_or_unavailable_tool_at_reproduced() {
+    for (obs, needle) in [
+        ("unrecorded", "is unrecorded"),
+        ("unavailable", "unavailable"),
+    ] {
+        let d = scratch(&format!("f05f-{obs}"));
+        add_replay(&d, |l| l, |_, b| b);
+        edit(
+            &d,
+            C,
+            "      - {name: lean, observed: available}",
+            &format!("      - {{name: lean, observed: {obs}}}"),
+        );
+        expect(&d, C, Class::Unsupported, 1, needle);
+    }
+}
+
+#[test]
+fn f05g_transcript_tool_lines_are_well_formed() {
+    assert!(parse_transcript("rlt-replay-transcript/1\nrlt-replay: tool lake\n").is_err());
+    assert!(parse_transcript(
+        "rlt-replay-transcript/1\nrlt-replay: tool lake 5\nrlt-replay: tool lake 6\n"
+    )
+    .is_err());
+    let t = parse_transcript("rlt-replay-transcript/1\nrlt-replay: tool lake 5.0.0\n").unwrap();
+    assert_eq!(t.tools, vec![("lake".to_string(), "5.0.0".to_string())]);
+    let d = scratch("f05g");
+    add_replay(
+        &d,
+        |l| {
+            l.into_iter()
+                .map(|x| {
+                    if x.starts_with("rlt-replay: tool lake") {
+                        "rlt-replay: tool lake".into()
+                    } else {
+                        x
+                    }
+                })
+                .collect()
+        },
+        |_, b| b,
+    );
+    expect(&d, C, Class::Unsupported, 1, "unparsed tool `lake`");
 }

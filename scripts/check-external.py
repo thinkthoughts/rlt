@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RLT-EXT-001D: independent cross-check of external verification records.
+"""RLT-EXT-001D/001F: independent cross-check of external verification records.
 
 A second implementation, in Python, of `rlt external validate`
 (cli/src/external.rs, record format rlt-external/2). It shares no code with
@@ -9,7 +9,10 @@ the Rust validator. Its own parts:
     refuses duplicate keys, anchors, aliases and tags;
   * a JSON-schema walker enforcing external/schema/rlt-external-2.schema.json
     (properties, required, additionalProperties, enum, const, pattern, not,
-    minItems, $ref); the `jsonschema` package, when installed, also runs;
+    minItems, $ref), and the `jsonschema` package's Draft 2020-12 validator
+    on the same schema. PyYAML and jsonschema are mandatory (RLT-EXT-001F
+    F01): either one absent or incompatible exits 2 before any record is
+    read, never a silent skip;
   * the registry: external/registry.yaml must hash to the pin compiled into
     cli/src/external.rs (PINNED_EXTERNAL_REGISTRY_SHA);
   * evidence checks run whenever their evidence is pinned, whatever level a
@@ -20,7 +23,11 @@ the Rust validator. Its own parts:
     upstream, evidence root, unique ids across external/records/;
   * claims: registry tool requirements, void/pass consistency, gate roles,
     independence, levels, dimension floors, statement fidelity, registry
-    acceptance policy, upstream maintainer states.
+    acceptance policy, upstream maintainer states;
+  * RLT-EXT-001F: an acceptance authority's trust root (none is implemented,
+    so `accepted` is refused as a status: F04); level-scoped tool
+    requirements, and at `reproduced` every declared tool reported by the
+    replay transcript's `rlt-replay: tool NAME VERSION` lines (F05).
 
 With --git CLONE (a local clone holding the commit and its history back to
 the baseline; read only, no network):
@@ -38,6 +45,8 @@ usage: scripts/check-external.py [--git CLONE] [RECORD ...]
        (default: every external/records/*.yaml)
 """
 import hashlib
+import importlib
+import importlib.metadata
 import json
 import os
 import re
@@ -45,7 +54,44 @@ import stat
 import subprocess
 import sys
 
-import yaml
+# Mandatory dependencies (RLT-EXT-001F F01). Pinned versions:
+# verification/rlt-ext-001f/requirements-verify.txt (preflight:
+# scripts/verify-deps.py). Here, compatibility: a module that is absent, older
+# than the minimum, or lacks the API the cross-check uses stops the
+# cross-check with exit 2 ("could not run") before any record is read.
+MANDATORY = (("yaml", "PyYAML", (6, 0)), ("jsonschema", "jsonschema", (4, 18)))
+
+
+def _require():
+    mods = {}
+    for mod, dist, minimum in MANDATORY:
+        try:
+            mods[mod] = importlib.import_module(mod)
+            ver = importlib.metadata.version(dist)
+        except (ImportError, importlib.metadata.PackageNotFoundError) as e:
+            print(f"ERROR mandatory dependency {dist} unavailable ({type(e).__name__}: {e}); "
+                  "install verification/rlt-ext-001f/requirements-verify.txt")
+            sys.exit(2)
+        nums = tuple(int(x) for x in re.findall(r"\d+", ver)[:2])
+        if nums < minimum:
+            print(f"ERROR mandatory dependency {dist} {ver} is incompatible "
+                  f"(at least {'.'.join(map(str, minimum))} required); "
+                  "install verification/rlt-ext-001f/requirements-verify.txt")
+            sys.exit(2)
+    try:
+        probe = mods["jsonschema"].Draft202012Validator({"type": "string", "pattern": "^a$"})
+        working = probe.is_valid("a") and not probe.is_valid("b") and not probe.is_valid(1)
+    except Exception as e:  # missing API or a broken implementation alike
+        working, e_text = False, f"{type(e).__name__}: {e}"
+    else:
+        e_text = "its Draft 2020-12 validator does not refuse a non-conforming instance"
+    if not working:
+        print(f"ERROR mandatory dependency jsonschema is incompatible ({e_text})")
+        sys.exit(2)
+    return mods["yaml"], mods["jsonschema"]
+
+
+yaml, jsonschema = _require()
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 TRANSCRIPT = "rlt-replay-transcript/1"
@@ -246,7 +292,7 @@ def transcript(text):
     lines = text.split("\n")
     if not lines or lines[0] != TRANSCRIPT:
         raise ValueError(f"first line is not {TRANSCRIPT}")
-    t = {"deps": [], "regen": []}
+    t = {"deps": [], "regen": [], "tools": {}}
     for line in lines[1:]:
         if not line.startswith("rlt-replay: "):
             continue
@@ -258,6 +304,13 @@ def transcript(text):
         elif k == "dependency":
             n, _, r = v.partition(" ")
             t["deps"].append((n, r))
+        elif k == "tool":  # RLT-EXT-001F F05
+            n, _, ver = v.partition(" ")
+            if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?", n) or not ver.strip():
+                raise ValueError(f"unparsed tool {v!r}")
+            if n in t["tools"]:
+                raise ValueError(f"tool {n} twice")
+            t["tools"][n] = ver
         elif k == "regenerated":
             h, sep, p = v.partition("  ")
             if not sep or not re.fullmatch(r"[0-9a-f]{64}", h) or not plain(p):
@@ -282,6 +335,20 @@ def load_registry():
     reg = load_strict(b.decode())
     if reg.get("format") != "rlt-external-registry/1":
         raise Fatal("external/registry.yaml: unknown format")
+    # RLT-EXT-001F F04: every authority states its trust root; none is
+    # implemented, so `none` is the only admissible value.
+    for p in reg.get("acceptance_policies", []):
+        if set(p) != {"authority", "requires", "trust_root"}:
+            raise Fatal("external/registry.yaml: acceptance_policies[] keys are authority, requires, trust_root")
+        if p["trust_root"] != "none":
+            raise Fatal(f"external/registry.yaml: trust root {p['trust_root']!r} is not implemented")
+    # RLT-EXT-001F F05: tool requirements may be limited to levels.
+    for t in reg.get("tool_requirements", []):
+        if not set(t) <= {"kind", "tools", "min_tools", "levels"} or \
+                not {"kind", "tools", "min_tools"} <= set(t):
+            raise Fatal("external/registry.yaml: tool_requirements[] keys are kind, tools, min_tools[, levels]")
+        if "levels" in t and (not t["levels"] or not set(t["levels"]) <= set(LEVELS)):
+            raise Fatal("external/registry.yaml: tool_requirements[].levels lists known levels")
     return reg
 
 
@@ -306,10 +373,7 @@ def check(rel, clone, reg, schema, all_ids):
     if errs:
         return
     try:
-        import jsonschema
-        jsonschema.validate(rec, schema)
-    except ImportError:
-        pass
+        jsonschema.Draft202012Validator(schema).validate(rec)
     except Exception as e:  # jsonschema.ValidationError and schema errors alike
         fail(rid, f"jsonschema: {getattr(e, 'message', e)}")
 
@@ -481,6 +545,7 @@ def check(rel, clone, reg, schema, all_ids):
 
     # Replays (B3).
     reproduced = set()
+    replay_tools = {}
     for p in rec.get("replays", []):
         before = fails
         want = f"external/replays/{rec['id']}/{p['id'].lower()}"
@@ -525,6 +590,7 @@ def check(rel, clone, reg, schema, all_ids):
             except (ValueError, UnicodeDecodeError) as e:
                 fail(rid, f"replay {p['id']}: transcript: {e}")
             else:
+                replay_tools[p["id"]] = t["tools"]
                 if not same_repo(t.get("source-repository", ""), rec["source"]["repository"]):
                     fail(rid, f"replay {p['id']}: transcript repository differs")
                 if t.get("source-commit") != commit:
@@ -543,7 +609,7 @@ def check(rel, clone, reg, schema, all_ids):
 
     # Gates.
     gates = {g["id"]: g for g in rec["gates"]}
-    tools = {t["kind"]: t for t in reg["tool_requirements"]}
+    tools = reg["tool_requirements"]
     roles = {t["kind"]: set(t["roles"]) for t in reg["gate_roles"]}
     open_refs = {r for o in rec["obligations"] if o["status"] == "open" for r in o.get("refs", [])}
     for g in rec["gates"]:
@@ -553,9 +619,11 @@ def check(rel, clone, reg, schema, all_ids):
         if g["result"] == "void" and not any(gid in f.get("refs", []) for f in rec.get("findings", [])):
             fail(rid, f"gate {gid}: void without an explaining finding")
         declared = {t["name"]: t["observed"] for t in g.get("required_tools", [])}
-        tr = tools.get(g["kind"])
-        if tr and (set(tr["tools"]) - set(declared) or len(declared) < int(tr["min_tools"])):
-            fail(rid, f"gate {gid}: required tools for {g['kind']} not declared")
+        for tr in tools:
+            if tr["kind"] != g["kind"] or ("levels" in tr and g["level"] not in tr["levels"]):
+                continue
+            if set(tr["tools"]) - set(declared) or len(declared) < int(tr["min_tools"]):
+                fail(rid, f"gate {gid}: required tools for {g['kind']} at {g['level']} not declared")
         if g["result"] == "pass" and "unavailable" in declared.values():
             fail(rid, f"gate {gid}: pass with an unavailable tool")
         if g["result"] == "pass" and g["level"] != "reported" and "unrecorded" in declared.values():
@@ -592,6 +660,10 @@ def check(rel, clone, reg, schema, all_ids):
             if g["kind"] not in ("replay", "reference-comparison") or g.get("replay") not in reproduced \
                     or g["independence"] == "author":
                 fail(rid, f"gate {gid}: reproduced without a transcript-consistent independent replay")
+            named = replay_tools.get(g.get("replay"), {})
+            for n in declared:
+                if n not in named:
+                    fail(rid, f"gate {gid}: tool {n} declared but not reported by the replay transcript")
 
     # Dimensions.
     dims = rec["dimensions"]
@@ -635,6 +707,9 @@ def check(rel, clone, reg, schema, all_ids):
             fail(rid, "research_acceptance: authority without a registered policy, or no date")
         else:
             req = pol[0]["requires"]
+            if pol[0]["trust_root"] == "none":  # F04
+                fail(rid, f"research_acceptance: authority {ra['authority']} has no trust root; "
+                          "stored bytes cannot establish its decision (record an observation)")
             if "requires" in ra and set(ra["requires"]) != set(req):
                 fail(rid, "research_acceptance: requirements are registry-controlled")
             basis = [gates[b] for b in ra.get("basis", []) if b in gates]

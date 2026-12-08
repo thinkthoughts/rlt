@@ -48,7 +48,7 @@ pub const REGISTRY: &str = "external/registry.yaml";
 pub const REGISTRY_FORMAT: &str = "rlt-external-registry/1";
 /// SHA-256 of `external/registry.yaml`. A policy change edits both.
 pub const PINNED_EXTERNAL_REGISTRY_SHA: &str =
-    "a107b2933c60bd151f7d8a2ddef5714a09ec00f3d76b82216f3c802c27512a2f";
+    "a2144c9eeadb06268cb7bd9e47bb0f34c6d6878be8af63857bfb2583b5b69c4d";
 pub const TRANSCRIPT_FORMAT: &str = "rlt-replay-transcript/1";
 /// The only authority an external record may hold.
 pub const AUTHORITY: &str = "external-evidence-only";
@@ -418,6 +418,13 @@ pub const UPSTREAM_STATUS: &[&str] = &["not-submitted", "submitted", "withdrawn"
 pub const UPSTREAM_MAINTAINER_STATES: &[&str] = &["accepted", "merged", "declined"];
 pub const UPSTREAM_OBSERVATION: &[&str] = &["open", "accepted", "merged", "declined", "closed"];
 pub const ACCEPTANCE_REQUIREMENTS: &[&str] = &["independent-replay", "rlt-review"];
+/// Trust roots this registry implements for an acceptance authority
+/// (RLT-EXT-001F F04). A trust root is a verification procedure that binds an
+/// acceptance decision to the authority that made it. None is implemented:
+/// every registered authority states `trust_root: none`, and `accepted`
+/// cannot be recorded as a status (only as a reported observation). A registry
+/// naming any other trust root is refused as MALFORMED.
+pub const TRUST_ROOTS_IMPLEMENTED: &[&str] = &[];
 /// Establishment words: UNSUPPORTED (not MALFORMED) in any status field.
 pub const PROMOTION_WORDS: &[&str] = &[
     "supported",
@@ -489,10 +496,14 @@ pub struct Registry {
     pub always_refused: Vec<String>,
     pub axiom_policies: Vec<(String, Vec<String>)>,
     pub acceptance: Vec<(String, Vec<String>)>,
+    /// (authority, trust root): `none` for every authority (F04).
+    pub trust_roots: Vec<(String, String)>,
     /// (slug, repository, upstream)
     pub sources: Vec<(String, String, String)>,
-    /// (kind, tools, min_tools)
-    pub tools: Vec<(String, Vec<String>, usize)>,
+    /// (kind, tools, min_tools, levels): a requirement applies to gates of
+    /// the kind at the listed levels, or at every level when `levels` is
+    /// empty (RLT-EXT-001F F05).
+    pub tools: Vec<(String, Vec<String>, usize, Vec<String>)>,
     pub roles: Vec<(String, Vec<String>)>,
 }
 
@@ -518,6 +529,14 @@ pub fn load_registry(root: &Path) -> Result<Registry, (Class, String)> {
     }
     let y = load_yaml(&path).map_err(|e| (Class::Malformed, e))?;
     parse_registry(&y).map_err(|e| (Class::Malformed, format!("{REGISTRY}: {e}")))
+}
+
+/// Parse registry text without the pin check (tests of the registry rules;
+/// `load_registry` is the only path validation uses, and it checks the pin
+/// first).
+pub fn parse_registry_text(text: &str) -> R<Registry> {
+    let docs = yaml_rust2::YamlLoader::load_from_str(text).map_err(|e| e.to_string())?;
+    parse_registry(docs.first().ok_or("empty registry")?)
 }
 
 fn parse_registry(y: &Yaml) -> R<Registry> {
@@ -564,10 +583,18 @@ fn parse_registry(y: &Yaml) -> R<Registry> {
         keyset_with(
             p,
             "acceptance_policies[]",
-            &["authority", "requires"],
-            &["authority", "requires"],
+            &["authority", "requires", "trust_root"],
+            &["authority", "requires", "trust_root"],
         )?;
         let q = strs(p, "requires", "acceptance_policies[]")?;
+        let auth = req_s(p, "authority", "acceptance_policies[]")?;
+        let root = req_s(p, "trust_root", "acceptance_policies[]")?;
+        if root != "none" && !TRUST_ROOTS_IMPLEMENTED.contains(&root.as_str()) {
+            return Err(format!(
+                "acceptance_policies[]: trust root `{root}` for `{auth}` is not implemented by this registry (implemented: none)"
+            ));
+        }
+        r.trust_roots.push((auth, root));
         for x in &q {
             one_of(
                 x,
@@ -596,7 +623,7 @@ fn parse_registry(y: &Yaml) -> R<Registry> {
         keyset_with(
             p,
             "tool_requirements[]",
-            &["kind", "tools", "min_tools"],
+            &["kind", "tools", "min_tools", "levels"],
             &["kind", "tools", "min_tools"],
         )?;
         let k = req_s(p, "kind", "tool_requirements[]")?;
@@ -607,8 +634,22 @@ fn parse_registry(y: &Yaml) -> R<Registry> {
                 return Err("tool_requirements[]: min_tools must be a non-negative integer".into())
             }
         };
+        let levels = if present(p, "levels") {
+            let l = strs(p, "levels", "tool_requirements[]")?;
+            for x in &l {
+                one_of(x, LEVELS, "level", "tool_requirements[]")?;
+            }
+            if l.is_empty() {
+                return Err(
+                    "tool_requirements[]: levels, when present, lists at least one level".into(),
+                );
+            }
+            l
+        } else {
+            vec![]
+        };
         r.tools
-            .push((k, strs(p, "tools", "tool_requirements[]")?, n));
+            .push((k, strs(p, "tools", "tool_requirements[]")?, n, levels));
     }
     for p in seq(y, "gate_roles", c)? {
         keyset_with(p, "gate_roles[]", &["kind", "roles"], &["kind", "roles"])?;
@@ -1597,6 +1638,9 @@ pub struct Transcript {
     /// (sha256, path)
     pub regenerated: Vec<(String, String)>,
     pub exit: Option<i64>,
+    /// (tool, version) from `rlt-replay: tool NAME VERSION` lines
+    /// (RLT-EXT-001F F05): tools the transcript reports as run.
+    pub tools: Vec<(String, String)>,
 }
 
 pub fn parse_transcript(text: &str) -> R<Transcript> {
@@ -1637,6 +1681,16 @@ pub fn parse_transcript(text: &str) -> R<Transcript> {
                     return Err(format!("unparsed regenerated `{v}`"));
                 }
                 t.regenerated.push((h.to_string(), p.to_string()));
+            }
+            "tool" => {
+                let (n, ver) = v
+                    .split_once(' ')
+                    .filter(|(n, ver)| is_gate_id(n) && !ver.trim().is_empty())
+                    .ok_or_else(|| format!("unparsed tool `{v}`"))?;
+                if t.tools.iter().any(|(x, _)| x == n) {
+                    return Err(format!("tool `{n}` appears twice"));
+                }
+                t.tools.push((n.to_string(), ver.to_string()));
             }
             "exit" => {
                 if t.exit.is_some() {
@@ -1788,6 +1842,9 @@ pub struct Validation {
     pub statement_coverage: Option<Coverage>,
     /// (replay id, outcome line)
     pub replays: Vec<(String, String)>,
+    /// Replay id -> tools its pinned transcript reports (`rlt-replay: tool
+    /// NAME VERSION`), for replays whose transcript parsed (RLT-EXT-001F F05).
+    pub replay_tools: BTreeMap<String, BTreeMap<String, String>>,
 }
 
 impl Validation {
@@ -1838,6 +1895,7 @@ pub fn validate(root: &Path, record: &str) -> Validation {
         checks: BTreeMap::new(),
         statement_coverage: None,
         replays: vec![],
+        replay_tools: BTreeMap::new(),
     };
     let prefix = format!("{RECORDS_DIR}/");
     let stem = record
@@ -2535,6 +2593,8 @@ fn check_replay(root: &Path, r: &Record, p: &Replay, v: &mut Validation) -> bool
                 format!("transcript is not `{TRANSCRIPT_FORMAT}`: {e}"),
             ),
             Ok(t) => {
+                v.replay_tools
+                    .insert(p.id.clone(), t.tools.iter().cloned().collect());
                 if t.repository
                     .as_deref()
                     .is_none_or(|x| !same_repository(x, &r.repository))
@@ -2605,13 +2665,23 @@ fn check_replay(root: &Path, r: &Record, p: &Replay, v: &mut Validation) -> bool
         p.id.clone(),
         if ok {
             format!(
-                "transcript-consistent: {} regenerated file(s) equal their references; operator `{}` asserted, unauthenticated{}",
+                "transcript-consistent: {} regenerated file(s) equal their references; operator `{}` asserted, unauthenticated{}{}",
                 p.regenerated.len(),
                 p.operator,
                 if p.signature.is_some() {
                     "; signature pinned, unverified, never proof of execution"
                 } else {
                     ""
+                },
+                match v.replay_tools.get(&p.id) {
+                    Some(m) if !m.is_empty() => format!(
+                        "; tools reported by the transcript (not independently observed): {}",
+                        m.iter()
+                            .map(|(n, ver)| format!("{n} {ver}"))
+                            .collect::<Vec<_>>()
+                            .join(", ")
+                    ),
+                    _ => String::new(),
                 }
             )
         } else {
@@ -2648,7 +2718,11 @@ fn check_gate(
         );
     }
     // Registry tool requirements (H2).
-    if let Some((_, tools, min)) = reg.tools.iter().find(|(k, _, _)| k == &g.kind) {
+    for (_, tools, min, _) in reg
+        .tools
+        .iter()
+        .filter(|(k, _, _, l)| k == &g.kind && (l.is_empty() || l.contains(&g.level)))
+    {
         let declared: BTreeSet<&str> = g.required_tools.iter().map(|(n, _)| n.as_str()).collect();
         let missing = tools.iter().any(|t| !declared.contains(t.as_str()));
         if missing || declared.len() < *min {
@@ -2819,6 +2893,21 @@ fn check_gate(
                     &at,
                     "level `reproduced` requires an operator other than the author",
                 );
+            }
+            // F05: recorded availability is the record's statement; at
+            // `reproduced` every declared tool must also be reported by the
+            // cited replay's pinned transcript.
+            if let Some(p) = &g.replay {
+                let named = v.replay_tools.get(p).cloned().unwrap_or_default();
+                for (t, _) in &g.required_tools {
+                    if !named.contains_key(t) {
+                        v.add(
+                            Class::Unsupported,
+                            &at,
+                            format!("tool `{t}` is declared by the record but not reported by replay `{p}`'s transcript (`rlt-replay: tool {t} VERSION`); recorded availability alone does not reach `reproduced`"),
+                        );
+                    }
+                }
             }
         }
         _ => {}
@@ -3031,6 +3120,24 @@ fn check_dimension(
                         ),
                     );
                 }
+            }
+            // F04: an acceptance decision is an authority's act. Stored bytes
+            // establish at most evidence consistency (an asserted review, a
+            // transcript-consistent replay), never that the authority made
+            // the decision; without an implemented trust root, `accepted`
+            // is recorded only as a reported observation.
+            let root_of = reg
+                .trust_roots
+                .iter()
+                .find(|(a, _)| a == auth)
+                .map(|(_, t)| t.as_str())
+                .unwrap_or("none");
+            if !TRUST_ROOTS_IMPLEMENTED.contains(&root_of) {
+                v.add(
+                    Class::Unsupported,
+                    &at,
+                    format!("authority `{auth}` has trust root `{root_of}`: stored bytes establish evidence consistency, never that `{auth}` made the decision; record it as a reported observation (observations[]) until a trust root is specified and implemented"),
+                );
             }
             basis_pass(v);
             for q in required {
@@ -3245,7 +3352,7 @@ pub fn render_text(v: &Validation, full: bool) -> String {
                 );
                 let _ = writeln!(t, "  {:<14}{}", "", g.summary);
                 for (tool, o) in &g.required_tools {
-                    let _ = writeln!(t, "  {:<14}tool {tool}: {o}", "");
+                    let _ = writeln!(t, "  {:<14}tool {tool}: {o} (as recorded)", "");
                 }
                 if let Some(x) = &g.void_reason {
                     let _ = writeln!(t, "  {:<14}void: {x}", "");
