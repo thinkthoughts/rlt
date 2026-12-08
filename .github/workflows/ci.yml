@@ -36,6 +36,29 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.2.4/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # RLT-EXT-001H (H01): the verification Python is CPython 3.13 with the
+      # hash-pinned dependencies of verification/rlt-ext-001f/requirements-verify.txt,
+      # in a fresh virtual environment whose bin/ comes first on PATH, so
+      # scripts/verify.sh (`python3 -I`) and the Rust tests (`python3`) start
+      # this interpreter. Run 439 used the runner's system Python 3.12 with
+      # PyYAML 6.0.1 and no jsonschema; the EXT-001F cross-check then exits 2.
+      - name: Provision CPython 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the hash-pinned verification dependencies (fresh venv)
+        run: |
+          python3.13 -m venv "$RUNNER_TEMP/rlt-verify-venv"
+          "$RUNNER_TEMP/rlt-verify-venv/bin/python3" -m pip install --require-hashes --only-binary=:all: -r verification/rlt-ext-001f/requirements-verify.txt
+          echo "$RUNNER_TEMP/rlt-verify-venv/bin" >> "$GITHUB_PATH"
+      - name: Mandatory dependency preflight (fail closed, before any regression)
+        run: |
+          set -eu
+          uname -srm
+          ldd --version | head -1
+          test "$(command -v python3)" = "$RUNNER_TEMP/rlt-verify-venv/bin/python3"
+          python3 -I scripts/verify-deps.py --record "$RUNNER_TEMP/rlt-verify-deps.txt"
+          python3 -I scripts/check-ci-python.py
       # RLT-007a (H3): routine runs read no branch. Every GitHub source is
       # fetched by its pinned commit SHA; the arXiv e-print and the PDF come
       # from a cache keyed by the registry (downloaded only on a cache miss,
@@ -52,7 +75,6 @@ jobs:
           key: rlt-sources-${{ hashFiles('sources/registry.yaml', 'sources/transcriptions/*.yaml', 'sources/commit-pins.tsv', 'scripts/fetch-sources.py') }}
       - name: Fetch pinned sources (commits by SHA; archived files on a cache miss)
         run: |
-          pip install pyyaml
           sudo apt-get install -y -qq poppler-utils >/dev/null
           pdftotext -v 2>&1 | head -1
           python3 -I scripts/fetch-sources.py /tmp/src
@@ -61,7 +83,9 @@ jobs:
         if: always()
         with:
           name: verification
-          path: verification/RLT-001-results.txt
+          path: |
+            verification/RLT-001-results.txt
+            ${{ runner.temp }}/rlt-verify-deps.txt
 
   # RLT-003 M2: the GDT comparison, reported on its own with an explicit
   # status (compiled or unverified). It needs Mathlib and is outside the gate

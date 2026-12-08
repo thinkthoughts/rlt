@@ -1,0 +1,13 @@
+Linux 6.18.44-fc-v1362 x86_64
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+python3 on PATH = venv
+dependency referencing pinned 0.37.0 installed 0.37.0
+dependency rpds-py pinned 2026.6.3 installed 2026.6.3
+# RESULT mandatory dependencies present, pinned and working
+ok scripts/verify.sh (step 11)
+interpreter /tmp/rt/rlt-verify-venv/bin/python3 (CPython 3.13.18)
+python3 on PATH /tmp/rt/rlt-verify-venv/bin/python3
+# RESULT CI provisions and uses the pinned verification Python
+test p10_python_cross_check_agrees_on_pilots ... ok
+test p11_probe_runner_reproduces_expectations ... ok
+test result: ok. 91 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.76s

@@ -1,0 +1,1113 @@
+check	UNKNOWN STEP	﻿2026-12-08T08:21:00.9059356Z Current runner version: '2.338.2'
+check	UNKNOWN STEP	2026-12-08T08:21:00.9077416Z ##[group]Runner Image Provisioner
+check	UNKNOWN STEP	2026-12-08T08:21:00.9078112Z Hosted Compute Agent
+check	UNKNOWN STEP	2026-12-08T08:21:00.9078535Z Version: 20261111.635
+check	UNKNOWN STEP	2026-12-08T08:21:00.9078985Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+check	UNKNOWN STEP	2026-12-08T08:21:00.9079565Z Build Date: 2026-11-11T01:49:01Z
+check	UNKNOWN STEP	2026-12-08T08:21:00.9080352Z Worker ID: {8a8976a0-938c-488d-a277-c346c2bb2779}
+check	UNKNOWN STEP	2026-12-08T08:21:00.9080859Z Region: us-west-2
+check	UNKNOWN STEP	2026-12-08T08:21:00.9081255Z Cloud: AWS
+check	UNKNOWN STEP	2026-12-08T08:21:00.9081637Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:00.9082606Z ##[group]Operating System
+check	UNKNOWN STEP	2026-12-08T08:21:00.9083032Z Ubuntu
+check	UNKNOWN STEP	2026-12-08T08:21:00.9083378Z 24.04.5
+check	UNKNOWN STEP	2026-12-08T08:21:00.9083752Z LTS
+check	UNKNOWN STEP	2026-12-08T08:21:00.9084298Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:00.9084741Z ##[group]Runner Image
+check	UNKNOWN STEP	2026-12-08T08:21:00.9085162Z Image: ubuntu-24.04
+check	UNKNOWN STEP	2026-12-08T08:21:00.9085543Z Version: 20261129.29.1
+check	UNKNOWN STEP	2026-12-08T08:21:00.9086457Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+check	UNKNOWN STEP	2026-12-08T08:21:00.9087550Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+check	UNKNOWN STEP	2026-12-08T08:21:00.9088209Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:00.9089023Z ##[group]GITHUB_TOKEN Permissions
+check	UNKNOWN STEP	2026-12-08T08:21:00.9090885Z Contents: read
+check	UNKNOWN STEP	2026-12-08T08:21:00.9091305Z Metadata: read
+check	UNKNOWN STEP	2026-12-08T08:21:00.9091723Z Packages: read
+check	UNKNOWN STEP	2026-12-08T08:21:00.9092103Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:00.9093603Z Secret source: Actions
+check	UNKNOWN STEP	2026-12-08T08:21:00.9094273Z Cache mode: write
+check	UNKNOWN STEP	2026-12-08T08:21:00.9094746Z Prepare workflow directory
+check	UNKNOWN STEP	2026-12-08T08:21:00.9322382Z Prepare all required actions
+check	UNKNOWN STEP	2026-12-08T08:21:00.9373326Z Getting action download info
+check	UNKNOWN STEP	2026-12-08T08:21:01.3249217Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+check	UNKNOWN STEP	2026-12-08T08:21:02.6287067Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+check	UNKNOWN STEP	2026-12-08T08:21:02.7978508Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+check	UNKNOWN STEP	2026-12-08T08:21:03.0731542Z Complete job name: check
+check	UNKNOWN STEP	2026-12-08T08:21:03.1355812Z ##[group]Run actions/checkout@v4
+check	UNKNOWN STEP	2026-12-08T08:21:03.1356485Z with:
+check	UNKNOWN STEP	2026-12-08T08:21:03.1356871Z   repository: thinkthoughts/rlt
+check	UNKNOWN STEP	2026-12-08T08:21:03.1359147Z   token: ***
+check	UNKNOWN STEP	2026-12-08T08:21:03.1359536Z   ssh-strict: true
+check	UNKNOWN STEP	2026-12-08T08:21:03.1360219Z   ssh-user: git
+check	UNKNOWN STEP	2026-12-08T08:21:03.1360657Z   persist-credentials: true
+check	UNKNOWN STEP	2026-12-08T08:21:03.1361050Z   clean: true
+check	UNKNOWN STEP	2026-12-08T08:21:03.1361506Z   sparse-checkout-cone-mode: true
+check	UNKNOWN STEP	2026-12-08T08:21:03.1361932Z   fetch-depth: 1
+check	UNKNOWN STEP	2026-12-08T08:21:03.1362316Z   fetch-tags: false
+check	UNKNOWN STEP	2026-12-08T08:21:03.1362716Z   show-progress: true
+check	UNKNOWN STEP	2026-12-08T08:21:03.1363113Z   lfs: false
+check	UNKNOWN STEP	2026-12-08T08:21:03.1363483Z   submodules: false
+check	UNKNOWN STEP	2026-12-08T08:21:03.1363893Z   set-safe-directory: true
+check	UNKNOWN STEP	2026-12-08T08:21:03.1364471Z   allow-unsafe-pr-checkout: false
+check	UNKNOWN STEP	2026-12-08T08:21:03.1365100Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:07.0094865Z Syncing repository: thinkthoughts/rlt
+check	UNKNOWN STEP	2026-12-08T08:21:07.0096767Z ##[group]Getting Git version info
+check	UNKNOWN STEP	2026-12-08T08:21:07.0097292Z Working directory is '/home/runner/work/rlt/rlt'
+check	UNKNOWN STEP	2026-12-08T08:21:07.0097929Z [command]/usr/bin/git version
+check	UNKNOWN STEP	2026-12-08T08:21:07.4072974Z git version 2.56.1
+check	UNKNOWN STEP	2026-12-08T08:21:07.4088023Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:07.4098417Z Temporarily overriding HOME='/home/runner/work/_temp/b4e41b80-afae-46f4-a9f2-56e0a12bf2a7' before making global git config changes
+check	UNKNOWN STEP	2026-12-08T08:21:07.4099365Z Adding repository directory to the temporary git global config as a safe directory
+check	UNKNOWN STEP	2026-12-08T08:21:07.4102558Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rlt/rlt
+check	UNKNOWN STEP	2026-12-08T08:21:07.4452079Z Deleting the contents of '/home/runner/work/rlt/rlt'
+check	UNKNOWN STEP	2026-12-08T08:21:07.4456278Z ##[group]Initializing the repository
+check	UNKNOWN STEP	2026-12-08T08:21:07.4458513Z [command]/usr/bin/git init /home/runner/work/rlt/rlt
+check	UNKNOWN STEP	2026-12-08T08:21:07.4912832Z hint: Using 'master' as the name for the initial branch. This default branch name
+check	UNKNOWN STEP	2026-12-08T08:21:07.4913643Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+check	UNKNOWN STEP	2026-12-08T08:21:07.4914336Z hint: to use in all of your new repositories, which will suppress this warning,
+check	UNKNOWN STEP	2026-12-08T08:21:07.4914711Z hint: call:
+check	UNKNOWN STEP	2026-12-08T08:21:07.4914913Z hint:
+check	UNKNOWN STEP	2026-12-08T08:21:07.4915197Z hint: 	git config --global init.defaultBranch <name>
+check	UNKNOWN STEP	2026-12-08T08:21:07.4915520Z hint:
+check	UNKNOWN STEP	2026-12-08T08:21:07.4915820Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+check	UNKNOWN STEP	2026-12-08T08:21:07.4916231Z hint: 'development'. The just-created branch can be renamed via this command:
+check	UNKNOWN STEP	2026-12-08T08:21:07.4916597Z hint:
+check	UNKNOWN STEP	2026-12-08T08:21:07.4916798Z hint: 	git branch -m <name>
+check	UNKNOWN STEP	2026-12-08T08:21:07.4917049Z hint:
+check	UNKNOWN STEP	2026-12-08T08:21:07.4917361Z hint: Disable this message with "git config set advice.defaultBranchName false"
+check	UNKNOWN STEP	2026-12-08T08:21:07.4920858Z Initialized empty Git repository in /home/runner/work/rlt/rlt/.git/
+check	UNKNOWN STEP	2026-12-08T08:21:07.4928082Z [command]/usr/bin/git remote add origin https://github.com/thinkthoughts/rlt
+check	UNKNOWN STEP	2026-12-08T08:21:07.4971655Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:07.4972203Z ##[group]Disabling automatic garbage collection
+check	UNKNOWN STEP	2026-12-08T08:21:07.4974421Z [command]/usr/bin/git config --local gc.auto 0
+check	UNKNOWN STEP	2026-12-08T08:21:07.4996641Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:07.4997065Z ##[group]Setting up auth
+check	UNKNOWN STEP	2026-12-08T08:21:07.5002566Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check	UNKNOWN STEP	2026-12-08T08:21:07.5028865Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	UNKNOWN STEP	2026-12-08T08:21:07.9846079Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	UNKNOWN STEP	2026-12-08T08:21:07.9874335Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	UNKNOWN STEP	2026-12-08T08:21:08.0023326Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	UNKNOWN STEP	2026-12-08T08:21:08.0048305Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	UNKNOWN STEP	2026-12-08T08:21:08.0193145Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+check	UNKNOWN STEP	2026-12-08T08:21:08.0220067Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:08.0220733Z ##[group]Fetching the repository
+check	UNKNOWN STEP	2026-12-08T08:21:08.0233111Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +db758f5be874d180684bf7ec588bd55954e92e73:refs/remotes/pull/25/merge
+check	UNKNOWN STEP	2026-12-08T08:21:08.7687904Z From https://github.com/thinkthoughts/rlt
+check	UNKNOWN STEP	2026-12-08T08:21:08.7688387Z  * [new ref]         db758f5be874d180684bf7ec588bd55954e92e73 -> pull/25/merge
+check	UNKNOWN STEP	2026-12-08T08:21:08.7691883Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:08.7692524Z ##[group]Determining the checkout info
+check	UNKNOWN STEP	2026-12-08T08:21:08.7695320Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:08.7700769Z [command]/usr/bin/git sparse-checkout disable
+check	UNKNOWN STEP	2026-12-08T08:21:08.7778152Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+check	UNKNOWN STEP	2026-12-08T08:21:08.7801997Z ##[group]Checking out the ref
+check	UNKNOWN STEP	2026-12-08T08:21:08.7805267Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/25/merge
+check	UNKNOWN STEP	2026-12-08T08:21:08.8548787Z Note: switching to 'refs/remotes/pull/25/merge'.
+check	UNKNOWN STEP	2026-12-08T08:21:08.8549250Z 
+check	UNKNOWN STEP	2026-12-08T08:21:08.8549462Z You are in 'detached HEAD' state. You can look around, make experimental
+check	UNKNOWN STEP	2026-12-08T08:21:08.8550177Z changes and commit them, and you can discard any commits you make in this
+check	UNKNOWN STEP	2026-12-08T08:21:08.8550643Z state without impacting any branches by switching back to a branch.
+check	UNKNOWN STEP	2026-12-08T08:21:08.8550889Z 
+check	UNKNOWN STEP	2026-12-08T08:21:08.8551074Z If you want to create a new branch to retain commits you create, you may
+check	UNKNOWN STEP	2026-12-08T08:21:08.8551870Z do so (now or later) by using -c with the switch command. Example:
+check	UNKNOWN STEP	2026-12-08T08:21:08.8552367Z 
+check	UNKNOWN STEP	2026-12-08T08:21:08.8552486Z   git switch -c <new-branch-name>
+check	UNKNOWN STEP	2026-12-08T08:21:08.8552659Z 
+check	UNKNOWN STEP	2026-12-08T08:21:08.8552770Z Or undo this operation with:
+check	UNKNOWN STEP	2026-12-08T08:21:08.8552953Z 
+check	UNKNOWN STEP	2026-12-08T08:21:08.8553066Z   git switch -
+check	UNKNOWN STEP	2026-12-08T08:21:08.8553226Z 
+check	UNKNOWN STEP	2026-12-08T08:21:08.8553426Z Turn off this advice by setting config variable advice.detachedHead to false
+check	UNKNOWN STEP	2026-12-08T08:21:08.8553659Z 
+check	UNKNOWN STEP	2026-12-08T08:21:08.8554008Z HEAD is now at db758f5 Merge 4f4a4a63027330c2debd807148d71b862691f1de into 58f1d40b3e07fb0e2681e5208da319a1f388a7ce
+check	UNKNOWN STEP	2026-12-08T08:21:08.8565174Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:08.8602997Z [command]/usr/bin/git log -1 --format=%H
+check	UNKNOWN STEP	2026-12-08T08:21:08.8621395Z db758f5be874d180684bf7ec588bd55954e92e73
+check	UNKNOWN STEP	2026-12-08T08:21:08.8806201Z ##[group]Run rustup show
+check	UNKNOWN STEP	2026-12-08T08:21:08.8806500Z [36;1mrustup show[0m
+check	UNKNOWN STEP	2026-12-08T08:21:09.3909144Z shell: /usr/bin/bash -e {0}
+check	UNKNOWN STEP	2026-12-08T08:21:09.3909619Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:10.0880906Z Default host: x86_64-unknown-linux-gnu
+check	UNKNOWN STEP	2026-12-08T08:21:10.0881641Z rustup home:  /home/runner/.rustup
+check	UNKNOWN STEP	2026-12-08T08:21:10.0881927Z 
+check	UNKNOWN STEP	2026-12-08T08:21:10.0909369Z info: syncing channel updates for 1.97.0-x86_64-unknown-linux-gnu
+check	UNKNOWN STEP	2026-12-08T08:21:10.2774095Z info: latest update on 2026-07-09 for version 1.97.0 (2d8144b78 2026-07-07)
+check	UNKNOWN STEP	2026-12-08T08:21:10.2778542Z info: downloading 5 components
+check	UNKNOWN STEP	2026-12-08T08:21:17.6041615Z warn: the missing active toolchain `1.97.0-x86_64-unknown-linux-gnu` has been auto-installed
+check	UNKNOWN STEP	2026-12-08T08:21:17.6042296Z installed toolchains
+check	UNKNOWN STEP	2026-12-08T08:21:17.6042797Z --------------------
+check	UNKNOWN STEP	2026-12-08T08:21:17.6043168Z stable-x86_64-unknown-linux-gnu (default)
+check	UNKNOWN STEP	2026-12-08T08:21:17.6043458Z 
+check	UNKNOWN STEP	2026-12-08T08:21:17.6043627Z active toolchain
+check	UNKNOWN STEP	2026-12-08T08:21:17.6044282Z ----------------
+check	UNKNOWN STEP	2026-12-08T08:21:17.6044700Z name: 1.97.0-x86_64-unknown-linux-gnu
+check	UNKNOWN STEP	2026-12-08T08:21:17.6045278Z active because: overridden by '/home/runner/work/rlt/rlt/rust-toolchain.toml'
+check	UNKNOWN STEP	2026-12-08T08:21:17.6045857Z installed targets:
+check	UNKNOWN STEP	2026-12-08T08:21:17.6046782Z warn: auto-installation is deprecated for most `rustup` commands
+check	UNKNOWN STEP	2026-12-08T08:21:17.6047546Z warn: scripts relying on this behavior in `rustup` may stop working in the future
+check	UNKNOWN STEP	2026-12-08T08:21:17.6048314Z warn: to install the active toolchain, use `rustup install` instead
+check	UNKNOWN STEP	2026-12-08T08:21:17.6049023Z warn: see <https://github.com/rust-lang/rustup/issues/4836> for more info
+check	UNKNOWN STEP	2026-12-08T08:21:17.6150580Z   x86_64-unknown-linux-gnu
+check	UNKNOWN STEP	2026-12-08T08:21:17.6239141Z ##[group]Run cargo fmt --all -- --check
+check	UNKNOWN STEP	2026-12-08T08:21:17.6239520Z [36;1mcargo fmt --all -- --check[0m
+check	UNKNOWN STEP	2026-12-08T08:21:17.6267889Z shell: /usr/bin/bash -e {0}
+check	UNKNOWN STEP	2026-12-08T08:21:17.6268213Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:17.9729139Z ##[group]Run cargo clippy --all-targets -- -D warnings
+check	UNKNOWN STEP	2026-12-08T08:21:17.9729519Z [36;1mcargo clippy --all-targets -- -D warnings[0m
+check	UNKNOWN STEP	2026-12-08T08:21:17.9756851Z shell: /usr/bin/bash -e {0}
+check	UNKNOWN STEP	2026-12-08T08:21:17.9757212Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:18.0323700Z     Updating crates.io index
+check	UNKNOWN STEP	2026-12-08T08:21:18.1356182Z  Downloading crates ...
+check	UNKNOWN STEP	2026-12-08T08:21:18.1772260Z   Downloaded crypto-common v0.1.7
+check	UNKNOWN STEP	2026-12-08T08:21:18.1828442Z   Downloaded cfg-if v1.0.5
+check	UNKNOWN STEP	2026-12-08T08:21:18.1839213Z   Downloaded scopeguard v1.2.0
+check	UNKNOWN STEP	2026-12-08T08:21:18.1861909Z   Downloaded rustversion v1.0.23
+check	UNKNOWN STEP	2026-12-08T08:21:18.1910804Z   Downloaded multiversion_no_op v1.0.0
+check	UNKNOWN STEP	2026-12-08T08:21:18.1936640Z   Downloaded generic-array v0.14.7
+check	UNKNOWN STEP	2026-12-08T08:21:18.1968237Z   Downloaded hashlink v0.10.0
+check	UNKNOWN STEP	2026-12-08T08:21:18.1978419Z   Downloaded cpufeatures v0.2.17
+check	UNKNOWN STEP	2026-12-08T08:21:18.1984803Z   Downloaded block-buffer v0.10.4
+check	UNKNOWN STEP	2026-12-08T08:21:18.1993350Z   Downloaded version_check v0.9.5
+check	UNKNOWN STEP	2026-12-08T08:21:18.2001468Z   Downloaded core_detect v1.0.0
+check	UNKNOWN STEP	2026-12-08T08:21:18.2008913Z   Downloaded digest v0.10.7
+check	UNKNOWN STEP	2026-12-08T08:21:18.2030539Z   Downloaded hashbrown v0.15.5
+check	UNKNOWN STEP	2026-12-08T08:21:18.2060820Z   Downloaded arraydeque v0.5.1
+check	UNKNOWN STEP	2026-12-08T08:21:18.2061355Z   Downloaded foldhash v0.1.5
+check	UNKNOWN STEP	2026-12-08T08:21:18.2061705Z   Downloaded sha2 v0.10.9
+check	UNKNOWN STEP	2026-12-08T08:21:18.2071396Z   Downloaded simdutf8 v0.1.5
+check	UNKNOWN STEP	2026-12-08T08:21:18.2081312Z   Downloaded yaml-rust2 v0.10.4
+check	UNKNOWN STEP	2026-12-08T08:21:18.2098413Z   Downloaded typenum v1.20.1
+check	UNKNOWN STEP	2026-12-08T08:21:18.2125617Z   Downloaded encoding_rs v0.8.44
+check	UNKNOWN STEP	2026-12-08T08:21:18.2315558Z    Compiling rustversion v1.0.23
+check	UNKNOWN STEP	2026-12-08T08:21:18.2316156Z    Compiling version_check v0.9.5
+check	UNKNOWN STEP	2026-12-08T08:21:18.2316765Z     Checking cfg-if v1.0.5
+check	UNKNOWN STEP	2026-12-08T08:21:18.2322018Z     Checking foldhash v0.1.5
+check	UNKNOWN STEP	2026-12-08T08:21:18.2460583Z     Checking typenum v1.20.1
+check	UNKNOWN STEP	2026-12-08T08:21:18.2854433Z     Checking hashbrown v0.15.5
+check	UNKNOWN STEP	2026-12-08T08:21:18.4145491Z    Compiling generic-array v0.14.7
+check	UNKNOWN STEP	2026-12-08T08:21:18.5473763Z     Checking simdutf8 v0.1.5
+check	UNKNOWN STEP	2026-12-08T08:21:18.6092899Z     Checking scopeguard v1.2.0
+check	UNKNOWN STEP	2026-12-08T08:21:18.6152929Z     Checking core_detect v1.0.0
+check	UNKNOWN STEP	2026-12-08T08:21:18.6361700Z    Compiling multiversion_no_op v1.0.0
+check	UNKNOWN STEP	2026-12-08T08:21:18.6610222Z     Checking hashlink v0.10.0
+check	UNKNOWN STEP	2026-12-08T08:21:18.7323222Z     Checking arraydeque v0.5.1
+check	UNKNOWN STEP	2026-12-08T08:21:18.8121854Z     Checking rlt-kernel v0.1.0 (/home/runner/work/rlt/rlt/kernel)
+check	UNKNOWN STEP	2026-12-08T08:21:18.8481456Z     Checking cpufeatures v0.2.17
+check	UNKNOWN STEP	2026-12-08T08:21:18.9571679Z    Compiling encoding_rs v0.8.44
+check	UNKNOWN STEP	2026-12-08T08:21:18.9845759Z     Checking block-buffer v0.10.4
+check	UNKNOWN STEP	2026-12-08T08:21:19.0290989Z     Checking crypto-common v0.1.7
+check	UNKNOWN STEP	2026-12-08T08:21:19.0651109Z     Checking digest v0.10.7
+check	UNKNOWN STEP	2026-12-08T08:21:19.1411371Z     Checking sha2 v0.10.9
+check	UNKNOWN STEP	2026-12-08T08:21:19.5846555Z     Checking yaml-rust2 v0.10.4
+check	UNKNOWN STEP	2026-12-08T08:21:19.7449319Z     Checking rlt-syntax v0.1.0 (/home/runner/work/rlt/rlt/syntax)
+check	UNKNOWN STEP	2026-12-08T08:21:20.3424162Z     Checking rlt v0.1.0 (/home/runner/work/rlt/rlt/cli)
+check	UNKNOWN STEP	2026-12-08T08:21:23.2852613Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.27s
+check	UNKNOWN STEP	2026-12-08T08:21:23.2953636Z ##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.2.4/elan-init.sh | sh -s -- -y --default-toolchain none
+check	UNKNOWN STEP	2026-12-08T08:21:23.2954363Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.2.4/elan-init.sh | sh -s -- -y --default-toolchain none[0m
+check	UNKNOWN STEP	2026-12-08T08:21:23.2954998Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+check	UNKNOWN STEP	2026-12-08T08:21:23.2984312Z shell: /usr/bin/bash -e {0}
+check	UNKNOWN STEP	2026-12-08T08:21:23.2984634Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:23.3460201Z info: downloading installer
+check	UNKNOWN STEP	2026-12-08T08:21:23.6727677Z ##[group]Run actions/cache/restore@v4
+check	UNKNOWN STEP	2026-12-08T08:21:23.6727968Z with:
+check	UNKNOWN STEP	2026-12-08T08:21:23.6728200Z   path: /tmp/src
+check	UNKNOWN STEP	2026-12-08T08:21:23.6728583Z   key: rlt-sources-206aeab16620026222408a28f6648cf2832fa9aacf1b30217295b19de52c9f08
+check	UNKNOWN STEP	2026-12-08T08:21:23.6728965Z   enableCrossOsArchive: false
+check	UNKNOWN STEP	2026-12-08T08:21:23.6729215Z   fail-on-cache-miss: false
+check	UNKNOWN STEP	2026-12-08T08:21:23.6729480Z   lookup-only: false
+check	UNKNOWN STEP	2026-12-08T08:21:23.6729874Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:23.7528573Z (node:2565) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+check	UNKNOWN STEP	2026-12-08T08:21:23.7529297Z (Use `node --trace-deprecation ...` to show where the warning was created)
+check	UNKNOWN STEP	2026-12-08T08:21:24.0668669Z Cache hit for: rlt-sources-206aeab16620026222408a28f6648cf2832fa9aacf1b30217295b19de52c9f08
+check	UNKNOWN STEP	2026-12-08T08:21:24.0745167Z (node:2565) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+check	UNKNOWN STEP	2026-12-08T08:21:25.4168264Z Received 0 of 1375832 (0.0%), 0.0 MBs/sec
+check	UNKNOWN STEP	2026-12-08T08:21:25.4320743Z Received 1375832 of 1375832 (100.0%), 1.3 MBs/sec
+check	UNKNOWN STEP	2026-12-08T08:21:25.4321693Z Cache Size: ~1 MB (1375832 B)
+check	UNKNOWN STEP	2026-12-08T08:21:25.4342181Z [command]/usr/bin/tar -xf /home/runner/work/_temp/7fcdf9c1-f319-4ecf-987a-28c5f1c2c879/cache.tzst -P -C /home/runner/work/rlt/rlt --use-compress-program unzstd
+check	UNKNOWN STEP	2026-12-08T08:21:25.4444491Z Cache restored successfully
+check	UNKNOWN STEP	2026-12-08T08:21:25.8110371Z Cache restored from key: rlt-sources-206aeab16620026222408a28f6648cf2832fa9aacf1b30217295b19de52c9f08
+check	UNKNOWN STEP	2026-12-08T08:21:25.8194596Z ##[group]Run pip install pyyaml
+check	UNKNOWN STEP	2026-12-08T08:21:25.8194902Z [36;1mpip install pyyaml[0m
+check	UNKNOWN STEP	2026-12-08T08:21:25.8195350Z [36;1msudo apt-get install -y -qq poppler-utils >/dev/null[0m
+check	UNKNOWN STEP	2026-12-08T08:21:25.8195672Z [36;1mpdftotext -v 2>&1 | head -1[0m
+check	UNKNOWN STEP	2026-12-08T08:21:25.8196013Z [36;1mpython3 -I scripts/fetch-sources.py /tmp/src[0m
+check	UNKNOWN STEP	2026-12-08T08:21:25.8223814Z shell: /usr/bin/bash -e {0}
+check	UNKNOWN STEP	2026-12-08T08:21:25.8224086Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:26.8340871Z Defaulting to user installation because normal site-packages is not writeable
+check	UNKNOWN STEP	2026-12-08T08:21:27.7016981Z Requirement already satisfied: pyyaml in /usr/lib/python3/dist-packages (6.0.1)
+check	UNKNOWN STEP	2026-12-08T08:21:50.7204822Z 
+check	UNKNOWN STEP	2026-12-08T08:21:50.7205874Z Running kernel seems to be up-to-date.
+check	UNKNOWN STEP	2026-12-08T08:21:50.7206362Z 
+check	UNKNOWN STEP	2026-12-08T08:21:50.7206606Z No services need to be restarted.
+check	UNKNOWN STEP	2026-12-08T08:21:50.7206782Z 
+check	UNKNOWN STEP	2026-12-08T08:21:50.7206881Z No containers need to be restarted.
+check	UNKNOWN STEP	2026-12-08T08:21:50.7207048Z 
+check	UNKNOWN STEP	2026-12-08T08:21:50.7207343Z No user sessions are running outdated binaries.
+check	UNKNOWN STEP	2026-12-08T08:21:50.7207517Z 
+check	UNKNOWN STEP	2026-12-08T08:21:50.7207729Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+check	UNKNOWN STEP	2026-12-08T08:21:51.6589217Z pdftotext version 24.02.0
+check	UNKNOWN STEP	2026-12-08T08:21:51.8687567Z reuse    OpenLogic: 8 cached object file(s) copied into a fresh repository
+check	UNKNOWN STEP	2026-12-08T08:21:51.8688414Z present  OpenLogic 1e960beff9ed
+check	UNKNOWN STEP	2026-12-08T08:21:51.8689300Z reuse    antiviolence: 8 cached object file(s) copied into a fresh repository
+check	UNKNOWN STEP	2026-12-08T08:21:51.8690407Z present  antiviolence 48b8dcd7631d
+check	UNKNOWN STEP	2026-12-08T08:21:51.8690884Z reuse    general-divisor-theorem: 8 cached object file(s) copied into a fresh repository
+check	UNKNOWN STEP	2026-12-08T08:21:51.8691477Z present  general-divisor-theorem ec66260c98ef
+check	UNKNOWN STEP	2026-12-08T08:21:51.8691932Z reuse    lean-bgp212: 12 cached object file(s) copied into a fresh repository
+check	UNKNOWN STEP	2026-12-08T08:21:51.8692432Z present  lean-bgp212 7898eb466519
+check	UNKNOWN STEP	2026-12-08T08:21:51.8692850Z reuse    lean4: 8 cached object file(s) copied into a fresh repository
+check	UNKNOWN STEP	2026-12-08T08:21:51.8693238Z present  lean4 6a10ac8c22be
+check	UNKNOWN STEP	2026-12-08T08:21:51.8693675Z reuse    news: 16 cached object file(s) copied into a fresh repository
+check	UNKNOWN STEP	2026-12-08T08:21:51.8694147Z present  news 1ffd5ea98863
+check	UNKNOWN STEP	2026-12-08T08:21:51.8694618Z reuse    residue-manifold-learning: 8 cached object file(s) copied into a fresh repository
+check	UNKNOWN STEP	2026-12-08T08:21:51.8695165Z present  residue-manifold-learning 02fbef4a47a5
+check	UNKNOWN STEP	2026-12-08T08:21:51.8695636Z reuse    rlt: 12 cached object file(s) copied into a fresh repository
+check	UNKNOWN STEP	2026-12-08T08:21:51.8696041Z present  rlt 838417682c8c
+check	UNKNOWN STEP	2026-12-08T08:21:51.8696494Z reuse    specification-grammar: 8 cached object file(s) copied into a fresh repository
+check	UNKNOWN STEP	2026-12-08T08:21:51.8697002Z present  specification-grammar d958b81fc073
+check	UNKNOWN STEP	2026-12-08T08:21:51.8697457Z reuse    translatepi: 20 cached object file(s) copied into a fresh repository
+check	UNKNOWN STEP	2026-12-08T08:21:51.8697918Z present  translatepi a4aa40d4b71b
+check	UNKNOWN STEP	2026-12-08T08:21:51.8698340Z git fsck --full: every object present in 10 repositories re-hashed
+check	UNKNOWN STEP	2026-12-08T08:21:51.8698815Z present  archived/2604.05304v2 (equal to its SHA-256 pin)
+check	UNKNOWN STEP	2026-12-08T08:21:51.8699304Z present  archived/bgp212.pdf (equal to its SHA-256 pin)
+check	UNKNOWN STEP	2026-12-08T08:21:51.8699964Z 10 repositories, 10 pinned commits; 0 missing or corrupt
+check	UNKNOWN STEP	2026-12-08T08:21:51.8805788Z ##[group]Run scripts/verify.sh /tmp/src
+check	UNKNOWN STEP	2026-12-08T08:21:51.8806137Z [36;1mscripts/verify.sh /tmp/src[0m
+check	UNKNOWN STEP	2026-12-08T08:21:51.8833286Z shell: /usr/bin/bash -e {0}
+check	UNKNOWN STEP	2026-12-08T08:21:51.8833580Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:21:51.9007819Z RLT-001 verification
+check	UNKNOWN STEP	2026-12-08T08:21:51.9013841Z commit   db758f5be874d180684bf7ec588bd55954e92e73
+check	UNKNOWN STEP	2026-12-08T08:21:51.9237069Z rustc    rustc 1.97.0 (2d8144b78 2026-07-07)
+check	UNKNOWN STEP	2026-12-08T08:21:51.9237317Z 
+check	UNKNOWN STEP	2026-12-08T08:21:51.9237526Z == format and lints
+check	UNKNOWN STEP	2026-12-08T08:21:52.2617929Z fmt      ok
+check	UNKNOWN STEP	2026-12-08T08:21:52.3124014Z clippy   ok
+check	UNKNOWN STEP	2026-12-08T08:21:52.3124769Z 
+check	UNKNOWN STEP	2026-12-08T08:21:52.3124898Z == build
+check	UNKNOWN STEP	2026-12-08T08:22:07.8747716Z ok
+check	UNKNOWN STEP	2026-12-08T08:22:07.8748017Z 
+check	UNKNOWN STEP	2026-12-08T08:22:07.8748417Z == RLT-006 generated certificates (materialized before any check; tests/rlt006/manifest.sha256)
+check	UNKNOWN STEP	2026-12-08T08:22:08.4392477Z 630 of 630 certificates generated in 0.5 s, each equal to its manifest hash; 57528 KB on disk (630 files)
+check	UNKNOWN STEP	2026-12-08T08:22:08.4392826Z 
+check	UNKNOWN STEP	2026-12-08T08:22:08.4393191Z == RLT-007b stage 1 generated theorems (materialized before any check; tests/rlt007s1/manifest.sha256)
+check	UNKNOWN STEP	2026-12-08T08:22:08.6612277Z 44 of 44 per-element distinctness theorems generated, each equal to its manifest hash; 13404 KB on disk
+check	UNKNOWN STEP	2026-12-08T08:22:08.6612609Z 
+check	UNKNOWN STEP	2026-12-08T08:22:08.6612903Z == RLT-007b stage 4 generated certificates (materialized before any check; tests/rlt007s4/manifest.sha256)
+check	UNKNOWN STEP	2026-12-08T08:22:09.1732191Z 1485 of 1485 element certificates generated in 0.4 s, each equal to its manifest hash; 52756 KB on disk
+check	UNKNOWN STEP	2026-12-08T08:22:09.1732520Z 
+check	UNKNOWN STEP	2026-12-08T08:22:09.1732726Z == cargo test (unit + golden)
+check	UNKNOWN STEP	2026-12-08T08:30:37.3226411Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+check	UNKNOWN STEP	2026-12-08T08:30:37.3227023Z test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.88s
+check	UNKNOWN STEP	2026-12-08T08:30:37.3227639Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.10s
+check	UNKNOWN STEP	2026-12-08T08:30:37.3228272Z test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 98.29s
+check	UNKNOWN STEP	2026-12-08T08:30:37.3228892Z test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 371.29s
+check	UNKNOWN STEP	2026-12-08T08:30:37.3229547Z test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.01s
+check	UNKNOWN STEP	2026-12-08T08:30:37.3230397Z test result: FAILED. 89 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.89s
+check	UNKNOWN STEP	2026-12-08T08:30:37.3230837Z FAILED
+check	UNKNOWN STEP	2026-12-08T08:30:37.3250924Z M2d	M2	MALFORMED	2	2	-	DIFFERS (expected MALFORMED 2 1 -)
+check	UNKNOWN STEP	2026-12-08T08:30:37.3251448Z F04a	F04 fabricated acceptance	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+check	UNKNOWN STEP	2026-12-08T08:30:37.3251910Z F04b	F04 self-issued review	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+check	UNKNOWN STEP	2026-12-08T08:30:37.3252737Z F05a	F05 tool omitted	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+check	UNKNOWN STEP	2026-12-08T08:30:37.3253211Z F05b	F05 tool not reported	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+check	UNKNOWN STEP	2026-12-08T08:30:37.3253632Z F05c	F05 axiom tool omitted	UNSUPPORTED	1	2	-	DIFFERS (expected UNSUPPORTED 1 1 -)
+check	UNKNOWN STEP	2026-12-08T08:30:37.3254075Z F05r	F05 residual (R1)	CONSISTENT	0	2	-	DIFFERS (expected CONSISTENT 0 0 -)
+check	UNKNOWN STEP	2026-12-08T08:30:37.3254472Z # RESULT a probe differs from its expectation
+check	UNKNOWN STEP	2026-12-08T08:30:37.3254631Z 
+check	UNKNOWN STEP	2026-12-08T08:30:37.3254766Z   left: Some(1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.3254975Z  right: Some(0)
+check	UNKNOWN STEP	2026-12-08T08:30:37.3255111Z 
+check	UNKNOWN STEP	2026-12-08T08:30:37.3255115Z 
+check	UNKNOWN STEP	2026-12-08T08:30:37.3255179Z failures:
+check	UNKNOWN STEP	2026-12-08T08:30:37.3255448Z     p10_python_cross_check_agrees_on_pilots
+check	UNKNOWN STEP	2026-12-08T08:30:37.3255759Z     p11_probe_runner_reproduces_expectations
+check	UNKNOWN STEP	2026-12-08T08:30:37.3255949Z 
+check	UNKNOWN STEP	2026-12-08T08:30:37.3256157Z test result: FAILED. 89 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.89s
+check	UNKNOWN STEP	2026-12-08T08:30:37.3256444Z 
+check	UNKNOWN STEP	2026-12-08T08:30:37.3256609Z error: test failed, to rerun pass `-p rlt --test external`
+check	UNKNOWN STEP	2026-12-08T08:30:37.3256795Z 
+check	UNKNOWN STEP	2026-12-08T08:30:37.3257453Z == proof files (expect accept → exit 0, reject → exit 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.3306075Z tests/accept/M1_comm_instance.rlt                    exit 0  ACCEPT — unconditional theorem relative to registered axiom set PEANO-ARITH
+check	UNKNOWN STEP	2026-12-08T08:30:37.3353115Z tests/accept/M1_conditional.rlt                      exit 0  ACCEPT — conditional theorem relative to registered axiom set PEANO-ARITH
+check	UNKNOWN STEP	2026-12-08T08:30:37.3426970Z tests/accept/M1_six_five.rlt                         exit 0  ACCEPT — unconditional theorem relative to registered axiom set PEANO-ARITH
+check	UNKNOWN STEP	2026-12-08T08:30:37.3507581Z tests/accept/M1_thirty.rlt                           exit 0  ACCEPT — unconditional theorem relative to registered axiom set PEANO-ARITH
+check	UNKNOWN STEP	2026-12-08T08:30:37.3555938Z tests/accept/M1_two_three.rlt                        exit 0  ACCEPT — unconditional theorem relative to registered axiom set PEANO-ARITH
+check	UNKNOWN STEP	2026-12-08T08:30:37.3598846Z tests/accept/M1_zero.rlt                             exit 0  ACCEPT — unconditional theorem relative to registered axiom set PEANO-ARITH
+check	UNKNOWN STEP	2026-12-08T08:30:37.3644365Z tests/accept/R_math29_pairing.rlt                    exit 0  ACCEPT — unconditional theorem relative to registered axiom set PEANO-ADD
+check	UNKNOWN STEP	2026-12-08T08:30:37.3692232Z tests/accept/R_math5_count.rlt                       exit 0  ACCEPT — unconditional theorem relative to registered axiom set PEANO-ADD
+check	UNKNOWN STEP	2026-12-08T08:30:37.3737015Z tests/accept/T1_math5_pairing.rlt                    exit 0  ACCEPT — unconditional theorem relative to registered axiom set PEANO-ADD
+check	UNKNOWN STEP	2026-12-08T08:30:37.3782203Z tests/accept/T4_math0_pairing.rlt                    exit 0  ACCEPT — unconditional theorem relative to registered axiom set PEANO-ADD
+check	UNKNOWN STEP	2026-12-08T08:30:37.3826625Z tests/accept/T5a_math0_fiction_conditional.rlt       exit 0  ACCEPT — conditional theorem relative to registered axiom set PEANO-ADD
+check	UNKNOWN STEP	2026-12-08T08:30:37.3871731Z tests/accept/T5c_composition_conditional.rlt         exit 0  ACCEPT — conditional theorem relative to registered axiom set PEANO-ADD
+check	UNKNOWN STEP	2026-12-08T08:30:37.3915633Z tests/accept/T6_one_plus_one.rlt                     exit 0  ACCEPT — unconditional theorem relative to registered axiom set PEANO-ADD
+check	UNKNOWN STEP	2026-12-08T08:30:37.3959394Z tests/accept/T7_one_plus_two.rlt                     exit 0  ACCEPT — unconditional theorem relative to registered axiom set PEANO-ADD
+check	UNKNOWN STEP	2026-12-08T08:30:37.4005067Z tests/reject/T2_math5_broken_trans.rlt               exit 1  REJECT at step s3 — trans requires rhs(first) ≡ lhs(second); here `S(5 + 0)` ≢ `5 + 0`
+check	UNKNOWN STEP	2026-12-08T08:30:37.4050469Z tests/reject/T3_math5_calc.rlt                       exit 1  REJECT at step s1 — rule `calc` is unregistered (registered: refl, symm, trans, cong, inst, hyp, subst, and-intro, and-left, and-right, or-left, or-right, or-cases, imp-intro, imp-elim, false-elim, forall-intro, forall-elim, exists-intro, exists-elim)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4094729Z tests/reject/T5b_math0_fiction_unconditional.rlt     exit 1  REJECT — unconditional goal requested, but the result depends on assumptions ["h"]
+check	UNKNOWN STEP	2026-12-08T08:30:37.4140328Z tests/reject/T5d_composition_unconditional.rlt       exit 1  REJECT — unconditional goal requested, but the result depends on assumptions ["h"]
+check	UNKNOWN STEP	2026-12-08T08:30:37.4140869Z 
+check	UNKNOWN STEP	2026-12-08T08:30:37.4141052Z == written layer
+check	UNKNOWN STEP	2026-12-08T08:30:37.4141279Z -- tests/written/PI1_written.args
+check	UNKNOWN STEP	2026-12-08T08:30:37.4157207Z written ≡w      identical
+check	UNKNOWN STEP	2026-12-08T08:30:37.4157541Z terms           structurally distinct
+check	UNKNOWN STEP	2026-12-08T08:30:37.4157957Z -- tests/written/T4_written.args
+check	UNKNOWN STEP	2026-12-08T08:30:37.4174924Z written ≡w      distinct
+check	UNKNOWN STEP	2026-12-08T08:30:37.4175254Z terms           structurally distinct
+check	UNKNOWN STEP	2026-12-08T08:30:37.4175782Z -- tests/written/spacing_written.args
+check	UNKNOWN STEP	2026-12-08T08:30:37.4192468Z written ≡w      identical
+check	UNKNOWN STEP	2026-12-08T08:30:37.4192761Z terms           structurally identical
+check	UNKNOWN STEP	2026-12-08T08:30:37.4193233Z 
+check	UNKNOWN STEP	2026-12-08T08:30:37.4193401Z == specification records (points/)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4312596Z points/co2-and-o2.yaml                   exit 0  VALID — specification records consistent (13 record(s) valid; physical correspondence as reported per record)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4401792Z points/oxygen-and-people.yaml            exit 0  VALID — specification records consistent (7 record(s) valid; physical correspondence as reported per record)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4402402Z 
+check	UNKNOWN STEP	2026-12-08T08:30:37.4402658Z == multiplication, RLT-003 M1 (tests/m1: expected exit codes and reasons)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4463395Z tests/m1/R1_wrong_goal.rlt           exit 1 (want 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4505922Z tests/m1/R2_bad_instance.rlt         exit 1 (want 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4547169Z tests/m1/R3a_comm_rule.rlt           exit 1 (want 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4587499Z tests/m1/R3b_comm_axiom.rlt          exit 1 (want 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4628862Z tests/m1/R4_false_equation.rlt       exit 1 (want 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4669098Z tests/m1/L1_mode_laundering.rlt      exit 1 (want 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4709185Z tests/m1/L2_undeclared_hyp.rlt       exit 1 (want 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4750139Z tests/m1/L4_wrong_axiom_set.rlt      exit 1 (want 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4774692Z tests/m1/L6_inline_axiom.rlt         exit 2 (want 2)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4816463Z tests/m1/M1_unary_times.rlt          exit 1 (want 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4858824Z tests/m1/M2_ternary_times.rlt        exit 1 (want 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4883349Z tests/m1/M3_numeral_limit.rlt        exit 2 (want 2)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4915316Z tests/m1/M4_unregistered_set.rlt     exit 2 (want 2)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4939958Z tests/m1/M5_unbalanced.rlt           exit 2 (want 2)
+check	UNKNOWN STEP	2026-12-08T08:30:37.4972488Z tests/m1/M6_ascii_star_goal.rlt      exit 2 (want 2)
+check	UNKNOWN STEP	2026-12-08T08:30:37.5014424Z tests/m1/A7_unused_steps.rlt         exit 0 (want 0)
+check	UNKNOWN STEP	2026-12-08T08:30:37.5056174Z tests/m1/M7_cong_unknown_symbol.rlt  exit 1 (want 1)
+check	UNKNOWN STEP	2026-12-08T08:30:37.5106962Z tests/m1/M8_operator_chain.rlt       exit 2 (want 2)
+check	UNKNOWN STEP	2026-12-08T08:30:37.5146016Z rlt gen reproduces tests/accept/M1_two_three.rlt
+check	UNKNOWN STEP	2026-12-08T08:30:37.5167192Z rlt gen reproduces tests/accept/M1_six_five.rlt
+check	UNKNOWN STEP	2026-12-08T08:30:37.5189490Z rlt gen reproduces tests/accept/M1_thirty.rlt
+check	UNKNOWN STEP	2026-12-08T08:30:37.5189886Z 
+check	UNKNOWN STEP	2026-12-08T08:30:37.5190645Z == closed quotient–remainder witnesses, RLT-003 M2 (tests/m2, residues/)
+check	UNKNOWN STEP	2026-12-08T08:30:37.7616671Z scripts/gen-m2.sh reproduces tests/m2 (111 files)
+check	UNKNOWN STEP	2026-12-08T08:30:38.5178004Z tests/m2: 111 of 111 proof files ACCEPT, unconditional, Γ = ∅
+check	UNKNOWN STEP	2026-12-08T08:30:38.5236268Z scripts/gen-m2-record.sh reproduces residues/residue-30.yaml
+check	UNKNOWN STEP	2026-12-08T08:30:39.1035660Z   consistency   the registered classification of the 30 entries gives [1, 7, 11, 13, 17, 19, 23, 29] = the registered representatives (8 of 30) — consistency check, not a theorem
+check	UNKNOWN STEP	2026-12-08T08:30:39.1036900Z not established uniqueness of remainders · non-divisibility · gcd(r, 30) = 1 · completeness of the representatives · congruence · periodicity · statements about primes > 5
+check	UNKNOWN STEP	2026-12-08T08:30:39.1037782Z theorems        193 kernel-checked bindings over 112 distinct proof files (closed equations, PEANO-ARITH, Γ = ∅)
+check	UNKNOWN STEP	2026-12-08T08:30:39.1038490Z verdict         VALID — witness records consistent (40 record(s) valid; readings are registered interpretations, not theorems)
+check	UNKNOWN STEP	2026-12-08T08:30:39.1066986Z readingpoints/math29.yaml unchanged (sha256 828ca404210423cc3a2f8f82aa34ee6f193326232182e959432205e7a99cb1d3)
+check	UNKNOWN STEP	2026-12-08T08:30:39.1067431Z 
+check	UNKNOWN STEP	2026-12-08T08:30:39.1067663Z == logical checker, RLT-003 M3a (tests/m3a: accepted controls, rejected cases with reasons)
+check	UNKNOWN STEP	2026-12-08T08:30:39.1384128Z scripts/gen-m3a-tests.py reproduces tests/m3a
+check	UNKNOWN STEP	2026-12-08T08:30:39.1934699Z tests/m3a/accept: 17 of 17 ACCEPT, unconditional
+check	UNKNOWN STEP	2026-12-08T08:30:39.3565173Z tests/m3a/reject: 42 of 42 refused with the required exit code and reason
+check	UNKNOWN STEP	2026-12-08T08:30:39.3565512Z 
+check	UNKNOWN STEP	2026-12-08T08:30:39.3565681Z == Robinson's Q, divisibility and ordering, RLT-003 M3b (tests/m3b)
+check	UNKNOWN STEP	2026-12-08T08:30:39.3869298Z scripts/gen-m3b-tests.py reproduces tests/m3b
+check	UNKNOWN STEP	2026-12-08T08:30:39.5130960Z tests/m3b/accept: 15 of 15 ACCEPT under ROBINSON-Q
+check	UNKNOWN STEP	2026-12-08T08:30:39.7009425Z tests/m3b/reject: 23 of 23 refused with the required exit code and reason
+check	UNKNOWN STEP	2026-12-08T08:30:39.7009989Z 
+check	UNKNOWN STEP	2026-12-08T08:30:39.7010280Z == divisibility and non-divisibility proofs, theorem citation, RLT-003 M3c (tests/m3c)
+check	UNKNOWN STEP	2026-12-08T08:30:39.7307884Z scripts/gen-m3c-tests.py reproduces tests/m3c
+check	UNKNOWN STEP	2026-12-08T08:30:39.8520536Z tests/m3c/accept: 9 of 9 ACCEPT as unconditional theorems under ROBINSON-Q
+check	UNKNOWN STEP	2026-12-08T08:30:40.2545513Z tests/m3c/reject: 31 of 31 refused with the required exit code and reason
+check	UNKNOWN STEP	2026-12-08T08:30:40.2545873Z 
+check	UNKNOWN STEP	2026-12-08T08:30:40.2545991Z == finite enumeration below 30, RLT-003 M3d (tests/m3d)
+check	UNKNOWN STEP	2026-12-08T08:30:40.2958175Z scripts/gen-m3d-tests.py reproduces tests/m3d
+check	UNKNOWN STEP	2026-12-08T08:30:40.6228622Z tests/m3d/accept: 5 of 5 ACCEPT as unconditional theorems under ROBINSON-Q
+check	UNKNOWN STEP	2026-12-08T08:30:41.6716447Z tests/m3d/reject: 16 of 16 refused with the required exit code and reason
+check	UNKNOWN STEP	2026-12-08T08:30:41.6717072Z 
+check	UNKNOWN STEP	2026-12-08T08:30:41.6717254Z == complete modulo-30 classification, RLT-003 M3e (tests/m3e)
+check	UNKNOWN STEP	2026-12-08T08:30:41.7524087Z scripts/gen-m3e-tests.py reproduces tests/m3e
+check	UNKNOWN STEP	2026-12-08T08:30:44.4747999Z tests/m3e/accept: 54 of 54 ACCEPT as unconditional theorems under ROBINSON-Q
+check	UNKNOWN STEP	2026-12-08T08:30:47.2982372Z tests/m3e/reject: 16 of 16 refused with the required exit code and reason
+check	UNKNOWN STEP	2026-12-08T08:30:47.2982784Z 
+check	UNKNOWN STEP	2026-12-08T08:30:47.2982958Z == published mathematics: 8 is not matchable, RLT-005 (tests/rlt005)
+check	UNKNOWN STEP	2026-12-08T08:30:47.3761814Z scripts/gen-rlt005.py reproduces tests/rlt005
+check	UNKNOWN STEP	2026-12-08T08:30:48.1210877Z tests/rlt005/accept: 19 of 19 ACCEPT as unconditional theorems under ROBINSON-Q
+check	UNKNOWN STEP	2026-12-08T08:30:49.3086198Z tests/rlt005/reject: 10 of 10 give the required exit code and reason
+check	UNKNOWN STEP	2026-12-08T08:30:49.8317999Z rlt deps matchable.not.8: theorems 19 distinct · 29 cited-file checks;budget cited-file checks 29 of 64 · citing-file chain 4 of 8
+check	UNKNOWN STEP	2026-12-08T08:30:49.8333917Z spec/peano.rlt sha256 1a3f83444a06fdfbd02c9af2a5881b47137ba102a675a4e012c84be477b10a0d
+check	UNKNOWN STEP	2026-12-08T08:30:49.8349346Z spec/peano-arith.rlt sha256 00ceffa9a60b53286f350edbf2f1a5f48a14169a9b09a82cbedc6f9956ff01e4
+check	UNKNOWN STEP	2026-12-08T08:30:49.8365039Z spec/robinson-q.rlt sha256 4ad55192222576e3901abc4ee7ea5a6760b64ff212e8c55796ab9847e423b00c
+check	UNKNOWN STEP	2026-12-08T08:30:49.8380261Z spec/definitions.rlt sha256 122e37fc627b136023a1a5ffac0344162ed77ae95312248a9f6a76c2b639ecda
+check	UNKNOWN STEP	2026-12-08T08:30:49.8380709Z 
+check	UNKNOWN STEP	2026-12-08T08:30:49.8380994Z == H45 residue certificates, RLT-006 (tests/rlt006, certificates/h45)
+check	UNKNOWN STEP	2026-12-08T08:30:50.4598633Z scripts/gen-rlt006.py reproduces every committed output and all 630 certificates (0.5 s)
+check	UNKNOWN STEP	2026-12-08T08:31:08.6527831Z 1. element certificates: 630 of 630 ACCEPT as unconditional theorems under ROBINSON-Q (18.2 s)
+check	UNKNOWN STEP	2026-12-08T08:31:27.1380457Z 2. per-prime theorems: 14 of 14 ACCEPT, each citing its 45 certificates (45 of 64 cited-file checks) (18.5 s)
+check	UNKNOWN STEP	2026-12-08T08:31:36.4120867Z tests/rlt006/reject: 6 of 6 give the required exit code and reason
+check	UNKNOWN STEP	2026-12-08T08:31:49.3301393Z refused: a generated certificate missing (rlt check MALFORMED, rlt deps exit 2, manifest mismatch)
+check	UNKNOWN STEP	2026-12-08T08:31:49.5602009Z refused: a generated certificate modified (rlt check MALFORMED, rlt deps exit 2, manifest mismatch)
+check	UNKNOWN STEP	2026-12-08T08:31:50.1263426Z refused: an altered manifest hash (the certificates no longer match it)
+check	UNKNOWN STEP	2026-12-08T08:31:50.1829663Z restored: all 630 certificates equal to the manifest again
+check	UNKNOWN STEP	2026-12-08T08:31:56.4695704Z tests/explain-rlt006: 6 of 6 record fixtures give the required exit code and line
+check	UNKNOWN STEP	2026-12-08T08:31:56.6666477Z 3. residue profile (computed evidence, not kernel-checked): 630 rows with h = p*q + s and s != r_p; nu_2=1, nu_3=2, nu_5=4, nu_7=6, nu_11=10, nu_13=12, nu_17=16, nu_19=18, nu_23=22, nu_29=27, nu_31=29, nu_37=34, nu_41=34, nu_43=36; checked against the transcription by scripts/check-h45-profile.py; self-test: 21 of 21 altered tables refused
+check	UNKNOWN STEP	2026-12-08T08:31:56.6667255Z 
+check	UNKNOWN STEP	2026-12-08T08:31:56.6667461Z == H45 distinctness and bounds, RLT-007b stage 1 (tests/rlt007s1): obligation (a) of Lemma 12.1
+check	UNKNOWN STEP	2026-12-08T08:31:56.6953607Z source transcription checked (not kernel-checked): 45 listed entries, strictly increasing, first 0, last 212; the transcribed Lemma 12.1 names a 45-tuple of diameter 212
+check	UNKNOWN STEP	2026-12-08T08:31:56.7353981Z generator self-test: 11 of 11 altered transcriptions refused
+check	UNKNOWN STEP	2026-12-08T08:31:56.9940628Z scripts/gen-rlt007s1.py --check: 64 outputs, 0 differ (statements, summaries, rejected cases, Lean file, records and manifest reproduced)
+check	UNKNOWN STEP	2026-12-08T08:31:59.8784781Z kernel accepted: 45 of 45 (44 per-element distinctness theorems and the bounds theorem), unconditional under ROBINSON-Q
+check	UNKNOWN STEP	2026-12-08T08:32:03.5515900Z kernel accepted: 4 of 4 group summaries, each citing 11 per-element theorems (11 of 64 cited-file checks)
+check	UNKNOWN STEP	2026-12-08T08:32:05.2959659Z tests/rlt007s1/reject: 7 of 7 give the required exit code and reason
+check	UNKNOWN STEP	2026-12-08T08:32:05.6189388Z refused: a per-element theorem missing (rlt check MALFORMED, manifest mismatch)
+check	UNKNOWN STEP	2026-12-08T08:32:07.6960297Z refused: a per-element theorem modified (rlt check MALFORMED, manifest mismatch)
+check	UNKNOWN STEP	2026-12-08T08:32:07.9140680Z restored: all 44 per-element theorems equal to the manifest again
+check	UNKNOWN STEP	2026-12-08T08:32:07.9141270Z 
+check	UNKNOWN STEP	2026-12-08T08:32:07.9141656Z == primes below 213 under Prime_B, RLT-007b stage 2a (tests/rlt007s2a): non-primes, exhaustiveness, classification
+check	UNKNOWN STEP	2026-12-08T08:32:07.9553296Z generator self-test: 8 of 8 altered range lists refused
+check	UNKNOWN STEP	2026-12-08T08:32:08.0817585Z scripts/gen-rlt007s2a.py --check: 37 outputs, 0 differ (theorems, rejected cases, Lean file and records reproduced; ranges recomputed by trial division)
+check	UNKNOWN STEP	2026-12-08T08:32:08.1116622Z source transcription checked (not kernel-checked): the 14 transcribed primes of Lemma 12.1's proof are the first 14 of the 47 primes below 213
+check	UNKNOWN STEP	2026-12-08T08:32:13.4379132Z kernel accepted: 19 of 19 (6 non-prime certificates, 6 exhaustiveness theorems, 6 order splits, the classification), unconditional under ROBINSON-Q
+check	UNKNOWN STEP	2026-12-08T08:32:17.8340798Z rlt deps: 7 of 7 citing theorems current (each E_I cites its N_I, 1 of 64 checks; the classification cites 12 theorems, 18 of 64 checks transitively, chain 2 of 8)
+check	UNKNOWN STEP	2026-12-08T08:32:25.6243736Z tests/rlt007s2a/reject: 9 of 9 give the required exit code and reason
+check	UNKNOWN STEP	2026-12-08T08:32:25.6244174Z 
+check	UNKNOWN STEP	2026-12-08T08:32:25.6244464Z == H45 omits the class 1 modulo every p > 212, RLT-007b stage 3 (tests/rlt007s3)
+check	UNKNOWN STEP	2026-12-08T08:32:25.6603365Z generator self-test: 6 of 6 altered tuples refused
+check	UNKNOWN STEP	2026-12-08T08:32:25.7348594Z scripts/gen-rlt007s3.py --check: 13 outputs, 0 differ (theorem, rejected cases, Lean file and record reproduced)
+check	UNKNOWN STEP	2026-12-08T08:32:25.7687566Z source transcription checked (not kernel-checked): 45 increasing entries from 0 to 212, without 1; the statement of TAIL.rlt and its record rebuilt from them
+check	UNKNOWN STEP	2026-12-08T08:32:26.0904425Z kernel accepted: ∀p. (212 < p → ⋀_h ¬(∃k. h = (p × k) + 1)) over the 45 elements, unconditional under ROBINSON-Q (1750 steps)
+check	UNKNOWN STEP	2026-12-08T08:32:28.6822627Z tests/rlt007s3/reject: 9 of 9 give the required exit code and reason
+check	UNKNOWN STEP	2026-12-08T08:32:28.6822969Z 
+check	UNKNOWN STEP	2026-12-08T08:32:28.6823425Z == H45 omits a class modulo each prime 47 … 211, RLT-007b stage 4 (tests/rlt007s4)
+check	UNKNOWN STEP	2026-12-08T08:32:28.7454135Z generator self-test: 6 of 6 altered inputs refused, each for its own reason
+check	UNKNOWN STEP	2026-12-08T08:32:29.3366547Z scripts/gen-rlt007s4.py --check: 1564 outputs, 0 differ (certificates, manifest, summaries, rejected cases, Lean file and records reproduced)
+check	UNKNOWN STEP	2026-12-08T08:32:29.4822625Z source transcription checked (not kernel-checked): the tuple; the 33 primes 47 … 211 and their least omitted classes recomputed; every summary and record statement rebuilt from them; each Lean om_P is the summary symbol for symbol
+check	UNKNOWN STEP	2026-12-08T08:33:17.5103336Z 1. element certificates: 1485 of 1485 ACCEPT as unconditional theorems under ROBINSON-Q (48.0 s)
+check	UNKNOWN STEP	2026-12-08T08:34:05.8992302Z 2. per-prime theorems: 33 of 33 current and ACCEPT, each citing its 45 certificates (45 of 64 cited-file checks, chain 1) (48.4 s)
+check	UNKNOWN STEP	2026-12-08T08:34:19.6490361Z tests/rlt007s4/reject: 7 of 7 give the required exit code and reason
+check	UNKNOWN STEP	2026-12-08T08:34:35.7236444Z statement guards: 3 of 3 kernel-accepted summaries of another shape (a conjunct dropped, reordered, repeated) refused by the statement rebuild
+check	UNKNOWN STEP	2026-12-08T08:34:40.9791122Z refused: a certificate missing (rlt check MALFORMED, manifest mismatch)
+check	UNKNOWN STEP	2026-12-08T08:34:41.6030100Z refused: a certificate modified (rlt check MALFORMED, manifest mismatch)
+check	UNKNOWN STEP	2026-12-08T08:34:42.1366811Z refused: an altered manifest hash (the certificates no longer match it)
+check	UNKNOWN STEP	2026-12-08T08:34:42.1941189Z restored: all 1485 certificates equal to the manifest again
+check	UNKNOWN STEP	2026-12-08T08:34:42.2036923Z refused: a record with an altered source pin (rlt explain exit 2: the commit differs from the registry's)
+check	UNKNOWN STEP	2026-12-08T08:34:42.2037468Z 
+check	UNKNOWN STEP	2026-12-08T08:34:42.2037834Z == H45 composition, RLT-007d (compose/h45.yaml; rlt compose and the independent scripts/compose-check.py)
+check	UNKNOWN STEP	2026-12-08T08:34:42.5210141Z scripts/gen-rlt007d.py --check: 146 outputs, 0 differ
+check	UNKNOWN STEP	2026-12-08T08:34:42.5514949Z lean/RLT007D.lean: all 62 node statements are their registered probes' goals symbol for symbol
+check	UNKNOWN STEP	2026-12-08T08:38:42.3175790Z graph           62 nodes in layers 0–2, 56 discharged assumptions, acyclic; every proof re-checked in this run
+check	UNKNOWN STEP	2026-12-08T08:38:42.3176560Z result          6 statements
+check	UNKNOWN STEP	2026-12-08T08:38:42.3176872Z   1. distinct.g0  kernel accepted
+check	UNKNOWN STEP	2026-12-08T08:38:42.3177130Z   2. distinct.g1  kernel accepted
+check	UNKNOWN STEP	2026-12-08T08:38:42.3177418Z   3. distinct.g2  kernel accepted
+check	UNKNOWN STEP	2026-12-08T08:38:42.3177665Z   4. distinct.g3  kernel accepted
+check	UNKNOWN STEP	2026-12-08T08:38:42.3177903Z   5. bounds       kernel accepted
+check	UNKNOWN STEP	2026-12-08T08:38:42.3178258Z   6. adm.all      discharged by composition (layer 2)
+check	UNKNOWN STEP	2026-12-08T08:38:42.3178668Z remaining       assumptions: none (every assumption of every composed node is discharged)
+check	UNKNOWN STEP	2026-12-08T08:38:42.3179378Z summary         5 statements kernel accepted, 1 discharged by composition (2 composition layers above the components, 56 edges); a composition of kernel-checked
+check	UNKNOWN STEP	2026-12-08T08:38:42.3181067Z outside         outside this check: the six statements' reading as Lemma 12.1 of AXIOM-BGP212-2026-09-03 — source transcription checked (scripts/compose-check
+check	UNKNOWN STEP	2026-12-08T08:38:42.3182046Z verdict         COMPOSED — every assumption discharged by a node of a lower layer that passed in this run
+check	UNKNOWN STEP	2026-12-08T08:38:42.3264516Z composed by both (rust exit 0, python exit 0): compose/h45.yaml
+check	UNKNOWN STEP	2026-12-08T08:38:42.3285217Z composed by both (rust exit 0, python exit 0): tests/rlt007d/accept/range_6.yaml
+check	UNKNOWN STEP	2026-12-08T08:38:42.3304056Z composed by both (rust exit 0, python exit 0): tests/rlt007d/accept/tail.yaml
+check	UNKNOWN STEP	2026-12-08T08:38:42.3324028Z composed by both (rust exit 0, python exit 0): tests/rlt007d/accept/tail_renamed.yaml
+check	UNKNOWN STEP	2026-12-08T08:38:42.3343235Z full bundle and controls: 240 s wall, both checkers in parallel
+check	UNKNOWN STEP	2026-12-08T08:40:32.8558271Z tests/rlt007d/negative: 52 of 52 refused by rlt compose with the required class, exit and reason, and by compose-check with the same class and exit
+check	UNKNOWN STEP	2026-12-08T08:40:33.0707627Z refused: a component's cited file changed (tests/rlt007s2a/accept/O_1.rlt, cited by the classification) (both checkers: stale, exit 3)
+check	UNKNOWN STEP	2026-12-08T08:40:33.2798121Z refused: a component's cited file absent (both checkers: missing, exit 2)
+check	UNKNOWN STEP	2026-12-08T08:40:33.3621693Z restored: tests/rlt007s2a/accept/O_1.rlt as committed
+check	UNKNOWN STEP	2026-12-08T08:40:33.3622247Z 
+check	UNKNOWN STEP	2026-12-08T08:40:33.3623832Z == statement records and rlt explain, RLT-004b (statements/, tests/explain)
+check	UNKNOWN STEP	2026-12-08T08:40:33.3950997Z scripts/gen-explain-tests.py reproduces tests/explain and tests/explain-rlt006
+check	UNKNOWN STEP	2026-12-08T08:42:48.2919577Z statements/CONDITIONAL-2X3.yaml            exit 0  json: 0 ACCEPT current unassessed/none not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.3129992Z statements/DVD-2-8.yaml                    exit 0  json: 0 ACCEPT current unassessed/none not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.3356530Z statements/H45-BOUNDS.yaml                 exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.3645774Z statements/H45-DISTINCT-G0.yaml            exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.3981441Z statements/H45-DISTINCT-G1.yaml            exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.4350820Z statements/H45-DISTINCT-G2.yaml            exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.4727590Z statements/H45-DISTINCT-G3.yaml            exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.5091306Z statements/H45-OMITS-02.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.5478860Z statements/H45-OMITS-03.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.5881713Z statements/H45-OMITS-05.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.6300818Z statements/H45-OMITS-07.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.6705364Z statements/H45-OMITS-11.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.7156719Z statements/H45-OMITS-13.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.7618905Z statements/H45-OMITS-17.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.8060544Z statements/H45-OMITS-19.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.8541712Z statements/H45-OMITS-23.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.9046459Z statements/H45-OMITS-29.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:48.9525557Z statements/H45-OMITS-31.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.0046956Z statements/H45-OMITS-37.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.0588121Z statements/H45-OMITS-41.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.1093822Z statements/H45-OMITS-43.yaml               exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.1623587Z statements/MATCHABLE-NOT-8.yaml            exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.2131418Z statements/MATH29-PAIRING.yaml             exit 0  json: 0 ACCEPT current unassessed/none relevant
+check	UNKNOWN STEP	2026-12-08T08:42:49.2636897Z statements/MOD30-CLASSIFICATION.yaml       exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.3206606Z statements/OMITS-H45-047.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.3755336Z statements/OMITS-H45-053.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.4358085Z statements/OMITS-H45-059.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.4967911Z statements/OMITS-H45-061.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.5540071Z statements/OMITS-H45-067.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.6174498Z statements/OMITS-H45-071.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.6837426Z statements/OMITS-H45-073.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.7458623Z statements/OMITS-H45-079.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.8142822Z statements/OMITS-H45-083.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.8830412Z statements/OMITS-H45-089.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:49.9464073Z statements/OMITS-H45-097.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.0158687Z statements/OMITS-H45-101.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.0853300Z statements/OMITS-H45-103.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.1541222Z statements/OMITS-H45-107.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.2301195Z statements/OMITS-H45-109.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.3075290Z statements/OMITS-H45-113.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.3784289Z statements/OMITS-H45-127.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.4540706Z statements/OMITS-H45-131.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.5357685Z statements/OMITS-H45-137.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.6099245Z statements/OMITS-H45-139.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.6921594Z statements/OMITS-H45-149.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.7778263Z statements/OMITS-H45-151.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.8635192Z statements/OMITS-H45-157.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:50.9429595Z statements/OMITS-H45-163.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:51.0302572Z statements/OMITS-H45-167.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:51.1189060Z statements/OMITS-H45-173.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:51.2107096Z statements/OMITS-H45-179.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:51.2959452Z statements/OMITS-H45-181.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:51.3901652Z statements/OMITS-H45-191.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:51.4848802Z statements/OMITS-H45-193.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:51.5849320Z statements/OMITS-H45-197.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:51.6754505Z statements/OMITS-H45-199.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:51.7746278Z statements/OMITS-H45-211.yaml              exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:51.8687870Z statements/PRIMES-BELOW-213.yaml           exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:51.9620613Z statements/PRIMES-RANGE-1.yaml             exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:52.0539681Z statements/PRIMES-RANGE-2.yaml             exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:52.1487344Z statements/PRIMES-RANGE-3.yaml             exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:52.2405291Z statements/PRIMES-RANGE-4.yaml             exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:52.3359106Z statements/PRIMES-RANGE-5.yaml             exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:52.4286967Z statements/PRIMES-RANGE-6.yaml             exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:42:52.5261232Z statements/TAIL-OMITS-H45.yaml             exit 0  json: 0 ACCEPT current partial/current not-applicable
+check	UNKNOWN STEP	2026-12-08T08:44:10.6422786Z Lean reference RLTM3eReadings.classification (lean/M3eReadings.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.6482216Z Lean reference RLTM3eReadings.free235_iff_coprime (lean/M3eReadings.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.6589100Z Lean reference RLT005Direct.matchable_not_8 (lean/RLT005Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.6650340Z Lean reference RLT005Direct.matchable_not_8_checked (lean/RLT005Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.6755405Z Lean reference RLT005Readings.explicit_iff (lean/RLT005Readings.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.6817212Z Lean reference RLT005Readings.matchable'_eight_iff (lean/RLT005Readings.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.6879472Z Lean reference RLT005Readings.matchable_one_to_seven (lean/RLT005Readings.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.6944843Z Lean reference RLT005Readings.not_matchable_eight (lean/RLT005Readings.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7051551Z Lean reference RLT006BGP212.omits_rlt_form (lean/RLT006BGP212.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7159438Z Lean reference RLT006Direct.lemma_12_1_of_rlt_statements (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7222526Z Lean reference RLT006Direct.om_11 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7287576Z Lean reference RLT006Direct.om_13 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7350068Z Lean reference RLT006Direct.om_17 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7414371Z Lean reference RLT006Direct.om_19 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7473533Z Lean reference RLT006Direct.om_2 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7539271Z Lean reference RLT006Direct.om_23 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7598408Z Lean reference RLT006Direct.om_29 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7662348Z Lean reference RLT006Direct.om_3 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7721042Z Lean reference RLT006Direct.om_31 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7784176Z Lean reference RLT006Direct.om_37 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7846989Z Lean reference RLT006Direct.om_41 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7911368Z Lean reference RLT006Direct.om_43 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.7976028Z Lean reference RLT006Direct.om_5 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8035627Z Lean reference RLT006Direct.om_7 (lean/RLT006Direct.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8145899Z Lean reference RLT007S1.bounds (lean/RLT007S1.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8207681Z Lean reference RLT007S1.dg_0 (lean/RLT007S1.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8272232Z Lean reference RLT007S1.dg_1 (lean/RLT007S1.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8334864Z Lean reference RLT007S1.dg_2 (lean/RLT007S1.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8394673Z Lean reference RLT007S1.dg_3 (lean/RLT007S1.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8458686Z Lean reference RLT007S1.obligation_a (lean/RLT007S1.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8567857Z Lean reference RLT007S2a.c (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8628773Z Lean reference RLT007S2a.e_1 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8691097Z Lean reference RLT007S2a.e_2 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8753355Z Lean reference RLT007S2a.e_3 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8813659Z Lean reference RLT007S2a.e_4 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8876230Z Lean reference RLT007S2a.e_5 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8935323Z Lean reference RLT007S2a.e_6 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.8999491Z Lean reference RLT007S2a.listed_1 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9061921Z Lean reference RLT007S2a.listed_2 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9120602Z Lean reference RLT007S2a.listed_3 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9178895Z Lean reference RLT007S2a.listed_4 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9237822Z Lean reference RLT007S2a.listed_5 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9296289Z Lean reference RLT007S2a.listed_6 (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9356934Z Lean reference RLT007S2a.pb_iff_std (lean/RLT007S2a.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9466110Z Lean reference RLT007S3.int_class_iff (lean/RLT007S3.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9525168Z Lean reference RLT007S3.one_mod_iff (lean/RLT007S3.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9585807Z Lean reference RLT007S3.tail (lean/RLT007S3.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9645312Z Lean reference RLT007S3.tail_mod (lean/RLT007S3.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9751497Z Lean reference RLT007S4.om_101 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9813912Z Lean reference RLT007S4.om_103 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9877859Z Lean reference RLT007S4.om_107 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:10.9942479Z Lean reference RLT007S4.om_109 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0005875Z Lean reference RLT007S4.om_113 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0070977Z Lean reference RLT007S4.om_127 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0135554Z Lean reference RLT007S4.om_131 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0199698Z Lean reference RLT007S4.om_137 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0263208Z Lean reference RLT007S4.om_139 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0327008Z Lean reference RLT007S4.om_149 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0391550Z Lean reference RLT007S4.om_151 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0457408Z Lean reference RLT007S4.om_157 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0519068Z Lean reference RLT007S4.om_163 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0582218Z Lean reference RLT007S4.om_167 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0645311Z Lean reference RLT007S4.om_173 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0708984Z Lean reference RLT007S4.om_179 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0772555Z Lean reference RLT007S4.om_181 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0836944Z Lean reference RLT007S4.om_191 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0899955Z Lean reference RLT007S4.om_193 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.0962979Z Lean reference RLT007S4.om_197 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1025231Z Lean reference RLT007S4.om_199 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1087337Z Lean reference RLT007S4.om_211 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1151292Z Lean reference RLT007S4.om_47 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1214933Z Lean reference RLT007S4.om_53 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1277623Z Lean reference RLT007S4.om_59 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1342037Z Lean reference RLT007S4.om_61 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1403550Z Lean reference RLT007S4.om_67 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1466021Z Lean reference RLT007S4.om_71 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1529592Z Lean reference RLT007S4.om_73 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1588622Z Lean reference RLT007S4.om_79 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1650009Z Lean reference RLT007S4.om_83 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1711743Z Lean reference RLT007S4.om_89 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1771195Z Lean reference RLT007S4.om_97 (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:11.1831714Z Lean reference RLT007S4.table_facts (lean/RLT007S4.lean): checked, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:44:16.1505619Z tests/explain: 52 of 52 fixtures give the required exit code and report line
+check	UNKNOWN STEP	2026-12-08T08:44:16.8110592Z golden txt output reproduced
+check	UNKNOWN STEP	2026-12-08T08:44:17.4670658Z golden json output reproduced
+check	UNKNOWN STEP	2026-12-08T08:44:17.4670927Z 
+check	UNKNOWN STEP	2026-12-08T08:44:17.4671208Z == theorem library and rlt deps, RLT-004c (lib/)
+check	UNKNOWN STEP	2026-12-08T08:50:29.7828939Z entries         159 of 159 current and accepted
+check	UNKNOWN STEP	2026-12-08T08:50:31.1136455Z rlt deps mod30.classification: exit 0; json exit, distinct theorems, cited-file checks, chain: 0 50 49 2
+check	UNKNOWN STEP	2026-12-08T08:50:32.5739392Z identity registry: every line of 7 committed version(s) is kept (159 identities)
+check	UNKNOWN STEP	2026-12-08T08:50:32.5740370Z 
+check	UNKNOWN STEP	2026-12-08T08:50:32.5740595Z == chemical notation (rlt chem; 0 interpreted, 1 uninterpreted)
+check	UNKNOWN STEP	2026-12-08T08:50:32.5797509Z CO₂    exit 0 (want 0)  INTERPRETED — a registered reading of notation; no kernel 
+check	UNKNOWN STEP	2026-12-08T08:50:32.5847823Z O₂     exit 0 (want 0)  INTERPRETED — a registered reading of notation; no kernel 
+check	UNKNOWN STEP	2026-12-08T08:50:32.5900092Z COO      exit 1 (want 1)  UNINTERPRETED — CHEM-MOLFORMULA has no entry for "COO"; no
+check	UNKNOWN STEP	2026-12-08T08:50:32.5952896Z CO2      exit 1 (want 1)  UNINTERPRETED — CHEM-MOLFORMULA has no entry for "CO2"; no
+check	UNKNOWN STEP	2026-12-08T08:50:32.6005694Z O2       exit 1 (want 1)  UNINTERPRETED — CHEM-MOLFORMULA has no entry for "O2"; no 
+check	UNKNOWN STEP	2026-12-08T08:50:32.6006102Z 
+check	UNKNOWN STEP	2026-12-08T08:50:32.6006412Z == records
+check	UNKNOWN STEP	2026-12-08T08:50:33.2229421Z PiπΠ            6 source conventions traced, 2 unresolved items recorded without definition
+check	UNKNOWN STEP	2026-12-08T08:50:33.2230240Z verdict         VALID — records consistent
+check	UNKNOWN STEP	2026-12-08T08:50:33.2230449Z 
+check	UNKNOWN STEP	2026-12-08T08:50:33.2230663Z == definition registry, RLT-DEF-001a (spec/definitions-registry.yaml)
+check	UNKNOWN STEP	2026-12-08T08:50:33.2477508Z registry        sha256 fea82f7d0ebf52a02866c9b0777257fa7a2100862af40e3223f1abfedb4fbc40 (pinned in this binary); format rlt-definitions-registry/1; content iden
+check	UNKNOWN STEP	2026-12-08T08:50:33.2478711Z file            DOUBLE definitions/double.rlt sha256 8dabb459817f7b225419456080a4e81eb675daf9a830dba529192ff50cfbc2f7 (functions, convention NAT-LOGIC, domain N
+check	UNKNOWN STEP	2026-12-08T08:50:33.2479667Z file            QUADRUPLE definitions/quadruple.rlt sha256 7f463b05541ed9643ab98b276bb37de31c2f39054f55502656bd1c20fb703932 (functions, convention NAT-LOGIC, do
+check	UNKNOWN STEP	2026-12-08T08:50:33.2480993Z file            NAT-DEF spec/definitions.rlt sha256 122e37fc627b136023a1a5ffac0344162ed77ae95312248a9f6a76c2b639ecda (nat-def, read-only; equal to PINNED_DEFINI
+check	UNKNOWN STEP	2026-12-08T08:50:33.2482988Z verdict         CONSISTENT — rules I1–I8 hold; authoritative NAT-FUN checks read only these files at these hashes
+check	UNKNOWN STEP	2026-12-08T08:50:33.3050477Z definition identities: registry pin, 3 entries, 3 definitions (content and expansion identities) recomputed independently and equal to rlt's
+check	UNKNOWN STEP	2026-12-08T08:50:33.6124523Z identity cross-check: 5 of 5 mutated canonical texts detected
+check	UNKNOWN STEP	2026-12-08T08:50:33.7837324Z D2 case (a second file declaring id DOUBLE): prove exit 2 (want 2), exploratory prove exit 4 (want 4), check exit 2 (want 2), exploratory check exit 4 (want 4)
+check	UNKNOWN STEP	2026-12-08T08:50:33.7846980Z 
+check	UNKNOWN STEP	2026-12-08T08:50:33.7847292Z == Lean replay (independent, outside the trusted base)
+check	UNKNOWN STEP	2026-12-08T08:50:33.7847567Z 
+check	UNKNOWN STEP	2026-12-08T08:50:33.7848055Z == registered function definitions, RLT-PROVER-002 (definitions/, tests/definitions, research/definition-discovery)
+check	UNKNOWN STEP	2026-12-08T08:50:34.0482344Z tests/definitions/certificates: 7 of 7 ACCEPT as unconditional theorems under ROBINSON-Q, each re-elaborated from its folded statement and the definitions file at its stated SHA-256
+check	UNKNOWN STEP	2026-12-08T08:50:38.2218675Z record          complete — definition-aware grammar over double (definitions/double.rlt sha256 8dabb459817f7b225419456080a4e81eb675daf9a830dba529192ff50cfbc2f7), 1430 of 1430 candidates: 126 proved (4 unfolding, 122 inference), 1304 not found, each once
+check	UNKNOWN STEP	2026-12-08T08:50:38.2220105Z verified        126 accepted, 0 refused or stale
+check	UNKNOWN STEP	2026-12-08T08:50:40.8131017Z   Lean: kernel replay: leanchecker re-checked every constant of the compiled companion with Lean's kernel
+check	UNKNOWN STEP	2026-12-08T08:50:40.8132665Z   Lean: def RLTProverDefinitions.double: elaborated type and value equal the registered definition
+check	UNKNOWN STEP	2026-12-08T08:50:40.8133409Z   Lean: def RLTProverDefinitions.quadruple: elaborated type and value equal the registered definition
+check	UNKNOWN STEP	2026-12-08T08:50:40.8134291Z   Lean: theorem RLTProverDefinitions.F1_holds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8135015Z   Lean: theorem RLTProverDefinitions.F1_unfolds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8135728Z   Lean: theorem RLTProverDefinitions.F2_holds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8136546Z   Lean: theorem RLTProverDefinitions.F2_unfolds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8137357Z   Lean: theorem RLTProverDefinitions.F3_holds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8138099Z   Lean: theorem RLTProverDefinitions.F3_unfolds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8138891Z   Lean: theorem RLTProverDefinitions.F4_holds: elaborated type equals the expected proposition; axioms [Quot.sound, propext]
+check	UNKNOWN STEP	2026-12-08T08:50:40.8140041Z   Lean: theorem RLTProverDefinitions.F4_unfolds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8140932Z   Lean: theorem RLTProverDefinitions.F5_holds: elaborated type equals the expected proposition; axioms [Quot.sound, propext]
+check	UNKNOWN STEP	2026-12-08T08:50:40.8141813Z   Lean: theorem RLTProverDefinitions.F5_unfolds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8142702Z   Lean: theorem RLTProverDefinitions.F6_holds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8143621Z   Lean: theorem RLTProverDefinitions.F6_unfolds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8144665Z   Lean: theorem RLTProverDefinitions.F7_holds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8145640Z   Lean: theorem RLTProverDefinitions.F7_unfolds: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8146741Z   Lean: theorem RLTProverDefinitions.G1_holds: elaborated type equals the expected proposition; axioms [Quot.sound, propext]
+check	UNKNOWN STEP	2026-12-08T08:50:40.8147735Z   Lean: theorem RLTProverDefinitions.G2_holds: elaborated type equals the expected proposition; axioms [Quot.sound, propext]
+check	UNKNOWN STEP	2026-12-08T08:50:40.8148637Z   Lean: theorem RLTProverDefinitions.quadruple_body: elaborated type equals the expected proposition; axioms []
+check	UNKNOWN STEP	2026-12-08T08:50:40.8150016Z   Lean: RLTProverDefinitions.F1_unfolds: Lean's kernel accepts Iff.rfl for the expected proposition (definitional equality, clean environment)
+check	UNKNOWN STEP	2026-12-08T08:50:40.8151507Z   Lean: RLTProverDefinitions.F2_unfolds: Lean's kernel accepts Iff.rfl for the expected proposition (definitional equality, clean environment)
+check	UNKNOWN STEP	2026-12-08T08:50:40.8152919Z   Lean: RLTProverDefinitions.F3_unfolds: Lean's kernel accepts Iff.rfl for the expected proposition (definitional equality, clean environment)
+check	UNKNOWN STEP	2026-12-08T08:50:40.8154148Z   Lean: RLTProverDefinitions.F4_unfolds: Lean's kernel accepts Iff.rfl for the expected proposition (definitional equality, clean environment)
+check	UNKNOWN STEP	2026-12-08T08:50:40.8155296Z   Lean: RLTProverDefinitions.F5_unfolds: Lean's kernel accepts Iff.rfl for the expected proposition (definitional equality, clean environment)
+check	UNKNOWN STEP	2026-12-08T08:50:40.8156418Z   Lean: RLTProverDefinitions.F6_unfolds: Lean's kernel accepts Iff.rfl for the expected proposition (definitional equality, clean environment)
+check	UNKNOWN STEP	2026-12-08T08:50:40.8157548Z   Lean: RLTProverDefinitions.F7_unfolds: Lean's kernel accepts Iff.rfl for the expected proposition (definitional equality, clean environment)
+check	UNKNOWN STEP	2026-12-08T08:50:40.8162096Z lean/ProverDefinitions.lean: PASS for 7 goals: Lean declaration correspondence PASS (17 theorems' and 2 defs' elaborated declarations against the expected module built from RLT's printed statements and the registered definitions; 7 FN_unfolds by Iff.rfl in that module; standard axioms only; every constant of the compiled companion replayed by leanchecker); source layout PASS (additional defence, comments excluded)
+check	UNKNOWN STEP	2026-12-08T08:53:21.2359479Z Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+check	UNKNOWN STEP	2026-12-08T08:53:21.2360368Z 'RLT001.T1_steps' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2360891Z 'RLT001.T5a' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2361229Z 'RLT001.T5c' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2361629Z 'RLT001.T5b_unconditional_false' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2362230Z 'RLTM2Readings.classification_table' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2362777Z 'RLTM2Readings.rule_agrees_with_gcd' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2363297Z 'RLTM2Readings.gcd_table' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2363819Z 'RLTM2Readings.remainders_bounded' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2364365Z 'RLTM2Readings.class_witnesses' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2364982Z 'RLTM2Readings.eight' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2365452Z 'RLTM3bReadings.q1_succ_inj' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2366014Z 'RLTM3bReadings.q2_zero_ne_succ' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2366581Z 'RLTM3bReadings.q3_zero_or_succ' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2367028Z 'RLTM3bReadings.q4' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2367414Z 'RLTM3bReadings.q5' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2367752Z 'RLTM3bReadings.q6' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2368245Z 'RLTM3bReadings.q7' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2368655Z 'RLTM3bReadings.lt_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2369154Z 'RLTM3bReadings.dvd_iff' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2369646Z 'RLTM3bReadings.free235_iff' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2370208Z 'RLTM3cReadings.dvd_unfolds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2370585Z 'RLTM3cReadings.witnesswise_iff_not_dvd' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2370984Z 'RLTM3cReadings.free235_seven_remainders' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2371396Z 'RLTM3cReadings.lemma_m' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2371758Z 'RLTM3cReadings.last_case_closes' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2372151Z 'RLTM3cReadings.two_divides_eight' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2372644Z 'RLTM3dReadings.lt_unfolds' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2373056Z 'RLTM3dReadings.below_thirty' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2373891Z 'RLTM3dReadings.disjuncts_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2374331Z 'RLTM3dReadings.bound_is_sharp' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2374733Z 'RLTM3dReadings.layer_step' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2375159Z 'RLTM3dReadings.closing_layer' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2375732Z 'RLTM3eReadings.classification' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2376248Z 'RLTM3eReadings.free235_iff_coprime' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2376731Z 'RLTM3eReadings.representatives_count' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2377229Z 'RLT005Direct.lt_iff_rlt' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2377688Z 'RLT005Direct.dvd_iff_rlt' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2378184Z 'RLT005Direct.cop_iff_gcd' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2378596Z 'RLT005Direct.mem_partners' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2378944Z 'RLT005Direct.bounded_none' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2379326Z 'RLT005Direct.no_assignment' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2379993Z 'RLT005Direct.divisors_eight' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2380435Z 'RLT005Direct.partners_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2380908Z 'RLT005Direct.matchable_not_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2381450Z 'RLT005Direct.matchable_not_8_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2381936Z 'RLT005Direct.nonvacuous' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2382326Z 'RLT005Readings.mem_divisors' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2382771Z 'RLT005Readings.divisors_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2383240Z 'RLT005Readings.matching_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2383737Z 'RLT005Readings.matchable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2384190Z 'RLT005Readings.M_is_Mgen' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2384587Z 'RLT005Readings.r_iff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2385042Z 'RLT005Readings.coprime_iff_cop' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2385519Z 'RLT005Readings.cover' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2385900Z 'RLT005Readings.explicit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2386334Z 'RLT005Readings.divisors_eight' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2386694Z 'RLT005Readings.tau_eight' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2387056Z 'RLT005Readings.divisors_six' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2387385Z 'RLT005Readings.tau_six' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2387882Z 'RLT005Readings.matchable'_eight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2388555Z 'RLT005Readings.not_matchable_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2389128Z 'RLT005Readings.six_explicit' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2389652Z 'RLT005Readings.matchable_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2390447Z 'RLT005Readings.matchable_one_to_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2391087Z 'RLT005Readings.cop_iff_gcd' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2391545Z 'RLT005Readings.mem_partners' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2391942Z 'RLT005Readings.bounded_none' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2392324Z 'RLT005Readings.no_assignment' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2392806Z 'RLT006Direct.conjFrom_intro' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2393207Z 'RLT006Direct.conjFrom_elim' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2393540Z 'RLT006Direct.conjL_intro' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2393860Z 'RLT006Direct.conjL_elim' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2394402Z 'RLT006Direct.omit_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2394842Z 'RLT006Direct.om_of_residues' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2395403Z 'RLT006Direct.residues_of_om' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2395883Z 'RLT006Direct.table_omits' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2396341Z 'RLT006Direct.om_2' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2396846Z 'RLT006Direct.om_3' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2397371Z 'RLT006Direct.om_5' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2397817Z 'RLT006Direct.om_7' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2398229Z 'RLT006Direct.om_11' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2398711Z 'RLT006Direct.om_13' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2399133Z 'RLT006Direct.om_17' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2399603Z 'RLT006Direct.om_19' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2400332Z 'RLT006Direct.om_23' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2400781Z 'RLT006Direct.om_29' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2401234Z 'RLT006Direct.om_31' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2401715Z 'RLT006Direct.om_37' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2402278Z 'RLT006Direct.om_41' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2402788Z 'RLT006Direct.om_43' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2403360Z 'RLT006Direct.missing_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2404032Z 'RLT006Direct.large_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2404829Z 'RLT006Direct.primes_below_47' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2405519Z 'RLT006Direct.lemma_12_1_of_rlt_statements' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2406246Z 'RLT006Direct.h45_size_and_diameter' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2406921Z 'RLT006Direct.admissible_h45' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2407643Z 'RLT006Direct.lemma_12_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2408235Z 'BGP212.Challenge.h45_card' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2408761Z 'BGP212.Challenge.h45_diameter' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2409224Z 'BGP212.Challenge.h45_omitted_table' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2409615Z 'BGP212.Challenge.h45_omits_below_213' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2410376Z 'BGP212.Challenge.h45_omits_from_213' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2410835Z 'BGP212.Challenge.h45_admissible' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2411303Z 'BGP212.Challenge.lemma_12_1' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2411754Z 'RLT006BGP212.same_tuple' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2412184Z 'RLT006BGP212.same_table' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2412651Z 'RLT006BGP212.omit_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2413100Z 'RLT006BGP212.omits_rlt_form' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2413552Z 'RLT006BGP212.lemma_12_1_bgp212' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2413944Z 'RLT007S1.d_0' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2414765Z 'RLT007S1.d_2' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2415276Z 'RLT007S1.d_12' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2415560Z 'RLT007S1.d_14' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2415851Z 'RLT007S1.d_24' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2416147Z 'RLT007S1.d_26' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2416418Z 'RLT007S1.d_30' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2416722Z 'RLT007S1.d_36' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2416992Z 'RLT007S1.d_44' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2417297Z 'RLT007S1.d_50' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2417563Z 'RLT007S1.d_54' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2418051Z 'RLT007S1.d_56' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2563464Z 'RLT007S1.d_60' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2563791Z 'RLT007S1.d_66' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2564282Z 'RLT007S1.d_72' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2564574Z 'RLT007S1.d_74' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2565044Z 'RLT007S1.d_80' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2565312Z 'RLT007S1.d_84' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2565589Z 'RLT007S1.d_92' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2565878Z 'RLT007S1.d_96' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2566144Z 'RLT007S1.d_102' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2566429Z 'RLT007S1.d_110' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2566720Z 'RLT007S1.d_114' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2567060Z 'RLT007S1.d_116' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2567363Z 'RLT007S1.d_122' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2567652Z 'RLT007S1.d_126' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2567944Z 'RLT007S1.d_134' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2568257Z 'RLT007S1.d_140' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2568544Z 'RLT007S1.d_144' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2568857Z 'RLT007S1.d_150' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2569193Z 'RLT007S1.d_156' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2569508Z 'RLT007S1.d_162' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2570022Z 'RLT007S1.d_164' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2570304Z 'RLT007S1.d_170' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2570608Z 'RLT007S1.d_176' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2570952Z 'RLT007S1.d_180' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2571266Z 'RLT007S1.d_182' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2571537Z 'RLT007S1.d_186' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2571803Z 'RLT007S1.d_192' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2572118Z 'RLT007S1.d_194' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2572377Z 'RLT007S1.d_200' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2572649Z 'RLT007S1.d_204' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2572922Z 'RLT007S1.d_206' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2573180Z 'RLT007S1.d_210' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2573431Z 'RLT007S1.dg_0' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2573690Z 'RLT007S1.dg_1' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2573993Z 'RLT007S1.dg_2' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2574296Z 'RLT007S1.dg_3' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2574584Z 'RLT007S1.bounds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2574909Z 'RLT007S1.obligation_a' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2575301Z 'RLT007S2a.lt_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2575708Z 'RLT007S2a.dv_iff' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2576111Z 'RLT007S2a.pb_iff_std' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2576553Z 'RLT007S2a.pg_iff_std' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2576998Z 'RLT007S2a.pb_dec' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2577605Z 'RLT007S2a.pb_of_dec' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2578054Z 'RLT007S2a.not_pb_small' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2578486Z 'RLT007S2a.not_pb_of' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2578901Z 'RLT007S2a.n_1' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2579281Z 'RLT007S2a.e_1' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2579964Z 'RLT007S2a.listed_1' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2580394Z 'RLT007S2a.o_1' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2580785Z 'RLT007S2a.n_2' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2581147Z 'RLT007S2a.e_2' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2581550Z 'RLT007S2a.listed_2' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2582042Z 'RLT007S2a.o_2' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2582438Z 'RLT007S2a.n_3' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2582794Z 'RLT007S2a.e_3' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2583171Z 'RLT007S2a.listed_3' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2583531Z 'RLT007S2a.o_3' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2583881Z 'RLT007S2a.n_4' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2584247Z 'RLT007S2a.e_4' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2584640Z 'RLT007S2a.listed_4' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2585026Z 'RLT007S2a.o_4' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2585411Z 'RLT007S2a.n_5' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2585791Z 'RLT007S2a.e_5' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2586193Z 'RLT007S2a.listed_5' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2586618Z 'RLT007S2a.o_5' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2587015Z 'RLT007S2a.n_6' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2587366Z 'RLT007S2a.e_6' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2587737Z 'RLT007S2a.listed_6' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2588107Z 'RLT007S2a.o_6' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2588423Z 'RLT007S2a.c' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2588802Z 'RLT007S2Design.iter_std' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2589180Z 'RLT007S2Design.iter_ns' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2589538Z 'RLT007S2Design.iter_succ' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2590212Z 'RLT007S2Design.q1' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2590514Z 'RLT007S2Design.q2' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2590843Z 'RLT007S2Design.q3' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2591088Z 'RLT007S2Design.add_zero' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2591347Z 'RLT007S2Design.add_succ' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2591602Z 'RLT007S2Design.mul_zero' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2591893Z 'RLT007S2Design.mul_succ' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2592244Z 'RLT007S2Design.model_of_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2592610Z 'RLT007S2Design.unbounded_fails_for_7' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2592965Z 'RLT007S2Design.primeB_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2593292Z 'RLT007S2Design.primeG_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2593606Z 'RLT007S2Design.guarded_ns_not_dvd_7' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2593947Z 'RLT007S2Design.lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2594269Z 'RLT007S2Design.dvd_iff' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2594687Z 'RLT007S2Design.primeB_bounded' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2594976Z 'RLT007S2Design.ranges_facts' depends on axioms: [propext]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2595292Z 'RLT007S2Design.classification' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2595605Z 'RLT007S3.lt_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2595882Z 'RLT007S3.h45_eq' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2596145Z 'RLT007S3.key' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2596406Z 'RLT007S3.tail' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2596684Z 'RLT007S3.one_mod_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2596957Z 'RLT007S3.small' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2597213Z 'RLT007S3.tail_mod' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2597508Z 'RLT007S3.bound_210_fails' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2597915Z 'RLT007S3.bound_211_holds' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2598228Z 'RLT007S3.int_class_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2598515Z 'RLT007S4.omit_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2598775Z 'RLT007S4.table_facts' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2599058Z 'RLT007S4.below_213_covered' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2599367Z 'RLT007S4.element' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2599644Z 'RLT007S4.om_47' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2600092Z 'RLT007S4.om_53' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2600357Z 'RLT007S4.om_59' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2600631Z 'RLT007S4.om_61' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2600890Z 'RLT007S4.om_67' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2601149Z 'RLT007S4.om_71' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2601410Z 'RLT007S4.om_73' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2601672Z 'RLT007S4.om_79' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2601926Z 'RLT007S4.om_83' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2602178Z 'RLT007S4.om_89' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2602436Z 'RLT007S4.om_97' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2602696Z 'RLT007S4.om_101' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2602959Z 'RLT007S4.om_103' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2603220Z 'RLT007S4.om_107' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2603490Z 'RLT007S4.om_109' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2603764Z 'RLT007S4.om_113' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2604028Z 'RLT007S4.om_127' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2604331Z 'RLT007S4.om_131' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2604591Z 'RLT007S4.om_137' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2604950Z 'RLT007S4.om_139' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2605199Z 'RLT007S4.om_149' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2605444Z 'RLT007S4.om_151' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2605695Z 'RLT007S4.om_157' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2605949Z 'RLT007S4.om_163' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2606197Z 'RLT007S4.om_167' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2606445Z 'RLT007S4.om_173' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2606690Z 'RLT007S4.om_179' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2606956Z 'RLT007S4.om_181' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2607214Z 'RLT007S4.om_191' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2607459Z 'RLT007S4.om_193' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2607767Z 'RLT007S4.om_197' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2608020Z 'RLT007S4.om_199' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2608265Z 'RLT007S4.om_211' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2608503Z 'RLT007D.range_1' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2608729Z 'RLT007D.range_2' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2608945Z 'RLT007D.range_3' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2609155Z 'RLT007D.range_4' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2609369Z 'RLT007D.range_5' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2609587Z 'RLT007D.range_6' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2609958Z 'RLT007D.adm_tail' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2610198Z 'RLT007D.adm_all' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2610530Z 'RLT007D.rlt_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2610830Z 'RLT007D.rlt_dvd_iff' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2611085Z 'RLT007D.om_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2611348Z 'RLT007D.prime_iff' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2611607Z 'RLT007D.distinct_iff' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2611897Z 'RLT007D.bounds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2612246Z 'RLT007D.lemma_12_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2612583Z 'RLT007D.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2612940Z 'RLT007D.lemma_12_1_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2613290Z 'RLTProverDefinitions.quadruple_body' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2613615Z 'RLTProverDefinitions.F1_unfolds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2613918Z 'RLTProverDefinitions.F1_holds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2614220Z 'RLTProverDefinitions.F2_unfolds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2614513Z 'RLTProverDefinitions.F2_holds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2614810Z 'RLTProverDefinitions.F3_unfolds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2615166Z 'RLTProverDefinitions.F3_holds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2615480Z 'RLTProverDefinitions.F4_unfolds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2615807Z 'RLTProverDefinitions.F4_holds' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2616140Z 'RLTProverDefinitions.F5_unfolds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2616457Z 'RLTProverDefinitions.F5_holds' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2616775Z 'RLTProverDefinitions.F6_unfolds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2617082Z 'RLTProverDefinitions.F6_holds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2617395Z 'RLTProverDefinitions.F7_unfolds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2617703Z 'RLTProverDefinitions.F7_holds' does not depend on any axioms
+check	UNKNOWN STEP	2026-12-08T08:53:21.2618020Z 'RLTProverDefinitions.G1_holds' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2618353Z 'RLTProverDefinitions.G2_holds' depends on axioms: [propext, Quot.sound]
+check	UNKNOWN STEP	2026-12-08T08:53:21.2618630Z ok
+check	UNKNOWN STEP	2026-12-08T08:53:21.2618803Z M2Readings.lean: 6 statements, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:53:21.2619567Z ProverDefinitions.lean: 17 statements, standard axioms only (Lean-checked unfolding and truth in ℕ, not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:53:24.0619248Z ProverDefinitions.lean D5 attack (correct F3_unfolds in a comment, 3 + 1 = 4 compiled): Lean accepts it, the comparison script refuses it
+check	UNKNOWN STEP	2026-12-08T08:53:29.4739505Z ProverDefinitions.lean D6 attack («/-» … «-/» escaped identifiers, 3 + 1 = 4 compiled): Lean accepts it; the Lean declaration layer refuses it from F3_unfolds' elaborated type, and the full checker refuses it
+check	UNKNOWN STEP	2026-12-08T08:53:31.8127207Z ProverDefinitions.lean H1 attack (F3_holds := True.intro added under debug.skipKernelTC): Lean compiles it; the kernel replay (leanchecker) refuses it
+check	UNKNOWN STEP	2026-12-08T08:54:16.5166116Z ProverDefinitions.lean: leanchecker --fresh replays every constant (core Lean's included) through Lean's kernel
+check	UNKNOWN STEP	2026-12-08T08:54:16.5256102Z M3bReadings.lean: 10 statements, standard axioms only (tier 2; Lean-checked correspondence, not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:16.7533027Z M3bGenerated.lean: 15 statements, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:54:16.7605279Z M3cReadings.lean: 6 statements, standard axioms only (tier 2; Lean-checked correspondence, not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:16.7674384Z M3dReadings.lean: 6 statements, standard axioms only (tier 2; Lean-checked correspondence, not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:16.7744048Z M3eReadings.lean: 3 statements, standard axioms only (tier 2; Lean-checked correspondence, not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:16.7995243Z RLT005Direct.lean: 11 statements, standard axioms only (RLT-005 Lean comparison; not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:16.8418388Z RLT005Readings.lean: 22 statements, standard axioms only (RLT-005 Lean comparison; not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:16.8502635Z RLT007S1.lean: 50 statements, each printed, standard axioms only (RLT-007b stage 1 Lean comparison; not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:16.9504164Z RLT007S2a.lean: 33 statements, each printed by name, standard axioms only (RLT-007b stage 2a Lean comparison; not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:17.0153224Z RLT007S2Design.lean: 20 statements, each printed by name, standard axioms only (RLT-007b stage 2a Lean comparison; not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:17.0521008Z RLT007S3.lean: 10 statements, each printed by name, standard axioms only (RLT-007b stage 3 Lean comparison; not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:17.1628324Z RLT007S4.lean: 37 statements, each printed by name, standard axioms only (RLT-007b stage 4 Lean comparison; not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:17.2198896Z RLT007D.lean: 17 statements, each printed by name, standard axioms only (RLT-007d Lean comparison; not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:17.2288300Z RLT006Direct.lean: 29 statements, each printed, standard axioms only (RLT-006 Lean comparison; not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:17.2373067Z RLT006BGP212.lean: 12 statements, each printed, standard axioms only (RLT-006 Lean comparison; not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:17.2481406Z RLT006BGP212.lean: rltH45 and rltTable equal the generated transcription literals
+check	UNKNOWN STEP	2026-12-08T08:54:17.3327821Z RLT006BGP212.lean: vendored blocks byte-identical to lean-bgp212 @ 7898eb4 (BGP212/Basic.lean 25-47, Solution/Lemma12_1.lean 20-64)
+check	UNKNOWN STEP	2026-12-08T08:54:17.3371964Z RLT005 shared definitions: byte-identical in both files
+check	UNKNOWN STEP	2026-12-08T08:54:17.7646287Z M3eGenerated.lean: 54 statements, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:54:18.1916280Z M3dGenerated.lean: 5 statements, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:54:18.3984295Z M3cGenerated.lean: 9 statements, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:54:18.6196687Z M3aGenerated.lean: 17 statements, standard axioms only
+check	UNKNOWN STEP	2026-12-08T08:54:18.9210186Z M3dGenerated.lean is current (5 statements; Lean-checked over ℕ, outside the trusted base)
+check	UNKNOWN STEP	2026-12-08T08:54:21.4972535Z M3eGenerated.lean is current (54 statements; Lean-checked over ℕ, outside the trusted base)
+check	UNKNOWN STEP	2026-12-08T08:54:21.6107027Z M3cGenerated.lean is current (9 statements; Lean-checked over ℕ, outside the trusted base)
+check	UNKNOWN STEP	2026-12-08T08:54:21.7211670Z M3bGenerated.lean is current (15 statements; Lean-checked over ℕ, outside the trusted base)
+check	UNKNOWN STEP	2026-12-08T08:54:21.7591057Z M3aGenerated.lean is current (17 statements; Lean-checked over ℕ, outside the trusted base)
+check	UNKNOWN STEP	2026-12-08T08:54:22.0779651Z M2Generated.lean is current (111 statements; tier 1). M2Readings.lean compiled (tier 2; Lean-checked, not RLT theorems)
+check	UNKNOWN STEP	2026-12-08T08:54:22.1122852Z Generated.lean is current
+check	UNKNOWN STEP	2026-12-08T08:54:22.1124890Z 
+check	UNKNOWN STEP	2026-12-08T08:54:22.1125288Z == source excerpts
+check	UNKNOWN STEP	2026-12-08T08:54:22.1800863Z sources/commit-pins.tsv: 2 abbreviated registry commit(s) resolved to full SHAs; 10 pinned commit(s) in 10 repositories, no branch named
+check	UNKNOWN STEP	2026-12-08T08:54:22.1812893Z scripts/fetch-sources.py fetches lean-bgp212 at 7898eb4, the commit the vendored blocks are compared with
+check	UNKNOWN STEP	2026-12-08T08:54:22.4933623Z 0 problem(s)
+check	UNKNOWN STEP	2026-12-08T08:54:22.5857520Z archived source refused: archive bytes changed
+check	UNKNOWN STEP	2026-12-08T08:54:22.6724947Z archived source refused: pin changed
+check	UNKNOWN STEP	2026-12-08T08:54:22.7601318Z archived source refused: member changed to another file
+check	UNKNOWN STEP	2026-12-08T08:54:22.8469042Z archived source refused: member absent
+check	UNKNOWN STEP	2026-12-08T08:54:22.9222726Z archived source refused: member with a .. component
+check	UNKNOWN STEP	2026-12-08T08:54:23.0137336Z archived source refused: excerpt from a LaTeX comment
+check	UNKNOWN STEP	2026-12-08T08:54:23.1036964Z archived source refused: excerpt starting inside a word
+check	UNKNOWN STEP	2026-12-08T08:54:23.1934286Z archived source refused: excerpt changed
+check	UNKNOWN STEP	2026-12-08T08:54:23.3028400Z transcribed source refused: PDF bytes changed
+check	UNKNOWN STEP	2026-12-08T08:54:23.3945479Z transcribed source refused: registry pin changed
+check	UNKNOWN STEP	2026-12-08T08:54:23.5271852Z transcribed source refused: page extraction hash changed
+check	UNKNOWN STEP	2026-12-08T08:54:23.6596861Z transcribed source refused: extracted text altered
+check	UNKNOWN STEP	2026-12-08T08:54:23.7907085Z transcribed source refused: transcribed numbers altered
+check	UNKNOWN STEP	2026-12-08T08:54:23.9233617Z transcribed source refused: omitted class altered
+check	UNKNOWN STEP	2026-12-08T08:54:24.0132159Z transcribed source refused: reviewer removed
+check	UNKNOWN STEP	2026-12-08T08:54:24.1212900Z transcribed source refused: tool version changed
+check	UNKNOWN STEP	2026-12-08T08:54:24.2008245Z transcribed source refused: pdftotext absent
+check	UNKNOWN STEP	2026-12-08T08:54:24.3353193Z transcribed source refused: excerpt not a reviewed item
+check	UNKNOWN STEP	2026-12-08T08:54:24.3365123Z 
+check	UNKNOWN STEP	2026-12-08T08:54:24.3365363Z RESULT   FAILURES above
+check	UNKNOWN STEP	2026-12-08T08:54:24.3410441Z ##[error]Process completed with exit code 1.
+check	UNKNOWN STEP	2026-12-08T08:54:24.3468732Z ##[group]Run actions/upload-artifact@v4
+check	UNKNOWN STEP	2026-12-08T08:54:24.3468947Z with:
+check	UNKNOWN STEP	2026-12-08T08:54:24.3469109Z   name: verification
+check	UNKNOWN STEP	2026-12-08T08:54:24.3469282Z   path: verification/RLT-001-results.txt
+check	UNKNOWN STEP	2026-12-08T08:54:24.3469485Z   if-no-files-found: warn
+check	UNKNOWN STEP	2026-12-08T08:54:24.3469672Z   compression-level: 6
+check	UNKNOWN STEP	2026-12-08T08:54:24.3470065Z   overwrite: false
+check	UNKNOWN STEP	2026-12-08T08:54:24.3470237Z   include-hidden-files: false
+check	UNKNOWN STEP	2026-12-08T08:54:24.3470424Z ##[endgroup]
+check	UNKNOWN STEP	2026-12-08T08:54:24.4702688Z (node:32289) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+check	UNKNOWN STEP	2026-12-08T08:54:24.4703336Z (Use `node --trace-deprecation ...` to show where the warning was created)
+check	UNKNOWN STEP	2026-12-08T08:54:24.4736827Z With the provided path, there will be 1 file uploaded
+check	UNKNOWN STEP	2026-12-08T08:54:24.4740651Z Artifact name is valid!
+check	UNKNOWN STEP	2026-12-08T08:54:24.4753340Z Root directory input is valid!
+check	UNKNOWN STEP	2026-12-08T08:54:25.0230361Z Beginning upload of artifact content to blob storage
+check	UNKNOWN STEP	2026-12-08T08:54:25.0417649Z (node:32289) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+check	UNKNOWN STEP	2026-12-08T08:54:25.4282523Z Uploaded bytes 10456
+check	UNKNOWN STEP	2026-12-08T08:54:25.5316872Z Finished uploading artifact content to blob storage!
+check	UNKNOWN STEP	2026-12-08T08:54:25.5317471Z SHA256 digest of uploaded artifact zip is aa5fd7dc3491cb2582de67438460763410fe95b580ed651da31c392f723b2263
+check	UNKNOWN STEP	2026-12-08T08:54:25.5317956Z Finalizing artifact upload
+check	UNKNOWN STEP	2026-12-08T08:54:25.9567615Z Artifact verification.zip successfully finalized. Artifact ID 16151401334
+check	UNKNOWN STEP	2026-12-08T08:54:25.9568209Z Artifact verification has been successfully uploaded! Final size is 10456 bytes. Artifact ID is 16151401334
+check	UNKNOWN STEP	2026-12-08T08:54:25.9572674Z Artifact download URL: https://github.com/thinkthoughts/rlt/actions/runs/48018718832/artifacts/16151401334
+check	UNKNOWN STEP	2026-12-08T08:54:25.9739995Z Post job cleanup.
+check	UNKNOWN STEP	2026-12-08T08:54:26.0409305Z [command]/usr/bin/git version
+check	UNKNOWN STEP	2026-12-08T08:54:26.0432007Z git version 2.56.1
+check	UNKNOWN STEP	2026-12-08T08:54:26.0463913Z Temporarily overriding HOME='/home/runner/work/_temp/433526b7-1377-4aea-993b-15080bd7ddc4' before making global git config changes
+check	UNKNOWN STEP	2026-12-08T08:54:26.0464902Z Adding repository directory to the temporary git global config as a safe directory
+check	UNKNOWN STEP	2026-12-08T08:54:26.0466727Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rlt/rlt
+check	UNKNOWN STEP	2026-12-08T08:54:26.0498776Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+check	UNKNOWN STEP	2026-12-08T08:54:26.0524093Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+check	UNKNOWN STEP	2026-12-08T08:54:26.0697430Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+check	UNKNOWN STEP	2026-12-08T08:54:26.0710720Z http.https://github.com/.extraheader
+check	UNKNOWN STEP	2026-12-08T08:54:26.0717174Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+check	UNKNOWN STEP	2026-12-08T08:54:26.0740043Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+check	UNKNOWN STEP	2026-12-08T08:54:26.0916004Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+check	UNKNOWN STEP	2026-12-08T08:54:26.0948316Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+check	UNKNOWN STEP	2026-12-08T08:54:26.1211329Z Cleaning up orphan processes
+check	UNKNOWN STEP	2026-12-08T08:54:26.1476828Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
