@@ -42,6 +42,7 @@ target/release/rlt check tests/m3d/accept/DA01_below_thirty.rlt  # RLT-003 M3d: 
 target/release/rlt prove tests/prover/goals/P3_congruence.goal  # bounded proof search: a statement in, a kernel-replayed certificate out (docs/PROVER.md)
 target/release/rlt discover target/discovery                  # theorem discovery: stores only kernel-verified theorems
 target/release/rlt discover --verify research/prover-discovery  # re-check the committed discovery record
+target/release/rlt audit examples/audit/double-two.json         # RLT-AGENT-001: rlt-claim/1 in, typed rlt-audit/1 JSON out (docs/RLT-AGENT-001.md)
 scripts/verify.sh SOURCE_CLONES_DIR                           # fmt, clippy, tests, proofs, records, Lean, excerpts; exit 0 only if all hold
 ```
 

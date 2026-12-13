@@ -1,0 +1,16 @@
+{
+  "format": "rlt-claim/1",
+  "id": "EXAMPLE-DOUBLE-TWO",
+  "note": "A registered NAT-FUN statement with a supplied certificate; the audit also searches for its own proof and replays both.",
+  "statement": {
+    "written": "double(2) = 4",
+    "convention": "NAT-FUN",
+    "mode": "unconditional",
+    "definitions": {"path": "definitions/double.rlt", "sha256": "8dabb459817f7b225419456080a4e81eb675daf9a830dba529192ff50cfbc2f7"}
+  },
+  "axiom_set": {"id": "ROBINSON-Q", "sha256": "4ad55192222576e3901abc4ee7ea5a6760b64ff212e8c55796ab9847e423b00c"},
+  "certificate": {"path": "tests/definitions/certificates/F3_double_two.rlt", "sha256": "e307f5ad8d036732f12947b63850d943eff7bbd0aaa184b08c319a906fc77d43"},
+  "discovery": {"bounds": {"depth": 4}},
+  "evidence": {"physical": {"applicability": "not-applicable", "reason": "arithmetic"}},
+  "submitted_by": {"kind": "person", "name": "example"}
+}
