@@ -20,7 +20,13 @@ fn scratch(name: &str, body: &str) -> String {
     let rel = format!("target/def001a-h1/{name}");
     let full = root().join(&rel);
     std::fs::create_dir_all(full.parent().unwrap()).unwrap();
-    std::fs::write(&full, body).unwrap();
+    // Tests in this file run in parallel and rewrite the same fixtures:
+    // write a private temporary file and rename it into place, so a reader
+    // never sees a truncated fixture (previously an intermittent MALFORMED).
+    let tmp = full
+        .with_extension(format!("tmp-{:?}", std::thread::current().id()).replace(['(', ')'], ""));
+    std::fs::write(&tmp, body).unwrap();
+    std::fs::rename(&tmp, &full).unwrap();
     rel
 }
 
