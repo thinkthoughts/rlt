@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thinkthoughts/rlt/schemas/rlt-audit-1.schema.json",
+  "title": "rlt-audit/1",
+  "description": "The response of `rlt audit`. Keys are sorted; result_sha256 is the SHA-256 of the canonical compact serialization (sorted keys, no insignificant whitespace, UTF-8) of the document without `result_sha256` and `environment`.",
+  "type": "object",
+  "required": ["format", "status", "exit", "claim", "rlt", "result_sha256", "environment"],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "obligation": {"type": "object", "required": ["kind", "detail"], "properties": {"kind": {"type": "string"}, "detail": {"type": "string"}}}
+  },
+  "properties": {
+    "format": {"const": "rlt-audit/1"},
+    "status": {"enum": ["VERIFIED", "NOT_VERIFIED", "STATEMENT_MISMATCH", "IDENTITY_MISMATCH", "INVALID_REQUEST", "EXECUTION_ERROR"]},
+    "exit": {"enum": [0, 1, 2, 3]},
+    "result_sha256": {"$ref": "#/$defs/sha256"},
+    "environment": {"type": "object", "description": "Host and build details; excluded from result_sha256."},
+    "claim": {"type": "object", "required": ["id", "sha256", "statement_sha256"],
+      "properties": {"sha256": {"description": "SHA-256 of the canonical serialization of the parsed request, or of the raw bytes when the request does not parse."},
+                     "statement_sha256": {"description": "SHA-256 of the canonical {statement, axiom_set} pair; the statement identity."}}},
+    "rlt": {"type": "object", "required": ["package_version", "interface_version", "axiom_sets"]},
+    "errors": {"type": "array", "items": {"type": "string"}},
+    "identity": {"type": "object", "properties": {
+      "status": {"enum": ["CURRENT", "MISMATCH"]},
+      "mismatches": {"type": "array", "items": {"type": "object", "required": ["what", "claimed"]}}}},
+    "kernel": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["status", "certificate"], "properties": {
+      "status": {"enum": ["ACCEPT", "REJECT", "MALFORMED", "EXPLORATORY", "UNKNOWN"]},
+      "certificate": {"type": "object", "properties": {"origin": {"enum": ["supplied-path", "supplied-inline", "discovered"]}}},
+      "assumptions": {"oneOf": [{"type": "null"}, {"type": "array", "items": {"type": "object", "required": ["name", "formula"]}}]},
+      "definitions": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["file", "sha256", "used", "registered", "authority"]}]}
+    }}]},
+    "discovery": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["NOT_REQUESTED", "PROVED", "NOT_FOUND_WITHIN_BOUNDS", "ERROR"]}}},
+    "replay": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["NOT_RUN", "REPRODUCED", "DIVERGED", "FAILED"]}}},
+    "evidence": {"type": "object", "required": ["mathematical", "computational", "physical"], "properties": {
+      "mathematical": {"type": "object", "properties": {"status": {"enum": ["ESTABLISHED", "ESTABLISHED_UNDER_ASSUMPTIONS", "NOT_ESTABLISHED"]}}},
+      "computational": {"type": "array", "items": {"type": "object", "properties": {"status": {"enum": ["IDENTITY_VERIFIED", "IDENTITY_MISMATCH"]}}}},
+      "physical": {"type": "object", "properties": {"status": {"enum": ["NOT_ASSESSED", "NOT_APPLICABLE", "UNESTABLISHED"]}}}
+    }},
+    "source": {"oneOf": [{"type": "null"}, {"type": "object", "properties": {"upstream": {"const": "NOT_RUN"}}}]},
+    "semantic": {"type": "object", "properties": {"recorded_status": {"const": "none"}}},
+    "lean": {"type": "object", "properties": {"status": {"enum": ["NOT_REQUESTED", "NOT_RUN"]}}},
+    "obligations": {"type": "array", "items": {"$ref": "#/$defs/obligation"}},
+    "limits": {"type": "object"}
+  }
+}

@@ -26,6 +26,11 @@ usage:
                                          (exit 0 current+accept, 1 reject, 2 invalid/malformed, 3 stale)
   rlt deps ID|FILE [--format text|json]  a theorem's dependency graph and library entry (same exits)
   rlt deps --verify-lib [--format text|json]  every lib/ entry against its checked proof
+  rlt audit CLAIM.json|- [--out FILE]   RLT-AGENT-001: one rlt-claim/1 request -> one rlt-audit/1 JSON
+                                         response (exit 0 VERIFIED, 1 NOT_VERIFIED or STATEMENT_MISMATCH,
+                                         2 INVALID_REQUEST or EXECUTION_ERROR, 3 IDENTITY_MISMATCH)
+  rlt audit --verify-result FILE         recompute an rlt-audit/1 result_sha256 (exit 0 match, 1 not)
+  rlt audit --schema claim|audit         print the versioned JSON Schema
   rlt compose BUNDLE                     layered composition of kernel-checked theorems (RLT-007d;
                                          exit 0 composed, 1 refused, 2 malformed or missing, 3 stale)
 options:
@@ -246,6 +251,65 @@ fn run() -> i32 {
             let r = chem_report(&root, &args[1], &args[2]);
             print!("{}", r.text);
             r.code
+        }
+        Some("audit") if args.len() == 3 && args[1] == "--schema" => match args[2].as_str() {
+            "claim" => {
+                print!("{}", rlt_cli::audit::CLAIM_SCHEMA);
+                0
+            }
+            "audit" => {
+                print!("{}", rlt_cli::audit::AUDIT_SCHEMA);
+                0
+            }
+            _ => {
+                eprintln!("{USAGE}");
+                MALFORMED
+            }
+        },
+        Some("audit") if args.len() == 3 && args[1] == "--verify-result" => {
+            match std::fs::read(&args[2])
+                .map_err(|e| format!("{}: {}", args[2], e.kind()))
+                .and_then(|b| rlt_cli::audit::verify_result(&b))
+            {
+                Ok(d) => {
+                    println!("result_sha256 {d} verified");
+                    0
+                }
+                Err(e) => {
+                    eprintln!("rlt audit: {e}");
+                    1
+                }
+            }
+        }
+        Some("audit") if args.len() == 2 || (args.len() == 4 && args[2] == "--out") => {
+            let bytes = if args[1] == "-" {
+                let mut b = Vec::new();
+                use std::io::Read as _;
+                match std::io::stdin()
+                    .take(rlt_cli::audit::MAX_CLAIM_BYTES as u64 + 1)
+                    .read_to_end(&mut b)
+                {
+                    Ok(_) => b,
+                    Err(e) => {
+                        eprintln!("rlt audit: stdin: {}", e.kind());
+                        return MALFORMED;
+                    }
+                }
+            } else {
+                match std::fs::read(&args[1]) {
+                    Ok(b) => b,
+                    Err(e) => {
+                        eprintln!("rlt audit: {}: {}", args[1], e.kind());
+                        return MALFORMED;
+                    }
+                }
+            };
+            let a = rlt_cli::audit::audit_bytes(&root, &bytes);
+            if let Err(e) = rlt_cli::audit::emit(&root, &a, args.get(3).map(String::as_str)) {
+                eprintln!("rlt audit: {e}");
+                return MALFORMED;
+            }
+            a.exit
         }
         Some("explain") if args.len() == 2 || (args.len() == 4 && args[2] == "--format") => {
             let x = rlt_cli::explain::explain(&root, &args[1]);

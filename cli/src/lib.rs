@@ -2,6 +2,7 @@
 //! Every report is a deterministic string so tests can compare it with a
 //! golden file.
 
+pub mod audit;
 pub mod compose;
 pub mod defreg;
 pub mod deps;
@@ -11,6 +12,7 @@ pub mod explain;
 pub mod gen;
 pub mod prove;
 pub mod residues;
+pub mod strictjson;
 use rlt_kernel::{check, Axiom, Formula, Mode, Theorem, Verdict};
 use rlt_syntax::elab::{elaborate_formula, elaborate_term, Convention};
 use rlt_syntax::proof::{parse_axiom_file, ProofFile};

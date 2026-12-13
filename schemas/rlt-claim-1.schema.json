@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thinkthoughts/rlt/schemas/rlt-claim-1.schema.json",
+  "title": "rlt-claim/1",
+  "description": "One machine-readable claim submitted to `rlt audit`. Untrusted data: RLT reads it strictly (no duplicate keys, integers only, no unknown keys) and decides nothing from it except what to check.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "id", "statement", "axiom_set"],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "relpath": {"type": "string", "minLength": 1, "not": {"pattern": "(^/|\\\\|(^|/)\\.\\.?(/|$)|//)"}},
+    "text": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "rlttext": {"type": "string", "minLength": 1, "maxLength": 4096, "not": {"pattern": "[\"\\\\]"}},
+    "fileref": {
+      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
+      "properties": {"path": {"$ref": "#/$defs/relpath"}, "sha256": {"$ref": "#/$defs/sha256"}}
+    }
+  },
+  "properties": {
+    "format": {"const": "rlt-claim/1"},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "note": {"$ref": "#/$defs/text"},
+    "statement": {
+      "description": "The statement claimed. Bound field by field to the header of any certificate checked for it.",
+      "type": "object", "additionalProperties": false,
+      "required": ["written", "convention", "mode"],
+      "properties": {
+        "written": {"$ref": "#/$defs/rlttext"},
+        "convention": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"},
+        "definitions": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/fileref"}]},
+        "mode": {"enum": ["unconditional", "conditional"]},
+        "assumptions": {
+          "type": "array", "maxItems": 64,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["name", "written"],
+            "properties": {"name": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"}, "written": {"$ref": "#/$defs/rlttext"}}
+          }
+        }
+      }
+    },
+    "axiom_set": {
+      "type": "object", "additionalProperties": false, "required": ["id", "sha256"],
+      "properties": {"id": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "certificate": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/fileref"},
+        {"type": "object", "additionalProperties": false, "required": ["inline", "sha256"],
+         "properties": {"inline": {"type": "string", "maxLength": 1048576}, "sha256": {"$ref": "#/$defs/sha256"}}}
+      ]
+    },
+    "discovery": {
+      "description": "Request bounded proof search. Bounds are capped by the prover's ceilings.",
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "additionalProperties": false, "properties": {
+          "bounds": {"type": "object", "additionalProperties": false, "properties": {
+            "depth": {"type": "integer", "minimum": 0, "maximum": 12},
+            "rounds": {"type": "integer", "minimum": 0, "maximum": 1000},
+            "nodes": {"type": "integer", "minimum": 0, "maximum": 200000},
+            "witnesses": {"type": "integer", "minimum": 0, "maximum": 1000},
+            "budget": {"type": "integer", "minimum": 0, "maximum": 10000000}
+          }}
+        }}
+      ]
+    },
+    "source": {
+      "oneOf": [{"type": "null"}, {
+        "type": "object", "additionalProperties": false, "required": ["registry", "commit"],
+        "properties": {"registry": {"$ref": "#/$defs/text"}, "commit": {"$ref": "#/$defs/text"},
+                       "excerpts": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/text"}}}
+      }]
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "computational": {"type": "array", "maxItems": 256, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "description", "artifact"],
+          "properties": {"id": {"$ref": "#/$defs/text"}, "description": {"$ref": "#/$defs/text"}, "artifact": {"$ref": "#/$defs/fileref"}}
+        }},
+        "physical": {
+          "type": "object", "additionalProperties": false, "required": ["applicability"],
+          "properties": {"applicability": {"enum": ["not-applicable", "claimed"]}, "reason": {"$ref": "#/$defs/text"},
+                         "claims": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/text"}}}
+        }
+      }
+    },
+    "semantic": {
+      "oneOf": [{"type": "null"}, {
+        "type": "object", "additionalProperties": false, "required": ["proposed_status"],
+        "properties": {"proposed_status": {"$ref": "#/$defs/text"},
+                       "matches": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+                       "differs": {"type": "array", "items": {"$ref": "#/$defs/text"}}}
+      }]
+    },
+    "lean": {"type": "array", "maxItems": 256, "items": {
+      "type": "object", "additionalProperties": false, "required": ["file", "theorem"],
+      "properties": {"file": {"$ref": "#/$defs/relpath"}, "theorem": {"$ref": "#/$defs/text"}}
+    }},
+    "submitted_by": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"kind": {"$ref": "#/$defs/text"}, "name": {"$ref": "#/$defs/text"}, "note": {"$ref": "#/$defs/text"}}
+    }
+  }
+}
