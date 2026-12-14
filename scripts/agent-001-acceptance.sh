@@ -29,7 +29,12 @@ cargo test --release --locked -q
 
 say "F08 AG-F02 post-fix regression (historical reproduction preserved separately)"
 EV=$(mktemp -d)/ag-f02
-python3 research/agent-000f/regression.py "$EV" | tail -n 1
+if python3 research/agent-000f/regression.py "$EV" > "${EV}.log" 2>&1; then
+  tail -n 1 "${EV}.log"
+else
+  cat "${EV}.log" >&2
+  fail "AG-F02 regression failed"
+fi
 
 say "F07 library identities"
 target/release/rlt deps --verify-lib > /dev/null || fail "deps --verify-lib failed"
