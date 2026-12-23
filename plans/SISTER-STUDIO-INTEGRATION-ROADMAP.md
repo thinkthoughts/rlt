@@ -97,6 +97,7 @@ Controls to register before writing code:
 ### Phase 4 · Several records, and quantum.sister.now
 
 - **Deliver:** an index of accepted records, with replaced and withdrawn records still listed; then the same card format for one quantum record, with conventions, proofs, executions and physical observations apart.
+- **Update 2026-12-23:** the first quantum record is planned in the [quantum roadmap](QUANTUM-WORKSPACE-ROADMAP.md) as step Q1. It is static, so it can come before phases 2 and 3. It uses lanes with no overall result; phase 3 should export the same lanes.
 - **Depends on:** phase 1 in use, an inventory of the quantum repository, and RV-DEV-013 assessed for records that pair a proof with an execution.
 - *Gate:* the index is regenerated from pinned commits, and every status matches its source.
 
