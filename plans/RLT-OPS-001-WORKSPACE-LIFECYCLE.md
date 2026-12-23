@@ -8,6 +8,14 @@ Registered 2026-12-23 at Dan's request. **Priority P0. APPROVED by Dan on 2026-1
 2. The long-term reserve is 20 GB, and archived evidence stays on the server for 30 days. Transitional budgets below the reserve are allowed when explicitly approved, while storage is being reclaimed.
 3. Archival, restore tests and backend protection come before automated cleanup.
 
+**Second decision (Dan, 2026-12-23):**
+
+4. Budgets TB-01 to TB-04 are approved, each for one run, through 2027-01-31, with at least 10 GB kept free.
+5. LeanQEC 001B stays blocked until at least 25 GB is available **and** a separate budget is approved.
+6. The object lock is GOVERNANCE for one year. The server's credentials must not be able to bypass it.
+7. The storage that backend protection adds is measured before anything is copied. Original backends stay until their replacements are independently verified.
+8. Automated deletion remains unauthorized.
+
 **Storage today, reported by Dan:** 7.2 GB of regenerable Mathlib artifacts reclaimed, evidence integrity verified, 17 GB available. We have not seen the commands or the check output.
 
 ## The problem

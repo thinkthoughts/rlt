@@ -1,7 +1,7 @@
 {
  "initiative": "RLT-OPS-001",
  "registered": "2026-12-23",
- "status": "25 registered 2026-12-23 at a3078a1; 15 added the same day with Dan's conditions, before any of these tools was written",
+ "status": "25 registered 2026-12-23 at a3078a1; 15 added the same day with Dan's conditions, before any of these tools was written; 9 added 2026-12-23 with Dan's second decision, before the tools were changed",
  "controls": [
   {
    "id": "P1",
@@ -217,6 +217,60 @@
    "case": "Two heavy jobs at once",
    "required": "the second is BLOCKED",
    "added": "amendment 1"
+  },
+  {
+   "id": "P10",
+   "case": "LeanQEC 001B with 24.9 GB free, or with more space and no separate budget",
+   "required": "BLOCKED in both cases, even with the full reserve free",
+   "added": "amendment 2"
+  },
+  {
+   "id": "P11",
+   "case": "A budget with a floor below 10 GB",
+   "required": "BLOCKED",
+   "added": "amendment 2"
+  },
+  {
+   "id": "A13",
+   "case": "A store.json with another mode than GOVERNANCE or a lock shorter than 365 days",
+   "required": "refused",
+   "added": "amendment 2"
+  },
+  {
+   "id": "A14",
+   "case": "Sending to a store and key that check-store has not passed, or not since the settings or key changed",
+   "required": "refused; nothing uploaded",
+   "added": "amendment 2"
+  },
+  {
+   "id": "A15",
+   "case": "A server key that may bypass retention",
+   "required": "check-store fails, so nothing can be sent with it",
+   "added": "amendment 2"
+  },
+  {
+   "id": "B5",
+   "case": "Copying backends without a measurement, or after the measured files changed",
+   "required": "refused; nothing written",
+   "added": "amendment 2"
+  },
+  {
+   "id": "B6",
+   "case": "The measurement",
+   "required": "changes nothing; states the added storage before the copy; the real use afterwards is not larger",
+   "added": "amendment 2"
+  },
+  {
+   "id": "B7",
+   "case": "A copy that would leave less than 10 GB free",
+   "required": "refused; nothing written",
+   "added": "amendment 2"
+  },
+  {
+   "id": "B8",
+   "case": "An original changed or removed while its replacement waits for independent verification",
+   "required": "check fails and names it",
+   "added": "amendment 2"
   }
  ]
 }
