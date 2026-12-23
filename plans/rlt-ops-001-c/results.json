@@ -1,0 +1,29 @@
+{
+ "kind": "developer run, not independent",
+ "date": "2026-12-23",
+ "python": [
+  "3.10",
+  "3.13"
+ ],
+ "system": "Ubuntu 24.04 x86_64; no Mac",
+ "age": "official Linux binaries 1.0.0 and 1.4.0; Sigsum proof of the 1.4.0 file verified, an altered file refused",
+ "object_store": "moto stand-in; no real provider tested",
+ "tests": 13,
+ "altered_copies_caught": 19,
+ "controls": {
+  "C1": "PASS",
+  "C2": "PASS",
+  "C3": "PASS",
+  "C4": "PASS",
+  "C5": "PASS",
+  "C6": "PASS",
+  "C7": "PASS",
+  "C8": "PASS",
+  "C9": "PASS",
+  "C10": "PASS",
+  "C11": "PASS",
+  "C12": "PASS",
+  "C13": "PASS"
+ },
+ "files": "see SHA256SUMS"
+}
