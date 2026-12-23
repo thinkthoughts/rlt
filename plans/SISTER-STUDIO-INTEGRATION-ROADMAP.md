@@ -1,6 +1,6 @@
 # sister.now and RLT Studio: phased integration roadmap
 
-2026-12-22 · Roadmap 001 · **Phase 1 approved 2026-12-22 and built as a candidate for review; phases 2–4 PROPOSED.** Each phase needs its own registration and approval.
+2026-12-22 · Roadmap 001 · **Phase 1 approved 2026-12-22 and merged, with deployment pending; phases 2–4 PROPOSED.** Each phase needs its own registration and approval.
 
 ## Recommendation
 
