@@ -51,11 +51,13 @@ def look(a, cfg):
     if b: peak, floor = b["ceiling_gb"], b["floor_gb"]
     elif peak is None: stop.append(f"disk need never measured, and {why}")
     if b and p["peak_gb"] is not None and b["ceiling_gb"] < p["peak_gb"]: stop.append("the budget's ceiling is below the known need")
+    if p.get("separate_budget") and not b: stop.append(f"this procedure needs its own approved budget: {why}")
     disks = {}
     for x in paths: x = exists(x); disks.setdefault(os.stat(x).st_dev, x)
     for x in disks.values():
         free = shutil.disk_usage(x).free / GB; out.append(f"{x}: {free:.1f} GB free; run up to {peak if peak is not None else '?'} GB, keep {floor} GB")
         if peak is not None and free < peak + floor: stop.append(f"{x}: {free:.1f} GB free, {peak + floor} GB needed" + ("" if b else f" ({why})"))
+        if free < p.get("min_free_gb", 0): stop.append(f"{x}: {free:.1f} GB free; this procedure waits for {p['min_free_gb']} GB")
         if os.statvfs(x).f_favail and os.statvfs(x).f_favail < 200000: stop.append(f"{x}: few free inodes")
     return stop, out, (b, list(disks.values())), floor
 

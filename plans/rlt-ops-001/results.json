@@ -6,15 +6,8 @@
   "3.13"
  ],
  "object_store": "moto stand-in on the same machine; no real provider tested",
- "tests": 29,
- "altered_copies_caught": 30,
- "tools": {
-  "archive.py": "3efd95c0c25f22280d06ec9fc82fca78fc95901a61f2492bd087abf3507234ec",
-  "protect.py": "402fa7de86f8194bda71a44c750db4320d93c79c65f7147ff71c0ed04e851a26",
-  "preflight.py": "39b2da69a151e092ad2d666e34d6d1bfcd77477910dc421a23c80cbb79f8ba18",
-  "survey.py": "353a85b4fde4efb7446e4e9902c95d440a8bbee2a4712d312b53db522ade57d9",
-  "resources.json": "7a174e778f0713ec24cf78cffdcb623678f22b47f0323a1bdd5824162ac7f142"
- },
+ "tests": "37, and 9 for the survey",
+ "altered_copies_caught": 43,
  "controls": {
   "P1": "PASS",
   "P2": "PASS",
@@ -55,6 +48,16 @@
   "P6": "PASS",
   "P7": "PASS",
   "P8": "PASS",
-  "P9": "PASS"
- }
+  "P9": "PASS",
+  "P10": "PASS",
+  "P11": "PASS",
+  "A13": "PASS",
+  "A14": "PASS",
+  "A15": "PASS",
+  "B5": "PASS",
+  "B6": "PASS",
+  "B7": "PASS",
+  "B8": "PASS"
+ },
+ "files": "see SHA256SUMS"
 }

@@ -21,6 +21,7 @@ from pathlib import Path
 
 FORMAT, MANIFEST = "rlt-ops-receipt/1", "RLT-MANIFEST.json"
 SEALS = re.compile(r"SHA256SUMS(\..+)?|MANIFEST\.sha256")
+LOCK_MODE, LOCK_DAYS, CHECK_DAYS = "GOVERNANCE", 365, 90          # Dan, 2026-12-23; a store check is good for 90 days
 HOLD_DAYS, SPARE = 30, 2**30          # holding period approved 2026-12-23; free space left beside an archive
 SECRETS = [("private key", rb"-----BEGIN [A-Z ]*PRIVATE KEY|AGE-SECRET-KEY-1[0-9A-Z]"), ("GitHub token", rb"\b(gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})"),
            ("AWS key", rb"\bA(KIA|SIA)[A-Z0-9]{16}\b"), ("API key", rb"\bsk-[A-Za-z0-9_-]{24,}"), ("password", rb"(?i)\b(password|passwd|secret_?key)\s*[=:]\s*['\"]?[^\s'\"]{8,}")]
@@ -171,8 +172,8 @@ def pack(a):
 class Store:
     def __init__(self, path):
         c = json.loads(Path(path).read_text()); need(set(c) == {"provider", "endpoint", "region", "bucket", "prefix", "mode", "lock_days"}, "store.json: provider, endpoint, region, bucket, prefix, mode, lock_days, and no keys")
-        need(c["mode"] in ("GOVERNANCE", "COMPLIANCE") and isinstance(c["lock_days"], int) and c["lock_days"] >= 1, "store.json: mode or lock_days")
-        import boto3, botocore; self.c = c; self.error = (botocore.exceptions.ClientError, botocore.exceptions.BotoCoreError)
+        need(c["mode"] == LOCK_MODE and isinstance(c["lock_days"], int) and c["lock_days"] >= LOCK_DAYS, f"store.json: the approved lock is {LOCK_MODE} for at least {LOCK_DAYS} days")
+        import boto3, botocore; self.c = c; self.record = Path(f"{path}.checked"); k = boto3.Session().get_credentials(); need(k, "no storage credentials found"); self.mark = hashlib.sha256(dump([c, k.access_key])).hexdigest(); self.error = (botocore.exceptions.ClientError, botocore.exceptions.BotoCoreError)
         self.s3 = boto3.client("s3", endpoint_url=c["endpoint"] or None, region_name=c["region"] or None)
         from boto3.s3.transfer import TransferConfig; self.transfer = TransferConfig(multipart_threshold=64 * 2**20, multipart_chunksize=64 * 2**20)
 
@@ -184,6 +185,12 @@ class Store:
             need(self.call("get_bucket_versioning").get("Status") == "Enabled", "the bucket keeps no versions")
             need(self.call("get_object_lock_configuration")["ObjectLockConfiguration"].get("ObjectLockEnabled") == "Enabled", "the bucket has no deletion lock")
         except self.error as e: raise Refused(f"versioning or deletion lock could not be confirmed: {e}")
+
+    def checked(self):
+        """Has check-store passed for exactly these settings and this key, lately?"""
+        try: r = json.loads(self.record.read_text()); good = r["mark"] == self.mark and now() - dt.timedelta(days=CHECK_DAYS) <= when(r["passed"]) <= now()
+        except (OSError, ValueError, KeyError, TypeError): good = False
+        need(good, "check-store has not passed for these settings and this key in the last 90 days")
 
     def refuses(self, name, **k):
         """True only if the store itself says no. A network fault or a missing object is not a refusal."""
@@ -205,18 +212,18 @@ class Store:
 
 
 def check_store(a):
-    s = Store(a.store); s.ready(); key = f"{s.c['prefix']}probe/{stamp(now()).replace(':', '')}-{uuid.uuid4().hex[:8]}"; until = now() + dt.timedelta(days=1)
+    s = Store(a.store); s.record.unlink(missing_ok=True); s.ready(); key = f"{s.c['prefix']}probe/{stamp(now()).replace(':', '')}-{uuid.uuid4().hex[:8]}"; until = now() + dt.timedelta(days=1)
     put = lambda b: s.call("put_object", Key=key, Body=b, ObjectLockMode=s.c["mode"], ObjectLockRetainUntilDate=until, ChecksumAlgorithm="SHA256")["VersionId"]
     first = put(b"first"); second = put(b"second"); got = {}
     got["a new upload keeps the earlier version"] = first != second and s.read_back(key, first)[0] == hashlib.sha256(b"first").hexdigest()
     got["deleting a locked version is refused"] = s.refuses("delete_object", Key=key, VersionId=first)
     got["shortening the lock is refused"] = s.refuses("put_object_retention", Key=key, VersionId=first, Retention={"Mode": s.c["mode"], "RetainUntilDate": now() + dt.timedelta(minutes=5)})
-    if s.c["mode"] == "COMPLIANCE": got["weakening the mode is refused"] = s.refuses("put_object_retention", Key=key, VersionId=first, Retention={"Mode": "GOVERNANCE", "RetainUntilDate": until})
-    got["bypassing the lock is refused to this key"] = s.refuses("delete_object", Key=key, VersionId=first, BypassGovernanceRetention=True)
+    got["shortening it with a bypass is refused to this key"] = s.refuses("put_object_retention", Key=key, VersionId=first, Retention={"Mode": s.c["mode"], "RetainUntilDate": now() + dt.timedelta(minutes=5)}, BypassGovernanceRetention=True)
+    got["deleting with a bypass is refused to this key"] = s.refuses("delete_object", Key=key, VersionId=first, BypassGovernanceRetention=True)
     try: got["the version still reads back"] = s.read_back(key, first)[0] == hashlib.sha256(b"first").hexdigest()
     except s.error: got["the version still reads back"] = False
     for k, v in got.items(): print("ok   " if v else "WRONG", k)
-    print(f"left behind: two small probe objects, locked for one day, under {s.c['prefix']}probe/"); need(all(got.values()), "do not use this bucket and key"); print("STORE_CHECK=GOOD")
+    print(f"left behind: two small probe objects, locked for one day, under {s.c['prefix']}probe/"); need(all(got.values()), "do not use this bucket and key"); save(s.record, dump({"mark": s.mark, "passed": stamp(now())})); print("STORE_CHECK=GOOD")
 
 
 def locked(s, key, version, days):
@@ -226,7 +233,7 @@ def locked(s, key, version, days):
 
 def send(a):
     r = load(a.receipt); f = Path(a.file or str(a.receipt).replace(".receipt.json", ".age")); need(file_digest(f)[0] == r["encrypted_sha256"], "the file differs from the receipt")
-    s = Store(a.store); s.ready(); key = f"{s.c['prefix']}{r['id']}/{r['encrypted_sha256']}.age"; need(not s.exists(key), "an object with this name exists already; nothing was uploaded")
+    s = Store(a.store); s.ready(); s.checked(); key = f"{s.c['prefix']}{r['id']}/{r['encrypted_sha256']}.age"; need(not s.exists(key), "an object with this name exists already; nothing was uploaded")
     until = now() + dt.timedelta(days=s.c["lock_days"])
     try:
         s.s3.upload_file(str(f), s.c["bucket"], key, Config=s.transfer, ExtraArgs={"ObjectLockMode": s.c["mode"], "ObjectLockRetainUntilDate": until, "ChecksumAlgorithm": "SHA256"})

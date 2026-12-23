@@ -28,6 +28,10 @@ def enforce(self, bucket_name, key_name, version_id, retention):
     return WEAK(self, bucket_name, key_name, version_id, retention)
 
 
+BYPASS = S3Backend.delete_object               # moto lets every key bypass. The approved server key may not, so the tests remove that right
+def no_bypass(self, bucket_name, key_name, version_id=None, bypass=False): return BYPASS(self, bucket_name, key_name, version_id, False)
+
+
 class Base(unittest.TestCase):
     @classmethod
     def setUpClass(c):
@@ -35,7 +39,7 @@ class Base(unittest.TestCase):
     @classmethod
     def tearDownClass(c): c.server.stop()
     def setUp(self):
-        p = mock.patch.object(S3Backend, "put_object_retention", enforce); p.start(); self.addCleanup(p.stop)
+        p = mock.patch.object(S3Backend, "put_object_retention", enforce); p.start(); self.addCleanup(p.stop); p = mock.patch.object(S3Backend, "delete_object", no_bypass); p.start(); self.addCleanup(p.stop)
         self.tmp = tempfile.TemporaryDirectory(); self.t = pathlib.Path(self.tmp.name).resolve(); self.addCleanup(self.clean)
         r = subprocess.run(["age-keygen", "-o", str(self.t / "key.txt")], capture_output=True, text=True, check=True); (self.t / "pub.txt").write_text(r.stderr.split("Public key: ")[1].strip() + "\n")
         self.src = self.t / "run.AbC"; (self.src / "logs").mkdir(parents=True); f = {"result.txt": b"PASS\n", "logs/a.log": b"line\n" * 500, "logs/b.bin": os.urandom(200000)}
@@ -52,10 +56,10 @@ class Base(unittest.TestCase):
     def ok(self, *a, **k): c, o = self.go(*a, **k); self.assertEqual(c, 0, o); return o
     def no(self, why, *a, **k): c, o = self.go(*a, **k); self.assertEqual(c, 1, o); self.assertIn("REFUSED", o); self.assertIn(why, o); return o
     def pack(self, *x): return ("pack", self.src, "--id", "RUN-1", "--recipients", self.t / "pub.txt", "--out", self.out, *x)
-    def bucket(self, lock=True, versions=True, mode="COMPLIANCE", days=30, **k):
+    def bucket(self, lock=True, versions=True, mode="GOVERNANCE", days=365, check=True, **k):
         type(self).n += 1; b = f"bucket-{self.n}"; self.s3.create_bucket(Bucket=b, ObjectLockEnabledForBucket=lock)
         if versions and not lock: self.s3.put_bucket_versioning(Bucket=b, VersioningConfiguration={"Status": "Enabled"})
-        f = self.t / f"{b}.json"; f.write_text(json.dumps({"provider": "stand-in", "endpoint": self.url, "region": "us-east-1", "bucket": b, "prefix": "evidence/", "mode": mode, "lock_days": days} | k)); self.b = b; return f
+        f = self.t / f"{b}.json"; f.write_text(json.dumps({"provider": "stand-in", "endpoint": self.url, "region": "us-east-1", "bucket": b, "prefix": "evidence/", "mode": mode, "lock_days": days} | k)); self.b = b; (lock and check) and self.ok("check-store", "--store", f); return f
     def rec(self): return json.loads(self.receipt.read_text())
     def restore(self, to="back", file=None, **k): return ("restore", "--receipt", self.receipt, "--identity", self.t / "key.txt", "--file", file or self.disk / "RUN-1.age", "--to", self.t / to)
     def full(self): s = self.bucket(); self.ok(*self.pack()); self.go("send", "--receipt", self.receipt, "--store", s); self.go("keep", "--receipt", self.receipt, "--store", s, "--disk", self.disk, host="home"); return s
@@ -65,7 +69,7 @@ class Archive(Base):
     def test_whole_path(self):
         before = snap(self.src); s = self.full(); self.assertEqual(self.go("status", "--receipt", self.receipt)[0], 1); o = self.ok(*self.restore(), host="home"); self.assertIn("ARCHIVED on", o); self.assertIn("1 seals hold", o); self.assertEqual(before, snap(self.src))
         for n in ("result.txt", "logs/a.log", "logs/b.bin", "SHA256SUMS"): self.assertEqual((self.t / "back" / n).read_bytes(), (self.src / n).read_bytes())
-        r = self.rec(); d = A.archived_on(r); self.assertIn((d + dt.timedelta(days=30)).strftime("until %Y-%m-%d"), self.ok("status", "--receipt", self.receipt)); self.assertEqual(self.s3.list_object_versions(Bucket=self.b)["Versions"].__len__(), 1)
+        r = self.rec(); d = A.archived_on(r); self.assertIn((d + dt.timedelta(days=30)).strftime("until %Y-%m-%d"), self.ok("status", "--receipt", self.receipt)); self.assertEqual(len(self.s3.list_object_versions(Bucket=self.b, Prefix="evidence/RUN-1")["Versions"]), 1)
     def test_A1_missing_extra_changed(self):
         self.ok(*self.pack()); man = None
         with tarfile.open(fileobj=io.BytesIO(subprocess.run(["age", "-d", "-i", self.t / "key.txt", self.enc], capture_output=True, check=True).stdout), mode="r:gz") as t: es = [(m.name, t.extractfile(m).read()) for m in t]
@@ -117,9 +121,8 @@ class Archive(Base):
         with mock.patch.object(A.Store, "call", short): self.no("less than asked", "send", "--receipt", self.receipt, "--store", s)
         self.assertEqual(self.rec()["copies"], []); bad = json.loads(s.read_text()); bad["secret"] = "x"; s.write_text(json.dumps(bad)); self.no("no keys", "check-store", "--store", s)
     def test_A9_store_refuses_deletion(self):
-        o = self.ok("check-store", "--store", self.bucket()); self.assertIn("STORE_CHECK=GOOD", o); self.assertEqual(o.count("ok   "), 6)
-        o = self.no("do not use", "check-store", "--store", self.bucket(mode="GOVERNANCE")); self.assertIn("ok    deleting a locked version is refused", o); self.assertIn("WRONG bypassing", o)      # this stand-in lets every key bypass: such a key must not pass
-        with mock.patch.object(S3Backend, "put_object_retention", WEAK): o = self.no("do not use", "check-store", "--store", self.bucket()); self.assertIn("WRONG shortening the lock", o); self.assertIn("WRONG weakening the mode", o)
+        o = self.ok("check-store", "--store", self.bucket(check=False)); self.assertIn("STORE_CHECK=GOOD", o); self.assertEqual(o.count("ok   "), 6)
+        with mock.patch.object(S3Backend, "put_object_retention", WEAK): o = self.no("do not use", "check-store", "--store", self.bucket(check=False)); self.assertIn("WRONG shortening the lock", o)
         s = self.full(); c = self.rec()["copies"][0]
         with self.assertRaises(Exception) as e: self.s3.delete_object(Bucket=self.b, Key=c["key"], VersionId=c["version"])
         self.assertIn("AccessDenied", str(e.exception)); self.s3.delete_object(Bucket=self.b, Key=c["key"]); self.assertEqual(sha(self.s3.get_object(Bucket=self.b, Key=c["key"], VersionId=c["version"])["Body"].read()), c["sha256"])
@@ -128,7 +131,20 @@ class Archive(Base):
             if name == "delete_object": raise A_ERR({"Error": {"Code": "InternalError"}, "ResponseMetadata": {"HTTPStatusCode": 500}}, name)
             return real(st, name, **k)
         from botocore.exceptions import ClientError as A_ERR
-        with mock.patch.object(A.Store, "call", broken): self.no("do not use", "check-store", "--store", self.bucket())      # a fault is not a refusal
+        with mock.patch.object(A.Store, "call", broken): self.no("do not use", "check-store", "--store", self.bucket(check=False))      # a fault is not a refusal
+    def test_A13_approved_lock_only(self):
+        for k in (dict(mode="COMPLIANCE"), dict(days=364), dict(lock_days="365")): self.no("the approved lock is GOVERNANCE for at least 365 days", "check-store", "--store", self.bucket(check=False, **k))
+        self.assertEqual(json.loads((HERE / "store.example.json").read_text())["mode"], "GOVERNANCE"); p = json.loads((HERE / "server-key-policy.example.json").read_text())["Statement"]; allow = {x for s in p if s["Effect"] == "Allow" for x in s["Action"]}; self.assertFalse({x for x in allow if "Delete" in x or "Bypass" in x or "*" in x}); self.assertIn("s3:BypassGovernanceRetention", [x for s in p if s["Effect"] == "Deny" for x in s["Action"]])
+    def test_A14_send_needs_a_passed_check(self):
+        s = self.bucket(check=False); self.ok(*self.pack()); go = ("send", "--receipt", self.receipt, "--store", s); self.no("check-store has not passed", *go); self.ok("check-store", "--store", s); rec = pathlib.Path(f"{s}.checked"); keep = rec.read_text()
+        with mock.patch.dict(os.environ, AWS_ACCESS_KEY_ID="another"): self.no("check-store has not passed", *go)
+        old = json.loads(keep); old["passed"] = A.stamp(A.now() - dt.timedelta(days=91)); rec.write_text(json.dumps(old)); self.no("check-store has not passed", *go); rec.write_text(keep); c = json.loads(s.read_text()); s.write_text(json.dumps(c | {"lock_days": 400})); self.no("check-store has not passed", *go); s.write_text(json.dumps(c))
+        self.assertNotIn("Versions", self.s3.list_object_versions(Bucket=self.b, Prefix="evidence/RUN-1")); self.go(*go); self.assertEqual(len(self.rec()["copies"]), 1)
+        with mock.patch.object(S3Backend, "put_object_retention", WEAK): self.no("do not use", "check-store", "--store", s)
+        self.assertFalse(rec.exists())      # a failed check also withdraws the earlier one
+    def test_A15_key_that_may_bypass(self):
+        s = self.bucket(check=False); self.ok(*self.pack())
+        with mock.patch.object(S3Backend, "delete_object", BYPASS): o = self.no("do not use", "check-store", "--store", s); self.assertIn("ok    deleting a locked version is refused", o); self.assertIn("WRONG deleting with a bypass", o); self.no("check-store has not passed", "send", "--receipt", self.receipt, "--store", s)
     def test_A10_no_overwrite(self):
         s = self.full(); n = len(self.s3.list_object_versions(Bucket=self.b)["Versions"]); self.no("exists already", "send", "--receipt", self.receipt, "--store", s); self.assertEqual(len(self.s3.list_object_versions(Bucket=self.b)["Versions"]), n); self.no("exists already", "keep", "--receipt", self.receipt, "--store", s, "--disk", self.disk, host="home"); self.no("exists already", *self.pack())
     def test_A11_unsafe_archive(self):
@@ -144,7 +160,7 @@ class Archive(Base):
         for i, f in enumerate(cases): self.assertTrue(bad(f), i)
         o = self.ok("public", "--receipt", self.receipt); self.assertIn('"state": "ARCHIVED"', o); [self.assertNotIn(x, o) for x in (str(self.t), self.b, self.url, "stand-in", "home", r["host"], "version")]
     def test_never_deletes(self):
-        text = (HERE / "archive.py").read_text(); self.assertEqual(text.count(".unlink("), 2); self.assertEqual(text.count("part.unlink(missing_ok=True)"), 2); [self.assertNotIn(x, text) for x in ("rmtree", "os.remove", "rmdir", "delete_objects", "delete_bucket")]
+        text = (HERE / "archive.py").read_text(); self.assertEqual(text.count(".unlink("), 3); self.assertEqual(text.count("part.unlink(missing_ok=True)"), 2); self.assertEqual(text.count("s.record.unlink(missing_ok=True)"), 1); [self.assertNotIn(x, text) for x in ("rmtree", "os.remove", "rmdir", "delete_objects", "delete_bucket")]
         for f in ("protect.py", "preflight.py"): [self.assertNotIn(x, (HERE / f).read_text()) for x in ("rmtree", "os.remove", "rmdir", "unlink", "prune")]
 
 
@@ -152,17 +168,33 @@ class Protect(Base):
     def setUp(self):
         super().setUp(); r = self.t / "old-run.XyZ/oxi-build"; r.mkdir(parents=True); self.exe = r / "oxilean-verify"; self.exe.write_bytes(b"accepted"); os.chmod(self.exe, 0o755); (r / "build-provenance.json").write_text("{}"); self.known = self.t / "known.json"; self.known.write_text(json.dumps({"executables": {sha(b"accepted"): "accepted one"}}))
     def run_it(self, *a): p = subprocess.run([sys.executable, "-I", str(HERE / "protect.py"), "--known", str(self.known), *map(str, a)], capture_output=True, text=True); return p.returncode, p.stdout + p.stderr
+    def copy(self, to="safe", **k):
+        o = self.run_it("measure", self.t / "old-run.XyZ", "--to", self.t / to)[1]; return self.run_it("copy", self.t / "old-run.XyZ", "--to", self.t / to, "--measured", o.split("CODE=")[1].split()[0])
     def test_B1_missing(self):
-        self.known.write_text(json.dumps({"executables": {sha(b"accepted"): "one", "0" * 64: "two"}})); c, o = self.run_it("copy", self.t / "old-run.XyZ", "--to", self.t / "safe"); self.assertEqual(c, 3, o); self.assertIn("MISSING", o); self.assertIn("BACKENDS=INCOMPLETE", o)
-        self.exe.write_bytes(b"altered!"); c, o = self.run_it("copy", self.t / "old-run.XyZ", "--to", self.t / "safe2"); self.assertEqual(c, 3); self.assertIn("0 of 2", o)
+        self.known.write_text(json.dumps({"executables": {sha(b"accepted"): "one", "0" * 64: "two"}})); c, o = self.copy(); self.assertEqual(c, 3, o); self.assertIn("MISSING", o); self.assertIn("BACKENDS=INCOMPLETE", o); self.exe.write_bytes(b"altered!"); c, o = self.copy("safe2"); self.assertEqual(c, 3); self.assertIn("0 of 2", o)
     def test_B2_copy(self):
-        a = snap(self.t / "old-run.XyZ"); c, o = self.run_it("copy", self.t / "old-run.XyZ", "--to", self.t / "safe"); self.assertEqual(c, 0, o); self.assertEqual(a, snap(self.t / "old-run.XyZ")); d = next((self.t / "safe").glob("oxilean-verify-*")); self.assertEqual((d / "oxilean-verify").read_bytes(), b"accepted"); self.assertTrue((d / "build-provenance.json").exists()); self.assertFalse(any(p.stat().st_mode & 0o222 for p in d.iterdir())); self.assertEqual(self.run_it("check", self.t / "safe")[0], 0); self.assertIn("1 seals hold", self.ok("pack", self.t / "safe", "--id", "BACKENDS", "--recipients", self.t / "pub.txt", "--out", self.out))
-        (self.exe.parent / "build-provenance.json").unlink(); c, o = self.run_it("copy", self.t / "old-run.XyZ", "--to", self.t / "safe2"); self.assertEqual(c, 3); self.assertIn("no provenance record", o)
+        a = snap(self.t / "old-run.XyZ"); c, o = self.copy(); self.assertEqual(c, 0, o); self.assertEqual(a, snap(self.t / "old-run.XyZ")); d = next((self.t / "safe").glob("oxilean-verify-*")); self.assertEqual((d / "oxilean-verify").read_bytes(), b"accepted"); self.assertTrue((d / "build-provenance.json").exists()); self.assertFalse(any(p.stat().st_mode & 0o222 for p in d.iterdir())); self.assertEqual(self.run_it("check", self.t / "safe")[0], 0)
+        self.assertIn("1 seals hold", self.ok("pack", self.t / "safe", "--id", "BACKENDS", "--recipients", self.t / "pub.txt", "--out", self.out)); (self.exe.parent / "build-provenance.json").unlink(); c, o = self.copy("safe2"); self.assertEqual(c, 3); self.assertIn("no provenance record", o)
     def test_B3_altered_later(self):
-        self.run_it("copy", self.t / "old-run.XyZ", "--to", self.t / "safe"); d = next((self.t / "safe").glob("oxilean-verify-*")); os.chmod(d, 0o755); f = d / "oxilean-verify"; os.chmod(f, 0o755); self.assertIn("writable", self.run_it("check", self.t / "safe")[1]); f.write_bytes(b"other"); os.chmod(f, 0o555); c, o = self.run_it("check", self.t / "safe"); self.assertEqual(c, 1); self.assertIn("changed", o)
+        self.copy(); d = next((self.t / "safe").glob("oxilean-verify-*")); os.chmod(d, 0o755); f = d / "oxilean-verify"; os.chmod(f, 0o755); self.assertIn("writable", self.run_it("check", self.t / "safe")[1]); f.write_bytes(b"other"); os.chmod(f, 0o555); c, o = self.run_it("check", self.t / "safe"); self.assertEqual(c, 1); self.assertIn("oxilean-verify: changed", o)
         f.unlink(); f.write_bytes(b"accepted"); os.chmod(f, 0o555); self.assertEqual(self.run_it("check", self.t / "safe")[0], 0); (d / "build-provenance.json").unlink(); self.assertEqual(self.run_it("check", self.t / "safe")[0], 1)
     def test_B4_unknown(self):
-        x = self.t / "old-run.XyZ/nanoda_bin"; x.write_bytes(b"?"); os.chmod(x, 0o755); c, o = self.run_it("copy", self.t / "old-run.XyZ", "--to", self.t / "safe"); self.assertIn("for review", o); self.assertIn("1 of 1", o); self.assertFalse(list((self.t / "safe").glob("nanoda*")))
+        x = self.t / "old-run.XyZ/nanoda_bin"; x.write_bytes(b"?"); os.chmod(x, 0o755); c, o = self.copy(); self.assertIn("for review", o); self.assertIn("1 of 1", o); self.assertFalse(list((self.t / "safe").glob("nanoda*")))
+    def test_B5_measure_first(self):
+        for extra in ((), ("--measured", "0" * 16)): c, o = self.run_it("copy", self.t / "old-run.XyZ", "--to", self.t / "safe", *extra); self.assertEqual(c, 1); self.assertIn("measure first", o)
+        code = self.run_it("measure", self.t / "old-run.XyZ", "--to", self.t / "safe")[1].split("CODE=")[1].split()[0]; (self.exe.parent / "build-provenance.json").write_text("{ }"); c, o = self.run_it("copy", self.t / "old-run.XyZ", "--to", self.t / "safe", "--measured", code); self.assertEqual(c, 1); self.assertFalse((self.t / "safe").exists())
+    def test_B6_measurement(self):
+        big = os.urandom(3_000_001); self.exe.write_bytes(big); os.chmod(self.exe, 0o755); self.known.write_text(json.dumps({"executables": {sha(big): "big one"}})); a = snap(self.t); c, o = self.run_it("measure", self.t / "old-run.XyZ", "--to", self.t / "safe"); self.assertEqual(c, 0, o); self.assertEqual(a, snap(self.t)); said = float(o.split("ADDED_MB=")[1].split()[0])
+        self.assertEqual(self.copy()[0], 0); real = sum(os.lstat(p).st_blocks * 512 for p in [self.t / "safe", *(self.t / "safe").rglob("*")]) / 1e6; self.assertLessEqual(real, said); self.assertGreater(real, said - 0.1)
+    def test_B7_keeps_ten_gb(self):
+        m = module("protect"); a = mock.Mock(roots=[self.t / "old-run.XyZ"], to=str(self.t / "safe")); known = json.loads(self.known.read_text())["executables"]; o = io.StringIO()
+        with contextlib.redirect_stdout(o): _, added, _, a.measured = m.plan(a, known)
+        for free, want in ((m.KEEP + added - 1, 1), (m.KEEP + added, 0)):
+            with contextlib.redirect_stdout(o), mock.patch.object(m, "space", lambda p: (os.statvfs(self.t).f_frsize, free)): self.assertEqual(m.copy(a, known), want, o.getvalue())
+            self.assertEqual((self.t / "safe").exists(), want == 0)
+        self.assertEqual(m.KEEP, 10**10)
+    def test_B8_originals(self):
+        self.copy(); self.exe.write_bytes(b"new bytes"); c, o = self.run_it("check", self.t / "safe"); self.assertEqual(c, 1); self.assertIn(f"original changed or missing: {self.exe}", o); self.exe.unlink(); self.assertEqual(self.run_it("check", self.t / "safe")[0], 1); self.assertEqual(self.run_it("check", self.t / "safe", "--restored")[0], 0)
 
 
 class Preflight(Base):
@@ -203,7 +235,20 @@ class Preflight(Base):
     def test_P9_one_at_a_time(self):
         self.conf(); (self.t / "state").mkdir(); import fcntl
         with open(self.t / "state/heavy.lock", "w") as f: fcntl.flock(f, fcntl.LOCK_EX); c, o = self.go2(free=90, do="run", cmd=["touch", str(self.t / "ran")]); self.assertEqual(c, 75); self.assertIn("another heavy job", o); self.assertFalse((self.t / "ran").exists())
-    def test_shipped_budgets_block(self): d = json.loads((HERE / "resources.json").read_text()); self.assertEqual(d["reserve_gb"], 20); [self.assertTrue(b["approved_by"] in (None, "Dan Hawkley") and b["floor_gb"] >= d["lowest_floor_gb"]) for b in d["budgets"]]
+    def shipped(self, name, free, change=None):
+        d = json.loads((HERE / "resources.json").read_text()); change and change(d); d["procedures"][name]["docker"] = False; self.res.write_text(json.dumps(d)); a = mock.Mock(procedure=name, commit=d["procedures"][name]["commit"], path=[str(self.t)])
+        class Day(dt.date):
+            @classmethod
+            def today(c): return c(2027, 1, 31)
+        with mock.patch.object(PF, "STATE", self.t / "state"), mock.patch.object(PF.shutil, "disk_usage", lambda p: shutil._ntuple_diskusage(0, 0, int(free * 10**9))), mock.patch.object(PF.dt, "date", Day): return PF.look(a, d)[0]
+    def test_P10_leanqec(self):
+        def own(d): d["budgets"].append({"id": "TB-X", "procedure": "LEANQEC-001B", "commit": d["procedures"]["LEANQEC-001B"]["commit"], "ceiling_gb": 15, "floor_gb": 10, "expires": "2027-01-31", "approved_by": "Dan Hawkley", "approved_on": "2027-01-02"})
+        self.assertTrue(self.shipped("LEANQEC-001B", 24.9)); self.assertIn("needs its own approved budget", " ".join(self.shipped("LEANQEC-001B", 150))); self.assertIn("waits for 25 GB", " ".join(self.shipped("LEANQEC-001B", 24.9, own))); self.assertEqual(self.shipped("LEANQEC-001B", 25, own), [])
+    def test_P11_approved_budgets(self):
+        d = json.loads((HERE / "resources.json").read_text()); self.assertEqual((d["reserve_gb"], d["lowest_floor_gb"]), (20, 10)); self.assertEqual({b["id"]: (b["procedure"], b["ceiling_gb"], b["floor_gb"]) for b in d["budgets"] if b["approved_by"]}, {"TB-01": ("OXI-001-O3", 5, 10), "TB-02": ("OXI-001-F1", 2, 10), "TB-03": ("STUDIO-002", 4, 10), "TB-04": ("VELVET-001A", 5, 10)})
+        for b in d["budgets"]:
+            if not b["approved_by"]: continue
+            need = b["ceiling_gb"] + 10; self.assertEqual(self.shipped(b["procedure"], need), []); self.assertTrue(self.shipped(b["procedure"], need - 0.1)); self.assertIn("floor below 10 GB", " ".join(self.shipped(b["procedure"], 17, lambda x: [y.update(floor_gb=9.9) for y in x["budgets"]])))
 
 
 if __name__ == "__main__": unittest.main(warnings="ignore")

@@ -1,8 +1,8 @@
 {
  "format": "rlt-ops-resources/1",
  "reserve_gb": 20,
- "lowest_floor_gb": 4,
- "note": "A budget works only with approved_by \"Dan Hawkley\", an approval date and an end date. The entries below are proposals and block until then.",
+ "lowest_floor_gb": 10,
+ "note": "A budget works once, only with approved_by \"Dan Hawkley\", an approval date and an end date, and never with a floor below 10 GB.",
  "procedures": {
   "OXI-001-O3": {
    "commit": "6ade33b8d33a1db161bf11f9bbe7f362f69d01d7",
@@ -32,7 +32,9 @@
    "commit": "e7eb7ec2c8e9c25ee1703d5bd0928735a6776975",
    "peak_gb": 15,
    "docker": true,
-   "basis": "about 15 GB, stated by the procedure"
+   "basis": "about 15 GB, stated by the procedure; Dan, 2026-12-23: blocked until 25 GB is available and a separate budget is approved",
+   "min_free_gb": 25,
+   "separate_budget": true
   }
  },
  "budgets": [
@@ -43,8 +45,8 @@
    "ceiling_gb": 5,
    "floor_gb": 10,
    "expires": "2027-01-31",
-   "approved_by": null,
-   "approved_on": null
+   "approved_by": "Dan Hawkley",
+   "approved_on": "2026-12-23"
   },
   {
    "id": "TB-02",
@@ -53,8 +55,8 @@
    "ceiling_gb": 2,
    "floor_gb": 10,
    "expires": "2027-01-31",
-   "approved_by": null,
-   "approved_on": null
+   "approved_by": "Dan Hawkley",
+   "approved_on": "2026-12-23"
   },
   {
    "id": "TB-03",
@@ -63,8 +65,8 @@
    "ceiling_gb": 4,
    "floor_gb": 10,
    "expires": "2027-01-31",
-   "approved_by": null,
-   "approved_on": null
+   "approved_by": "Dan Hawkley",
+   "approved_on": "2026-12-23"
   },
   {
    "id": "TB-04",
@@ -73,8 +75,8 @@
    "ceiling_gb": 5,
    "floor_gb": 10,
    "expires": "2027-01-31",
-   "approved_by": null,
-   "approved_on": null
+   "approved_by": "Dan Hawkley",
+   "approved_on": "2026-12-23"
   }
  ]
 }
