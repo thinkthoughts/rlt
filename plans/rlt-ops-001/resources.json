@@ -1,0 +1,80 @@
+{
+ "format": "rlt-ops-resources/1",
+ "reserve_gb": 20,
+ "lowest_floor_gb": 4,
+ "note": "A budget works only with approved_by \"Dan Hawkley\", an approval date and an end date. The entries below are proposals and block until then.",
+ "procedures": {
+  "OXI-001-O3": {
+   "commit": "6ade33b8d33a1db161bf11f9bbe7f362f69d01d7",
+   "peak_gb": null,
+   "docker": false,
+   "basis": "never measured; the procedure states none"
+  },
+  "OXI-001-F1": {
+   "commit": "bbe3894b4a43793d12ae6f3d785caa7b1c596d4c",
+   "peak_gb": null,
+   "docker": false,
+   "basis": "never measured; builds nothing and reads O3's output"
+  },
+  "STUDIO-002": {
+   "commit": "78e52864ec61d0bf45e0f7bacd9468aaa9ee1903",
+   "peak_gb": 3.3,
+   "docker": false,
+   "basis": "3 GiB, checked by the procedure itself"
+  },
+  "VELVET-001A": {
+   "commit": "b7ce308a0f6772786369d7ed2d4241872d79d8d1",
+   "peak_gb": 3.5,
+   "docker": false,
+   "basis": "0.2 GiB workspace and 3.0 GiB toolchain, measured 2026-12-22"
+  },
+  "LEANQEC-001B": {
+   "commit": "e7eb7ec2c8e9c25ee1703d5bd0928735a6776975",
+   "peak_gb": 15,
+   "docker": true,
+   "basis": "about 15 GB, stated by the procedure"
+  }
+ },
+ "budgets": [
+  {
+   "id": "TB-01",
+   "procedure": "OXI-001-O3",
+   "commit": "6ade33b8d33a1db161bf11f9bbe7f362f69d01d7",
+   "ceiling_gb": 5,
+   "floor_gb": 10,
+   "expires": "2027-01-31",
+   "approved_by": null,
+   "approved_on": null
+  },
+  {
+   "id": "TB-02",
+   "procedure": "OXI-001-F1",
+   "commit": "bbe3894b4a43793d12ae6f3d785caa7b1c596d4c",
+   "ceiling_gb": 2,
+   "floor_gb": 10,
+   "expires": "2027-01-31",
+   "approved_by": null,
+   "approved_on": null
+  },
+  {
+   "id": "TB-03",
+   "procedure": "STUDIO-002",
+   "commit": "78e52864ec61d0bf45e0f7bacd9468aaa9ee1903",
+   "ceiling_gb": 4,
+   "floor_gb": 10,
+   "expires": "2027-01-31",
+   "approved_by": null,
+   "approved_on": null
+  },
+  {
+   "id": "TB-04",
+   "procedure": "VELVET-001A",
+   "commit": "b7ce308a0f6772786369d7ed2d4241872d79d8d1",
+   "ceiling_gb": 5,
+   "floor_gb": 10,
+   "expires": "2027-01-31",
+   "approved_by": null,
+   "approved_on": null
+  }
+ ]
+}

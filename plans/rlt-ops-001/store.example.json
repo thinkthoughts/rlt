@@ -1,0 +1,9 @@
+{
+ "provider": "name of the provider",
+ "endpoint": "https://s3.example.com",
+ "region": "",
+ "bucket": "your-evidence-bucket",
+ "prefix": "evidence/",
+ "mode": "GOVERNANCE",
+ "lock_days": 365
+}

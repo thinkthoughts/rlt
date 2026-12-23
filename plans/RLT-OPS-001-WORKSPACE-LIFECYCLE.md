@@ -104,6 +104,8 @@ Each procedure gets a small resource file: peak disk, disk kept afterwards, file
 
 ## Steps and gates
 
+**State 2026-12-23:** the tools for S1 and S2 are built and tested on a developer machine: [guide](rlt-ops-001/GUIDE.md), [results](rlt-ops-001/results.json). 25 of 40 controls pass; the 15 for shared caches and cleanup are NOT_RUN, because those are not built. Nothing has run on the server.
+
 | Step | Deliver | Changes the server? | Gate |
 |---|---|---|---|
 | **S0 · survey** | what uses the space, which backends and archives exist | no | Dan runs it and reviews the output |
@@ -115,7 +117,7 @@ Each procedure gets a small resource file: peak disk, disk kept afterwards, file
 
 [40 controls](rlt-ops-001/controls.json) are registered: 25 with the first version and 15 with the conditions above, each before its tool was written. Approval of this registration does not approve S4.
 
-If S0 shows that archives need more temporary space than is free, they are streamed straight to the other place and the first copy is checked there.
+The archive tool writes one encrypted file per item and stops if there is too little room for it. Streaming a larger item straight to the store is not built; the survey will show whether it is needed.
 
 ## Run the survey (S0)
 
