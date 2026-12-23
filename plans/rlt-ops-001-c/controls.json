@@ -1,0 +1,20 @@
+{
+ "initiative": "RLT-OPS-001 part C",
+ "registered": "2026-12-23",
+ "status": "registered before partc.py was written",
+ "controls": [
+  {"id": "C1", "case": "The server's age 1.0.0 is given the post-quantum public key", "required": "refused before packing starts; no output"},
+  {"id": "C2", "case": "age 1.0.0 with the official age-plugin-pq on its PATH", "required": "still refused, which rules this route out"},
+  {"id": "C3", "case": "Installing age 1.4.0: right file, altered file, second run", "required": "installed beside the system's age, which stays as it is; an altered file installs nothing"},
+  {"id": "C4", "case": "Packing for the post-quantum key", "required": "the encrypted file has only mlkem768x25519 entries, one per key; it restores with every digest equal"},
+  {"id": "C5", "case": "A public key file that is classic, mixed, SSH, empty, or holds a private key", "required": "refused before packing; no output; the private key is not printed"},
+  {"id": "C6", "case": "Restoring with another post-quantum key", "required": "refused; no restore counted"},
+  {"id": "C7", "case": "A private age key of either kind inside the evidence, also inside a .tar.gz", "required": "refused; the file is named and the key is not printed"},
+  {"id": "C8", "case": "archive.py differs from the version in part A", "required": "refused"},
+  {"id": "C9", "case": "Less than 10 GB would stay free on the server", "required": "refused; no output"},
+  {"id": "C10", "case": "Collecting the three Paper 7 archives: found, one missing, one altered", "required": "found by digest under any name; otherwise refused and nothing written; originals keep their content"},
+  {"id": "C11", "case": "Mac check: keys that are no pair, a disk that is not mounted, a private key on the archive disk, too little space", "required": "each refused"},
+  {"id": "C12", "case": "After the restore, a file inside an archive disagrees with that archive's own seal", "required": "named; no PASS"},
+  {"id": "C13", "case": "The whole of part C against the stand-in store, with the receipt carried from the server to the Mac and back", "required": "NOT ARCHIVED without the object copy; ARCHIVED with it"}
+ ]
+}
