@@ -1,0 +1,25 @@
+{
+ "kind": "developer run, not independent",
+ "date": "2026-12-23",
+ "python": [
+  "3.10",
+  "3.13"
+ ],
+ "system": "Ubuntu 24.04 x86_64; no Mac",
+ "backblaze": "stand-in built from the public documentation; no real account",
+ "tests": 10,
+ "altered_copies_caught": 25,
+ "controls": {
+  "K1": "PASS",
+  "K2": "PASS",
+  "K3": "PASS",
+  "K4": "PASS",
+  "K5": "PASS",
+  "K6": "PASS",
+  "K7": "PASS",
+  "K8": "PASS",
+  "K9": "PASS",
+  "K10": "PASS"
+ },
+ "files": "see SHA256SUMS"
+}
