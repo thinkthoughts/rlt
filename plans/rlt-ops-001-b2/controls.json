@@ -1,0 +1,17 @@
+{
+ "initiative": "RLT-OPS-001 part C, restricted Backblaze B2 key",
+ "registered": "2026-12-23",
+ "status": "registered before b2key.py was written",
+ "controls": [
+  {"id": "K1", "case": "The request that creates the key", "required": "B2 Native API v4; exactly the seven registered rights, one bucket, prefix evidence/, an end date; neither deleteFiles nor bypassGovernance"},
+  {"id": "K2", "case": "Backblaze returns, or later reports, more or other rights, another bucket, no prefix or no end date", "required": "refused; the key is not sent to the server; its ID is named so that it can be deleted"},
+  {"id": "K3", "case": "Bucket missing, public, without Object Lock, or its lock state not readable", "required": "refused before a key is created"},
+  {"id": "K4", "case": "Administrator credentials", "required": "typed on the Mac without echo; in no output, file, command line or message to the server"},
+  {"id": "K5", "case": "The restricted secret", "required": "only in the server's credentials file, mode 600; in no output, command line or Mac file"},
+  {"id": "K6", "case": "Server unreachable, or its files exist already", "required": "refused before a key is created; existing files unchanged"},
+  {"id": "K7", "case": "The transfer fails after the key was created", "required": "refused; the key ID is named so that it can be deleted"},
+  {"id": "K8", "case": "Wrong administrator credentials, a key without writeKeys, a redirect, or an address outside Backblaze", "required": "refused; credentials go to Backblaze's own hosts only"},
+  {"id": "K9", "case": "Check on the server with the delivered key", "required": "good for the registered key; refused for an administrator key or any key with other rights"},
+  {"id": "K10", "case": "The delivered settings with the accepted archive.py", "required": "accepted by its settings check: GOVERNANCE, 365 days, no keys in the file"}
+ ]
+}
