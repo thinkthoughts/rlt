@@ -1,6 +1,6 @@
 # sister.now and RLT Studio: phased integration roadmap
 
-2026-12-22 · Roadmap 001 · **Phase 1 approved 2026-12-22 and merged, with deployment pending; phases 2–4 PROPOSED.** Each phase needs its own registration and approval.
+2026-12-22 · Roadmap 001 · **Phase 1 approved 2026-12-22 and deployed the same day; phases 2–4 PROPOSED.** Each phase needs its own registration and approval.
 
 ## Recommendation
 
@@ -25,7 +25,7 @@ Start with one accepted record shown read-only on sister.now, as a file committe
 | S3 | Every row added on sister.now is shown with State `Registered`, a constant in the page. In our vocabulary REGISTERED means that inputs, expected outputs and controls are fixed | this is the one place where the site already states more than it knows. Suggested word: `Draft` |
 | S4 | Fiction, Vague and Nonfiction are stored and displayed; Vague and Nonfiction always change together, and nothing else reads them | keep them as reading labels, apart from every verification status |
 | S5 | A typed handle goes to Bluesky's public API, and the resulting identifier stays in browser storage. The page says that ownership is unauthenticated | it cannot authorize anything. Add a sentence naming the service, and a way to clear stored data |
-| S6 | The accepted Studio is dev1 on SDK dev3. The current source is Studio dev3 on SDK dev5; its suites passed inside SDK-004C acceptance, while the full Studio procedure S01–S08 has no recorded run on it. `studio/README.md` still names SDK dev3 | rerun Studio's own acceptance before building on dev3 |
+| S6 | The accepted Studio is dev1 on SDK dev3. The current source is Studio dev3 on SDK dev5; its suites passed inside SDK-004C acceptance, while the full Studio procedure S01–S08 has no recorded run on it. `studio/README.md` still names SDK dev3 | bring dev3 under acceptance before building on it. *Corrected 2026-12-22:* the original procedure cannot simply be rerun, because its stage S07 requires the SDK of commit `d432ab1`; phase 2 registers a re-based one |
 | S7 | `rlt-rv` main holds planning files only; accepted code is on branches | every phase pins a commit. Promotion to main stays a separate decision |
 | S8 | sister.now has no content security policy, tests or written deployment record | add them in phase 1, before the page shows any status |
 
@@ -83,7 +83,7 @@ Controls to register before writing code:
 - **Why a draft:** `rlt-ws/registration/1` requires a question, pins, budget, artifacts and obligations with expected outcomes. A sister.now row has a name and a specification. The missing parts are shown as missing.
 - **Boundary:** the file holds names, specifications and reading labels. The identifier is left out unless the person includes it. Studio's network rules are unchanged.
 - **Controls:** an incomplete draft cannot register; a draft carrying a status or an executable path is refused; altered, oversized and duplicate-key files are refused; importing runs nothing.
-- **Depends on:** a full S01–S08 run on the current Studio (S6).
+- **Depends on:** an accepted, re-based Studio procedure on the current Studio (S6). [Proposed registration](https://github.com/thinkthoughts/sister/blob/sister-p2-draft-handoff/docs/SISTER-P2-REGISTRATION.md).
 - *Gate:* independent run of Studio's procedure with the new controls.
 
 ### Phase 3 · Studio exports a record card
@@ -112,4 +112,4 @@ OXI O4, SDK-004D, Veil, CSLib, an OxiLean or adapter correction for F1, promotio
 
 1. *Decided 2026-12-22:* phase 1 approved, with RLT-RL-001B–D2.
 2. *Decided 2026-12-22:* rows say `Draft`, and the public loopback links are removed.
-3. Open: decide whether the Studio rerun on the VPS follows O3, F1 and Velvet 001A.
+3. Open: approve the re-based Studio procedure (phase 2, step P2-0), and its place in the VPS queue beside O3, F1 and Velvet 001A.
