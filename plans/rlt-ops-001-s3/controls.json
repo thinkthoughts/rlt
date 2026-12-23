@@ -1,0 +1,15 @@
+{
+ "initiative": "RLT-OPS-001 S3, dry-run cleanup plan",
+ "registered": "2026-12-23",
+ "status": "D1 to D10 were registered in ../rlt-ops-001/controls.json. These eight were added before plan.py was written",
+ "controls": [
+  {"id": "L1", "case": "Rust build folders and Lake builds and packages; the same without their lock file; Python environments, Node packages, toolchains, tool caches", "required": "only the first two kinds, with sources and lock file present, are candidates; the rest is listed for review with its size"},
+  {"id": "L2", "case": "A Lake package with a local change, a local commit, a stash, another revision than the manifest, an unlisted package, or extra ignored files", "required": "kept"},
+  {"id": "L3", "case": "A build folder holds an executable whose digest appears in any record in the home folder", "required": "kept, and the record is named"},
+  {"id": "L4", "case": "Folders of open gates, hidden folders, and folders named in a service or scheduled job", "required": "kept"},
+  {"id": "L5", "case": "Savings with hard links inside the item, and with links from outside", "required": "counted once; links from outside count as zero; the sum equals the space measured on the test tree"},
+  {"id": "L6", "case": "Processes, Docker or files that cannot be looked at", "required": "an unreadable item is kept; a limited view is stated in the plan and in the summary"},
+  {"id": "L7", "case": "The source of the planner", "required": "no call that writes, moves, deletes or changes a file; Docker and git are only asked read-only questions"},
+  {"id": "L8", "case": "Something inside a build folder changed within the last day", "required": "kept"}
+ ]
+}
