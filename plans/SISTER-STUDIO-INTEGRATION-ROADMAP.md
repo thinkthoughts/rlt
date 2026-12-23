@@ -1,6 +1,6 @@
 # sister.now and RLT Studio: phased integration roadmap
 
-2026-12-22 · Roadmap 001 · **PROPOSED, for Dan's review.** Planning only: no code, site or accepted evidence changed. Each phase needs its own registration and approval.
+2026-12-22 · Roadmap 001 · **Phase 1 approved 2026-12-22 and built as a candidate for review; phases 2–4 PROPOSED.** Each phase needs its own registration and approval.
 
 ## Recommendation
 
@@ -110,6 +110,6 @@ OXI O4, SDK-004D, Veil, CSLib, an OxiLean or adapter correction for F1, promotio
 
 ## Decisions for Dan
 
-1. Approve phase 1 for registration, with RLT-RL-001B–D2 or another accepted record.
-2. Approve the wording change from `Registered` to `Draft`, and what happens to the loopback link.
-3. Decide whether the Studio rerun on the VPS follows O3, F1 and Velvet 001A.
+1. *Decided 2026-12-22:* phase 1 approved, with RLT-RL-001B–D2.
+2. *Decided 2026-12-22:* rows say `Draft`, and the public loopback links are removed.
+3. Open: decide whether the Studio rerun on the VPS follows O3, F1 and Velvet 001A.
