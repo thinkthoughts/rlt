@@ -1,0 +1,24 @@
+{
+ "kind": "developer run, not independent",
+ "date": "2026-12-23",
+ "python": [
+  "3.10",
+  "3.13"
+ ],
+ "object_store": "moto stand-in answering HEAD with 403; no real provider tested by the developer",
+ "tests": 16,
+ "altered_copies_caught": 24,
+ "controls": {
+  "F1": "PASS",
+  "F2": "PASS",
+  "F3": "PASS",
+  "F4": "PASS",
+  "F5": "PASS",
+  "F6": "PASS",
+  "F7": "PASS",
+  "F8": "PASS",
+  "F9": "PASS",
+  "F10": "PASS"
+ },
+ "files": "see SHA256SUMS"
+}
