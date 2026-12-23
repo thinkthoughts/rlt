@@ -1,0 +1,17 @@
+{
+ "initiative": "RLT-OPS-001-B2-F1, existence check on Backblaze B2",
+ "registered": "2026-12-23",
+ "status": "registered before b2send.py was written",
+ "controls": [
+  {"id": "F1", "case": "The accepted archive.py against a store that answers HEAD on a missing object with 403", "required": "reproduces the reported refusal; nothing uploaded"},
+  {"id": "F2", "case": "The same store with the correction, the same key and the same settings", "required": "one upload, read back, lock confirmed, copy counted; also if HEAD is refused for objects that exist"},
+  {"id": "F3", "case": "An object with this name exists already, or existed and is hidden", "required": "refused; nothing uploaded"},
+  {"id": "F4", "case": "The listing is refused, fails, is cut short, or answers for another prefix", "required": "refused; nothing uploaded; never read as absence"},
+  {"id": "F5", "case": "Before any upload: the listing must find the locked test object from check-store, read its lock and its bytes, and find nothing under a random name", "required": "any miss refuses; nothing uploaded"},
+  {"id": "F6", "case": "Another version of the same name appears during the upload, or the listed size differs", "required": "refused; copy not counted"},
+  {"id": "F7", "case": "After the upload: no lock, a weaker or shorter lock, wrong bytes, or the object stays out of the listing", "required": "refused; copy not counted; receipt unchanged"},
+  {"id": "F8", "case": "Any delete call, any change of a lock, any bypass of governance", "required": "stopped inside the client before it is sent; none is attempted in a whole run"},
+  {"id": "F9", "case": "archive.py differs from the version accepted in part A, or check-store has not passed for these settings and this key", "required": "refused; nothing uploaded"},
+  {"id": "F10", "case": "The check command", "required": "makes every test that comes before an upload, uploads nothing, and leaves the receipt unchanged"}
+ ]
+}
