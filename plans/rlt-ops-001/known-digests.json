@@ -1,0 +1,20 @@
+{
+ "note": "Public digests of accepted executables and evidence archives, copied from acceptance records. Incomplete by design: absence from this list never makes a file removable.",
+ "executables": {
+  "5f9be0b94b3aedb001b63303f01b68b01a590033491e7471b1b89496070bb776": "RLT kernel, permanent installation 001",
+  "ae23a89ff768fe66e0546eca2ed65a491bc31dce0ec9816f42b150556e9a3443": "OxiLean 0.1.7, permanent installation 001",
+  "47b474c3382e9366913acceb156f98a445f1d21a8a84948ebb689001b4757575": "OxiLean 0.1.7, accepted under O1 and O2",
+  "ddd38910c8291cd495b416665e4abfb320fe56761473ebe3c8309250be1ecd1c": "Nanoda pinned, accepted under O2",
+  "73161a30ff6177f45d79160519a14c1e8e1b929f3c4c3c3aae760814d2b3823c": "Nanoda patched, accepted under O2"
+ },
+ "archives": {
+  "b5a6504ed220c46cded87b85f9d5a57b065d21baf9440e918279e42db3ed0460": "SDK-004C Correction 001",
+  "e3324ce2c3225e3c5576deea775ed32f70845647818ca6d8e24c2a7525c6ad9e": "OXI-001 O1",
+  "a75ce7b309d89381c7913ad54a99a35312150386ff428861f06b8e0a3665a454": "OXI-001 O2",
+  "647ab4a7a08cf4747f600258bc2da8a0fe2c6e32b92268ac07871f1d6d858f90": "RLT-RL-001A (copy in Git)",
+  "2ee3949d00f14f65e38654d124bcb68e76c99b6da834b420fc3bc1c78a656a55": "RLT-RL-001B-D2 (copy in Git)",
+  "98ccf79ec00fb80ad11e45f29a8b050b158ce73af88513af308a559bac58deb8": "RLT-BH-001C-R2, reported by the operator; server copy only",
+  "a40c03d82aebdbd2b03e0c3954bd4bbbbb4601cf37f3fe538492d8f5b4a5cbab": "RLT-BH-001A, reported by the operator; server copy only",
+  "b6751a05536edb113962f27c10e4f16c582abbb06e89228dda4761eec5782858": "RLT-BH-001B, reported by the operator; server copy only"
+ }
+}

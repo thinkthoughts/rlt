@@ -1,0 +1,132 @@
+{
+ "initiative": "RLT-OPS-001",
+ "registered": "2026-12-23",
+ "status": "registered before implementation; none has been run",
+ "controls": [
+  {
+   "id": "P1",
+   "case": "Preflight: free space one byte under need plus reserve",
+   "required": "BLOCKED; nothing started"
+  },
+  {
+   "id": "P2",
+   "case": "Preflight: output, temporary and Docker folders on different disks",
+   "required": "each disk checked"
+  },
+  {
+   "id": "P3",
+   "case": "Preflight: procedure without a resource file",
+   "required": "BLOCKED"
+  },
+  {
+   "id": "P4",
+   "case": "Preflight result used as a verification result",
+   "required": "refused; the check stays NOT_RUN"
+  },
+  {
+   "id": "P5",
+   "case": "Space falls below the reserve during a run",
+   "required": "run stopped, logs kept, INCOMPLETE; never FAIL or PASS"
+  },
+  {
+   "id": "K1",
+   "case": "Cache entry with one changed byte",
+   "required": "refused before use"
+  },
+  {
+   "id": "K2",
+   "case": "Cache entry for the right version name and the wrong revision or lock file",
+   "required": "refused"
+  },
+  {
+   "id": "K3",
+   "case": "A job tries to write into a shared cache entry",
+   "required": "write fails; entry digest unchanged after the job"
+  },
+  {
+   "id": "K4",
+   "case": "Clean-build procedure given a cache",
+   "required": "refused, or the record says CACHED"
+  },
+  {
+   "id": "K5",
+   "case": "Two jobs build the same missing entry",
+   "required": "one complete entry; no partial entry visible"
+  },
+  {
+   "id": "A1",
+   "case": "Archive with one missing, extra or changed file",
+   "required": "no receipt"
+  },
+  {
+   "id": "A2",
+   "case": "Upload reports success and the downloaded bytes differ",
+   "required": "copy not counted"
+  },
+  {
+   "id": "A3",
+   "case": "Restore into an empty folder, then the project's own seal check",
+   "required": "must pass before the state ARCHIVED"
+  },
+  {
+   "id": "A4",
+   "case": "Two copies with one provider or on the same server",
+   "required": "counts as one"
+  },
+  {
+   "id": "A5",
+   "case": "Archive containing a secret or private path pattern",
+   "required": "stops for Dan's review; nothing uploaded"
+  },
+  {
+   "id": "D1",
+   "case": "Unarchived evidence in the plan, by class, by path or inside a build folder",
+   "required": "plan refused"
+  },
+  {
+   "id": "D2",
+   "case": "Accepted executable inside an old run folder",
+   "required": "whole folder kept"
+  },
+  {
+   "id": "D3",
+   "case": "Item of unknown class",
+   "required": "kept"
+  },
+  {
+   "id": "D4",
+   "case": "Item changed, replaced or linked elsewhere between plan and apply",
+   "required": "apply refused"
+  },
+  {
+   "id": "D5",
+   "case": "Item open in a running process or used by a queued procedure",
+   "required": "kept"
+  },
+  {
+   "id": "D6",
+   "case": "Dry run on a test tree",
+   "required": "byte, time and inode snapshot unchanged"
+  },
+  {
+   "id": "D7",
+   "case": "Apply without the approved plan digest, or with a changed plan",
+   "required": "refused"
+  },
+  {
+   "id": "D8",
+   "case": "Path outside the approved roots, on another disk or through a link",
+   "required": "refused"
+  },
+  {
+   "id": "D9",
+   "case": "Folder of a website, database, deployment backup or other application",
+   "required": "refused"
+  },
+  {
+   "id": "D10",
+   "case": "Docker item addressed by anything but its full identifier",
+   "required": "refused; general prune commands never used"
+  }
+ ]
+}
