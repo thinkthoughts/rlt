@@ -16,7 +16,7 @@ want() { grep -qE -- "$1" "$P/$2.log"; }
 
 source_() { [ "$(git -C "$H" rev-parse HEAD)" = "$COMMIT" ] && [ -z "$(git -C "$H" status --porcelain)" ]; }
 seal() { (cd "$H" && sha256sum --strict -c SHA256SUMS && [ "$(git ls-files | grep -vx SHA256SUMS | sort)" = "$(cut -c67- SHA256SUMS | sort)" ]); }
-prereq() { age --version && age-keygen --version && python3 -c 'import sys; print(sys.version); assert sys.version_info >= (3, 10)'; }
+prereq() { age --version && age-keygen > /dev/null && python3 -c 'import sys; print(sys.version); assert sys.version_info >= (3, 10)'; }
 env_() { python3 -m venv "$P/venv" && "$P/venv/bin/pip" install -q --no-input --disable-pip-version-check --require-hashes --only-binary :all: -r "$H/requirements.txt" && "$P/venv/bin/pip" freeze; }
 tests() { "$P/venv/bin/python" "$H/test_ops.py" -v; code=$?; return $code; }
 bite() { "$P/venv/bin/python" "$H/bite.py"; }

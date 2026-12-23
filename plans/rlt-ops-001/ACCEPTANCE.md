@@ -19,7 +19,7 @@ git checkout --detach COMMIT
 bash plans/rlt-ops-001/acceptance.sh ~/ops-001-a --commit COMMIT
 ```
 
-The commit is in the Priority Register. The developer rehearsal took about one minute; on your server the search through your home folder will take longer. It needs about 0.5 GB while it runs and keeps at least 10 GB free.
+The commit is in the Priority Register. The developer rehearsal took about three minutes on two cores; on your server the search through your home folder will take longer. It needs about 0.5 GB while it runs and keeps at least 10 GB free.
 
 The last line must be `RLT-OPS-001 PART A: PASS`. Please send the screen output, or the `evidence` folder. **Keep `private` to yourself:** it lists your folder names. It also holds the survey (`T10.log`) and the backend measurement (`T09.log`), which you will want to read.
 
