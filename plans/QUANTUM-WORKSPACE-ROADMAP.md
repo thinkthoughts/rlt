@@ -55,13 +55,13 @@ quantum.sister.now serves a 779-byte page with a heading, a motto and a footer. 
 
 ## Findings that shape the plan
 
-1. **Marqov needs a correction before it is shown.** On 2026-12-21 the maintainer added a commit to our open [pull request 337](https://github.com/marqov-dev/marqov-sdk/pull/337). It removes our statement that `MarqovDevice.run` refuses an empty circuit, and credits issue 335 by Sanjana Kumari as the first report. Our sealed report lists that refusal as executed. The numerical results are separate from this. *Next:* repeat the one case on the pinned and current source, then publish an addendum with the credit; the sealed files stay as they are.
+1. **Marqov: corrected 2026-12-23.** The maintainer removed our statement that `MarqovDevice.run` refuses an empty circuit from [pull request 337](https://github.com/marqov-dev/marqov-sdk/pull/337), and credited pull request 335 by Sanjana Kumari as the first report. We repeated the case. The recorded error is real, but it comes from the Amazon Braket SDK under the `local` backend; Marqov itself passes an empty circuit on to an AWS device, and refuses it for Azure. [Addendum 001](https://github.com/thinkthoughts/marqov-sdk/blob/rlt-marqov-001-addendum-001/research/marqov-001-addendum-001/README.md) records this and the credit. The sealed files are unchanged. An earlier version of this roadmap called #335 an issue; it is a pull request.
 2. **The best separation example is our BH work.** It records mathematics, computation and physics as different layers, and leaves the physics unassessed.
 3. **QEC-002 is the cleanest first record.** It is accepted, merged, small, and its headline honestly mixes two strengths of proof.
 
 ## RLT-RV integration requirements from the quantum work
 
-Proposed for the [backlog](https://github.com/thinkthoughts/rlt-rv/blob/main/BACKLOG.md). No ID is assigned and nothing is implemented until Dan approves.
+**Registered 2026-12-23** in the [backlog](https://github.com/thinkthoughts/rlt-rv/blob/main/BACKLOG.md) at `e66213a`, with Dan's approval: A extends RV-DEV-011, E extends 003, F extends 013, G extends 009, H extends 006; B is RV-DEV-014; C and D are RV-DEV-015. Nothing is implemented. The last column shows the state before that.
 
 | Requirement | Source | Backlog today |
 |---|---|---|
@@ -80,8 +80,8 @@ QSN-001 needs none of these. A to C matter before Studio exports quantum records
 
 | Step | Deliver | Depends on | Gate |
 |---|---|---|---|
-| **Q1 · QSN-001** | the live page brought into Git; one record, QEC-002, in four lanes; read-only | Dan's approval of the registration | Dan rebuilds the record and reads the page |
-| **Q2 · Corrections and requirements** | Marqov addendum; requirements A–H reviewed and given IDs | Dan's approval | addendum replayed; backlog entry merged |
+| **Q1 · QSN-001** (built 2026-12-23, undeployed) | the live page brought into Git; one record, QEC-002, in four lanes; read-only | Dan's approval of the registration | Dan rebuilds the record and reads the page |
+| **Q2 · Corrections and requirements** (done 2026-12-23; addendum replay open) | Marqov addendum; requirements A–H reviewed and given IDs | Dan's approval | addendum replayed; backlog entry merged |
 | **Q3 · More records** | BH-001, then LeanQEC 001B, then Marqov, one at a time | Q1 in use; LeanQEC accepted on the VPS; Marqov corrected; authors' names and wording approved by Dan | each record rebuilt from its pin |
 | **Q4 · First new quantum check** | RLT-STIM-001A and B on a few one- and two-qubit circuits: expected error signatures written down first, then compared with Stim | Q1; own registration | expected values fixed before Stim runs |
 | **Q5 · Quantum drafts and Studio** | the sister.now draft file with a lane chosen for each question; Studio export of lanes | sister phases 2 and 3 accepted; requirements A–C | as registered there |
@@ -100,9 +100,8 @@ Candidates kept in the queue: QEC-002c (exact minimum and the longer census), th
 
 Hosted Studio, accounts, running checkers or simulators on the site, OXI O4, SDK-004D, F1-C1, Veil, CSLib, upstream contact, and private collaborations.
 
-## Decisions for Dan
+## Decisions
 
-1. Approve QSN-001 for implementation, or choose another first record.
-2. Approve the Marqov check and addendum (Q2). I suggest doing it soon, since the pull request is open.
-3. Approve registering requirements A–H in the RLT-RV backlog.
-4. Put LeanQEC 001B in the VPS queue. I suggest after Studio 002.
+Dan approved all four on 2026-12-23: QSN-001 with QEC-002 as the first record, the Marqov addendum, requirements A–H, and LeanQEC 001B in the acceptance queue after Studio 002.
+
+Open: Dan's review of the [QSN-001 candidate](https://github.com/thinkthoughts/quantum/blob/qsn-001-candidate/docs/QSN-001-REVIEW.md). Merging and deployment are separate decisions.
