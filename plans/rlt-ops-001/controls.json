@@ -1,7 +1,7 @@
 {
  "initiative": "RLT-OPS-001",
  "registered": "2026-12-23",
- "status": "registered before implementation; none has been run",
+ "status": "25 registered 2026-12-23 at a3078a1; 15 added the same day with Dan's conditions, before any of these tools was written",
  "controls": [
   {
    "id": "P1",
@@ -127,6 +127,96 @@
    "id": "D10",
    "case": "Docker item addressed by anything but its full identifier",
    "required": "refused; general prune commands never used"
+  },
+  {
+   "id": "A6",
+   "case": "A file changed or added while it is being packed",
+   "required": "no archive, no receipt",
+   "added": "amendment 1"
+  },
+  {
+   "id": "A7",
+   "case": "The server's key material and disk during packing",
+   "required": "only the public key is there; no unencrypted copy is written; the archive opens only with the private key",
+   "added": "amendment 1"
+  },
+  {
+   "id": "A8",
+   "case": "A bucket without versioning, without deletion lock, or with a shorter lock than asked",
+   "required": "copy not counted",
+   "added": "amendment 1"
+  },
+  {
+   "id": "A9",
+   "case": "The server's key tries to delete a locked version or shorten its lock",
+   "required": "refused by the store; the version still reads back",
+   "added": "amendment 1"
+  },
+  {
+   "id": "A10",
+   "case": "A second upload under an existing name",
+   "required": "refused by the tool; the earlier version stays readable",
+   "added": "amendment 1"
+  },
+  {
+   "id": "A11",
+   "case": "Restore of an archive with an absolute path, a parent path, a link, a device or a repeated name",
+   "required": "refused",
+   "added": "amendment 1"
+  },
+  {
+   "id": "A12",
+   "case": "A receipt without one of its two copies, its lock date or its restore, or with digests that disagree",
+   "required": "not ARCHIVED; the public receipt names no storage location",
+   "added": "amendment 1"
+  },
+  {
+   "id": "B1",
+   "case": "An accepted executable that is missing or has another digest",
+   "required": "reported MISSING; the run is INCOMPLETE",
+   "added": "amendment 1"
+  },
+  {
+   "id": "B2",
+   "case": "Protecting a backend that sits inside an old run folder",
+   "required": "copy equals the accepted digest, is read-only and has its provenance record; the original is unchanged",
+   "added": "amendment 1"
+  },
+  {
+   "id": "B3",
+   "case": "A protected copy altered, or its provenance removed, afterwards",
+   "required": "check fails",
+   "added": "amendment 1"
+  },
+  {
+   "id": "B4",
+   "case": "An executable with a backend's name and an unknown digest",
+   "required": "listed for review, never called accepted",
+   "added": "amendment 1"
+  },
+  {
+   "id": "P6",
+   "case": "A transitional budget that is unapproved, expired, already used, or for another procedure or commit",
+   "required": "BLOCKED",
+   "added": "amendment 1"
+  },
+  {
+   "id": "P7",
+   "case": "An approved transitional budget",
+   "required": "may go below the 20 GB reserve, never below its own floor",
+   "added": "amendment 1"
+  },
+  {
+   "id": "P8",
+   "case": "A procedure whose disk need was never measured",
+   "required": "BLOCKED without a budget that sets a ceiling",
+   "added": "amendment 1"
+  },
+  {
+   "id": "P9",
+   "case": "Two heavy jobs at once",
+   "required": "the second is BLOCKED",
+   "added": "amendment 1"
   }
  ]
 }

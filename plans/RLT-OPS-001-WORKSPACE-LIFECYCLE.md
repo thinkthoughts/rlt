@@ -1,20 +1,30 @@
 # RLT-OPS-001: research workspace and artifact lifecycle
 
-Registered 2026-12-23 at Dan's request. **Priority P0. Design for review.** Nothing here has run on the server, and nothing has been deleted. The only code is a [survey](rlt-ops-001/survey.py) that reads and prints.
+Registered 2026-12-23 at Dan's request. **Priority P0. APPROVED by Dan on 2026-12-23 with the conditions below.** None of our tools has run on the server, and none of them deletes anything.
+
+## Conditions of approval (Dan, 2026-12-23)
+
+1. The offsite archive is encrypted, versioned object storage with deletion protection, plus an independent encrypted copy on a disk Dan controls. The workflow is prepared before a provider is chosen.
+2. The long-term reserve is 20 GB, and archived evidence stays on the server for 30 days. Transitional budgets below the reserve are allowed when explicitly approved, while storage is being reclaimed.
+3. Archival, restore tests and backend protection come before automated cleanup.
+
+**Storage today, reported by Dan:** 7.2 GB of regenerable Mathlib artifacts reclaimed, evidence integrity verified, 17 GB available. We have not seen the commands or the check output.
 
 ## The problem
 
-The 200 GB server is 96% full (reported by Dan, 2026-12-23), so roughly 8 GB is free. Its 14 GiB of available memory does not help, because our builds and evidence live on disk. This blocks acceptance work directly:
+When this was registered, the 200 GB server was 96% full. After Dan's first reclaim it has 17 GB available. Its 14 GiB of available memory does not help, because our builds and evidence live on disk.
 
-| Queue | Needs free | Fits in about 8 GB? |
+| Queue | Disk need | With 17 GB available |
 |---|---|---|
-| OXI O3 | 6 GiB, checked by its own procedure | barely; leaves about 1 to 2 GB |
-| OXI F1 | almost nothing; reads O3's output | yes |
-| Studio 002 | 3 GiB | yes |
-| LeanQEC 001B | 15 GB | **no** |
-| Velvet 001A | about 3.2 GiB, mostly a toolchain | yes, by itself |
+| OXI O3 | **never measured** | needs a budget with a ceiling |
+| OXI F1 | almost nothing; reads O3's output | needs a budget |
+| Studio 002 | 3 GiB, checked by its own procedure | needs a budget |
+| LeanQEC 001B | about 15 GB | **waits**: it would leave about 2 GB |
+| Velvet 001A | about 3.2 GiB, mostly a toolchain | needs a budget |
 
-"Fits" is not "safe". A full disk can cut off logs in the middle of a run.
+Every row is below the 20 GB reserve today, so each run needs a budget that Dan approves.
+
+*Correction, 2026-12-23:* the first version gave O3 a need of 6 GiB "checked by its own procedure". That figure belongs to the first Studio procedure. O3 states no disk need.
 
 ## What our repositories show
 
@@ -70,13 +80,14 @@ The public receipt holds a digest and a project name, never storage addresses or
 | Accepted backend | permanently | one copy, with provenance |
 | Cache | while accepted or queued work refers to it | not needed |
 
-Every quarter, one randomly chosen archive is restored and checked again. A failed restore stops all cleanup. The 30 days are my proposal.
+Every quarter, one randomly chosen archive is restored and checked again. A failed restore stops all cleanup. The 30 days were approved on 2026-12-23.
 
 ### 4. Resource preflight
 
 Each procedure gets a small resource file: peak disk, disk kept afterwards, files, memory, minutes, tools. Before anything starts, the preflight checks every disk the job will use, including temporary folders and Docker storage.
 
-- A run starts only if peak need plus a reserve is free. Proposed reserve: 20 GB.
+- A run starts only if peak need plus the 20 GB reserve is free, or if a transitional budget covers it.
+- A **transitional budget** names one procedure and commit, a ceiling for the run, a floor of free space that must remain, an approver and an end date. It is used once.
 - Too little space gives `BLOCKED`, and the check stays `NOT_RUN`. It is never a FAIL of the research.
 - During a run, crossing the reserve stops the job and keeps its logs.
 - One heavy job at a time, by a lock.
@@ -102,7 +113,7 @@ Each procedure gets a small resource file: peak disk, disk kept afterwards, file
 | **S4 · first cleanup** | build output and unused caches only | **deletes** | separate approval by plan digest |
 | **S5 · shared caches** | one copy per pinned item | yes | a queued procedure passes with it, marked `CACHED` |
 
-[25 controls](rlt-ops-001/controls.json) are registered before any implementation: preflight, caches, archive and deletion. Approval of this registration does not approve S4.
+[40 controls](rlt-ops-001/controls.json) are registered: 25 with the first version and 15 with the conditions above, each before its tool was written. Approval of this registration does not approve S4.
 
 If S0 shows that archives need more temporary space than is free, they are streamed straight to the other place and the first copy is checked there.
 
@@ -121,10 +132,10 @@ Tests: 9 pass, and five deliberately broken variants were all caught. Only a dev
 
 ## Order in the queue
 
-O3, F1 and Studio 002 can go ahead after S0 confirms the space, each followed by a check of what it left behind. LeanQEC 001B waits until 15 GB plus the reserve is free. No new Lean project starts on this server before S2.
+1. Survey (S0). 2. Archive the server-only evidence, with a restore test (S1). 3. Protect the backends (S2). 4. O3, F1 and Studio 002, each under preflight with an approved budget. 5. LeanQEC 001B when the space is there. Cleanup (S3, S4) follows after 2 and 3, and is not built yet.
 
-## Decisions for Dan
+## Open for Dan
 
-1. Two places for the archive. My suggestion: object storage with versioning and deletion lock, plus an encrypted copy on a disk you own. A private GitHub release would do for small archives.
-2. The 20 GB reserve and the 30-day holding period.
-3. After S0: approve S1 and S2.
+1. The storage provider.
+2. The transitional budgets.
+3. The deletion-lock mode and length.
