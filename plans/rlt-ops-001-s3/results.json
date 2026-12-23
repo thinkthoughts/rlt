@@ -1,0 +1,32 @@
+{
+ "kind": "developer run, not independent",
+ "date": "2026-12-23",
+ "python": [
+  "3.10",
+  "3.13"
+ ],
+ "system": "Ubuntu 24.04, temporary home folders; also one real Cargo build in a folder tree of 300,000 files",
+ "tests": 18,
+ "altered_copies_caught": 39,
+ "controls": {
+  "D1": "PASS",
+  "D2": "PASS",
+  "D3": "PASS",
+  "D4": "PASS on check; NOT_RUN for apply, which is not built",
+  "D5": "PASS",
+  "D6": "PASS",
+  "D7": "PASS on check; NOT_RUN for apply, which is not built",
+  "D8": "PASS",
+  "D9": "PASS",
+  "D10": "PASS",
+  "L1": "PASS",
+  "L2": "PASS",
+  "L3": "PASS",
+  "L4": "PASS",
+  "L5": "PASS",
+  "L6": "PASS",
+  "L7": "PASS",
+  "L8": "PASS"
+ },
+ "files": "see SHA256SUMS"
+}
