@@ -1,6 +1,6 @@
 # sister.now and RLT Studio: phased integration roadmap
 
-2026-12-22 · Roadmap 001 · **Phase 1 approved 2026-12-22 and deployed the same day; phases 2–4 PROPOSED.** Each phase needs its own registration and approval.
+2026-12-22 · Roadmap 001 · **Phase 1 approved 2026-12-22 and deployed the same day; phase 2 approved with conditions; phases 3–4 PROPOSED.** Each phase needs its own registration and approval.
 
 ## Recommendation
 
@@ -83,7 +83,7 @@ Controls to register before writing code:
 - **Why a draft:** `rlt-ws/registration/1` requires a question, pins, budget, artifacts and obligations with expected outcomes. A sister.now row has a name and a specification. The missing parts are shown as missing.
 - **Boundary:** the file holds names, specifications and reading labels. The identifier is left out unless the person includes it. Studio's network rules are unchanged.
 - **Controls:** an incomplete draft cannot register; a draft carrying a status or an executable path is refused; altered, oversized and duplicate-key files are refused; importing runs nothing.
-- **Depends on:** an accepted, re-based Studio procedure on the current Studio (S6). [Proposed registration](https://github.com/thinkthoughts/sister/blob/sister-p2-draft-handoff/docs/SISTER-P2-REGISTRATION.md).
+- **Depends on:** an accepted, re-based Studio procedure on the current Studio (S6). [Registration](https://github.com/thinkthoughts/sister/blob/sister-p2-draft-handoff/docs/SISTER-P2-REGISTRATION.md).
 - *Gate:* independent run of Studio's procedure with the new controls.
 
 ### Phase 3 · Studio exports a record card
@@ -112,4 +112,4 @@ OXI O4, SDK-004D, Veil, CSLib, an OxiLean or adapter correction for F1, promotio
 
 1. *Decided 2026-12-22:* phase 1 approved, with RLT-RL-001B–D2.
 2. *Decided 2026-12-22:* rows say `Draft`, and the public loopback links are removed.
-3. Open: approve the re-based Studio procedure (phase 2, step P2-0), and its place in the VPS queue beside O3, F1 and Velvet 001A.
+3. *Decided 2026-12-22:* the re-based Studio procedure is approved and awaits its independent run, suggested after O3 and F1.
