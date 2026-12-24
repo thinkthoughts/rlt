@@ -1,0 +1,4 @@
+{
+ "note": "Active or queued work, 2026-12-23. A workspace is active if its folder name or a branch in one of its Git repositories contains one of these. The last three hold tools that queued procedures use.",
+ "names": ["rv-006", "oxi-001-o3", "oxi-001-f1", "studio-002", "leanqec", "velvet", "qsn", "sister", "quantum", "rl-001e", "rl-002", "rl-acceptance-002", "kf-002", "kf-003", "refuto-001b", "rlt-ops", "ops-0", "rlt-archive", "oxi-001-o2", "sdk-003-acceptance", "sdk-004b-c1"]
+}

@@ -1,0 +1,77 @@
+{
+ "initiative": "RLT-OPS-002",
+ "registered": "2026-12-23",
+ "status": "registered before migrate.py was written",
+ "controls": [
+  {
+   "id": "M1",
+   "case": "The inventory",
+   "required": "reads only: byte, time and inode snapshot unchanged"
+  },
+  {
+   "id": "M2",
+   "case": "Workspaces with an accepted backend, an active name, a branch rlt-rv-006b, a running process, a container, a service, another application, a change within a day, a reference from active work, a link from elsewhere, or Git data outside",
+   "required": "each protected with its reason; never streamed, never in a plan"
+  },
+  {
+   "id": "M3",
+   "case": "Sizes and ranking",
+   "required": "ordered by what would be freed now; the figure equals the space measured on the test tree"
+  },
+  {
+   "id": "M4",
+   "case": "Streaming a workspace",
+   "required": "the server gets one small receipt and no archive, temporary or final"
+  },
+  {
+   "id": "M5",
+   "case": "Round trip: permissions, times, links, dangling links, hard links, empty folders, unusual names, and Git with staged, unstaged, untracked and stashed work and local branches",
+   "required": "all equal after the restore; Git gives the same answers"
+  },
+  {
+   "id": "M6",
+   "case": "Stream cut off, workspace changed since the inventory or while streaming, archive altered or shortened, another key",
+   "required": "refused; nothing counted; no finished file appears"
+  },
+  {
+   "id": "M7",
+   "case": "Evidence inside a build folder: logs, seals, archives, or an executable whose digest a record names",
+   "required": "goes into core and onto the list of files that stay when the build folder goes"
+  },
+  {
+   "id": "M8",
+   "case": "An archive with absolute or parent paths, repeated names, or entries that its manifest lacks",
+   "required": "refused"
+  },
+  {
+   "id": "M9",
+   "case": "Restoring onto a disk that cannot hold permissions or links",
+   "required": "refused before anything is written"
+  },
+  {
+   "id": "M10",
+   "case": "Evidence upload: right bytes, other bytes, cut off, name already used, several parts without the parts test",
+   "required": "only the first is stored and counted; wrong bytes are never completed as an object; the lock is confirmed"
+  },
+  {
+   "id": "M11",
+   "case": "The plan: builds without a proven copy, core before 30 days, changed, unconfirmed or protected workspaces",
+   "required": "waiting, with the reason or date; never listed as removable"
+  },
+  {
+   "id": "M12",
+   "case": "The source",
+   "required": "no call that removes a folder or evidence; only its own unfinished file on the Mac may be dropped"
+  },
+  {
+   "id": "M13",
+   "case": "Possible private data in core; a private age key anywhere in core",
+   "required": "stops until reviewed by code; the key always refuses"
+  },
+  {
+   "id": "M14",
+   "case": "Any accepted tool that this one builds on differs",
+   "required": "refused"
+  }
+ ]
+}
