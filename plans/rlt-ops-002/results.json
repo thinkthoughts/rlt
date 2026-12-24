@@ -1,0 +1,29 @@
+{
+ "kind": "developer run, not independent",
+ "date": "2026-12-23",
+ "python": [
+  "3.10",
+  "3.13"
+ ],
+ "system": "Linux only; ssh, the Mac and Backblaze are stand-ins",
+ "tests": 20,
+ "altered_copies_caught": 43,
+ "rehearsal": "one workspace of 50,000 files and 1.5 GB, streamed and restored, 50,107 entries equal",
+ "controls": {
+  "M1": "PASS",
+  "M2": "PASS",
+  "M3": "PASS",
+  "M4": "PASS",
+  "M5": "PASS",
+  "M6": "PASS",
+  "M7": "PASS",
+  "M8": "PASS",
+  "M9": "PASS",
+  "M10": "PASS",
+  "M11": "PASS",
+  "M12": "PASS",
+  "M13": "PASS",
+  "M14": "PASS"
+ },
+ "files": "see SHA256SUMS"
+}
