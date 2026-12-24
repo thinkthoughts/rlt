@@ -76,6 +76,13 @@ quantum.sister.now serves a 779-byte page with a heading, a motto and a footer. 
 
 QSN-001 needs none of these. A to C matter before Studio exports quantum records.
 
+**Update 2026-12-24 · requirement B.** It is registered as RLT-RV-008, with [amendment 001](https://github.com/thinkthoughts/rlt-rv/blob/ee249cdba80bc5c4cdcef62027737b0bf2bdb3c3/docs/evidence/rlt-rv-008/amendment-001/AMENDMENT-001.md); nothing is implemented. For this site it means:
+
+- **Fitted error rates** stand in the execution lane, called fitted, with links to the shot records below them.
+- **Shots logged by a real processor** in live mode can be raw data. The same layout written by a simulator, also one with a device's noise model, is a simulation. This covers Stim in step Q4.
+- `OBSERVED` corresponds to a measurement graded documented or corroborated. The observation lane of QSN-001 stays empty, and its candidate is unchanged.
+- **Step Q6 is milestone RV-DEV-014-M1:** open, none held.
+
 ## Steps
 
 | Step | Deliver | Depends on | Gate |
