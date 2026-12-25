@@ -1,0 +1,6 @@
+rejected  a mask dropped from Z7.txt
+rejected  a false boundary certificate
+rejected  a boundary in place of the weight-10 cycle
+rejected  a shortened search result
+rejected  an incomplete count of subsets
+NEGATIVES=PASS

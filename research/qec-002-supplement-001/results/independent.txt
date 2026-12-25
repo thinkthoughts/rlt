@@ -1,0 +1,13 @@
+ok    exhaustive search visited every subset of weight <= 7: 8140616224
+ok    second search agrees: 46 cycles, 63676 partial sets
+ok    all are cycles of weight <= 7
+ok    the list equals Z7.txt: 46; weights [0, 6]
+ok    the 45 nonzero cycles are the 45 face generators, so all 46 are boundaries
+ok    the 46 recorded certificates
+ok    d1 d2 = 0
+ok    ranks: (41, 41)
+ok    k = 90 - 41 - 41: 8
+ok    weight-10 vector is a cycle: 10
+ok    it is outside the boundaries, by rank
+ok    and by its certificate
+INDEPENDENT_CHECK=PASS
