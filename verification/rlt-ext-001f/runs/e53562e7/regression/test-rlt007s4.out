@@ -1,0 +1,17 @@
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running tests/rlt007s4.rs (target/release/deps/rlt007s4-a80737e9918844eb)
+
+running 10 tests
+test a_sample_of_certificates_is_accepted ... ok
+test a_missing_or_modified_certificate_is_never_accepted ... ok
+test every_rejected_case_is_refused_for_its_reason ... ok
+test deps_agrees_with_check_on_the_committed_rejects ... ok
+test records_are_current_and_an_altered_source_pin_is_refused ... ok
+test statement_guards_pass_the_kernel_and_fail_the_rebuild ... ok
+test the_33_summaries_state_exactly_the_approved_omissions ... ok
+test the_generator_reproduces_every_output_and_refuses_altered_inputs ... ok
+test the_manifest_pins_1485_certificates_with_the_approved_statements ... ok
+test summaries_are_accepted_within_the_citation_budget ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 76.67s
+

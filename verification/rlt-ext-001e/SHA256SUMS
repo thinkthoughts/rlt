@@ -1,0 +1,17 @@
+96826102e993c080053b812a7b08f6fe0dd97beb56357ed5f7e110f57be5a80e  ./INTAKE.tsv
+f25ee3a535662946296e58e49d368c2f6748a51ff6ba6d9e5383e9eba9a4e337  ./README.md
+ecdcb11c3057b0f65f31d5eed82a8503d0e6f22646ff68468e58a7bad81c3b49  ./archive/SHA256SUMS
+5c8e78f8ab1bcb597265bf32f236c1df188e3866c0f7fdaca25031f7151f530e  ./archive/python-environment.txt
+634e6e6666befad95fbc5f63465bbe86619b6a038c71a9450c83de2bca0fa7e9  ./archive/strict-comparison/compare.log
+df230b6390d4f4e7b8b686b8f5297dbaf9c4d1908057e24805bf779fdfeab656  ./archive/strict-comparison/summary.tsv
+b926c72388a9647a0114023da01ff8380ae46fd60b614c52e2e4b0527c6763df  ./archive/vps-full-regression-serial.log
+573d1d03ca6852f7b0f741083db0c3b94c1f08fd3bb6620590a029e279f685cb  ./archive/vps-full-regression.log
+86ba7b499018e1f8f1e16e95c7f3f890304e612c0b04fee5b9ef4e43da087405  ./archive/vps-h1-baseline.log
+ea663360e16f644a49964d5b30f819fe60d7f3ff9bb6e974cf02da255658b778  ./archive/vps-h1-isolated.log
+24d2f01494a94d19ee7b4283c0c7888da20bfbef6618280f7d70ab038077b2ae  ./archive/vps-h1-repeat.log
+df72e010c16c6e15d8bb670670c42466636529170abe9ecb95aaa9cd27c4a96e  ./archive/vps-mutants.log
+7fc69c7279442a1a0f09fd40229a478d32073c9c4aeefa58131275e6301d8fa6  ./archive/vps-mutants.tsv
+7fc1b63297bac547a0abc2375099ee7cf97f3163c8fcecf2bd16cbb42e41338b  ./archive/vps-quick-gates-schema.log
+b5c3086bb44739f9fb0fee8a9d20bf9f9b880c8c8bb361a21aac9bba58c899e4  ./archive/vps-quick-gates.log
+b5ed4d16299218efed68e5c20565078212ba4a40b4012bd7e622beba21c8b98f  ./archive/vps-strict-comparison.log
+1a39e6de8ba668d8d96427d4036557ebb15b74758da1f3a803ad89b4998fd069  ./ext-001e-vps-evidence.tar.gz

@@ -1,0 +1,3 @@
+PASS external/records/floatspec-rlt-fp-001c.yaml: all rules hold (git: remote, ancestry, blobs)
+PASS external/records/floatspec-rlt-fp-001d.yaml: all rules hold (git: remote, ancestry, blobs)
+RESULT all checks hold

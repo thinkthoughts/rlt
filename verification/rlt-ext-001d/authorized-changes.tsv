@@ -1,0 +1,42 @@
+# RLT-EXT-001D: every change a candidate may carry relative to each base.
+# Fields: base commit, git status letters allowed, path glob (fnmatch).
+# scripts/verify-ext-001d.sh refuses any other M, D, R, C, T or A entry of
+# `git diff --name-status BASE HEAD`. Native files (kernel, syntax, axiom
+# sets, certificates, records, existing tests and docs) appear nowhere here.
+#
+# Relative to the native baseline (main before RLT-EXT-001):
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	M	cli/src/lib.rs
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	M	cli/src/main.rs
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	cli/src/external.rs
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	cli/tests/external.rs
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	docs/RLT-EXT-001*.md
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	external/*
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/check-external.py
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/verify-ext-001.sh
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/verify-ext-001d.sh
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/ext-probes.py
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/ext-mutants.py
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/compare-outputs.py
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	scripts/compare-ext-001d.sh
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	verification/rlt-ext-001c/*
+58f1d40b3e07fb0e2681e5208da319a1f388a7ce	A	verification/rlt-ext-001d/*
+#
+# Relative to the RLT-EXT-001 candidate:
+5b6495fa53311bf798fb534a32f8d0295c1b3593	M	cli/src/external.rs
+5b6495fa53311bf798fb534a32f8d0295c1b3593	M	cli/tests/external.rs
+5b6495fa53311bf798fb534a32f8d0295c1b3593	M	external/README.md
+5b6495fa53311bf798fb534a32f8d0295c1b3593	M	external/records/floatspec-rlt-fp-001c.yaml
+5b6495fa53311bf798fb534a32f8d0295c1b3593	M	external/records/floatspec-rlt-fp-001d.yaml
+5b6495fa53311bf798fb534a32f8d0295c1b3593	M	scripts/check-external.py
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	docs/RLT-EXT-001D-*.md
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	docs/RLT-EXT-001-REPORT-CORRIGENDUM.md
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	external/registry.yaml
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	external/schema/rlt-external-2.schema.json
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	external/replays/*
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	scripts/verify-ext-001d.sh
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	scripts/ext-probes.py
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	scripts/ext-mutants.py
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	scripts/compare-outputs.py
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	scripts/compare-ext-001d.sh
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	verification/rlt-ext-001c/*
+5b6495fa53311bf798fb534a32f8d0295c1b3593	A	verification/rlt-ext-001d/*

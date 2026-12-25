@@ -1,0 +1,24 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/m3c.rs (target/release/deps/m3c-ddd17683588efb32)
+
+running 17 tests
+test a_cited_file_is_checked_on_the_bytes_it_was_hashed_from ... ok
+test a_cited_theorem_under_another_convention_is_refused ... ok
+test a_proof_made_only_of_a_citation_uses_no_inference_rule ... ok
+test accepted_proofs_are_unconditional_theorems_under_robinson_q ... ok
+test citation_chains_are_bounded ... ok
+test citation_paths_with_dot_or_empty_components_are_refused ... ok
+test cr14_edited_definitions_break_their_pin_for_m3c_files ... ok
+test cr23c_symlinked_citation_paths_are_refused ... ok
+test ct1_axiom_instances_match_the_scheme ... ok
+test ct2_free235_is_the_conjunction_of_the_three_cited_goals ... ok
+test ct3_cites_lines_carry_hash_goal_gamma_set_and_axioms ... ok
+test kernel_cite_is_bookkeeping_not_a_rule ... ok
+test kernel_refuses_a_cited_theorem_on_a_foreign_axiom ... ok
+test kernel_refuses_a_conditional_or_parametric_cited_theorem ... ok
+test rejected_cases_fail_for_their_stated_reason ... ok
+test rules_used_names_only_kernel_rules_and_citations_are_listed_apart ... ok
+test citation_work_is_bounded ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.30s
+

@@ -1,0 +1,18 @@
+inventory: 3 files identical (1 generated); commands: 3 planned, 3 completed, 3 identical, 0 differ, 0 incomplete; exit 0
+inventory: 3 files identical (1 generated); commands: 3 planned, 3 completed, 2 identical, 1 differ, 0 incomplete; exit 1
+inventory: 3 files identical (1 generated); commands: 3 planned, 3 completed, 2 identical, 1 differ, 0 incomplete; exit 1
+inventory: 3 files identical (1 generated); commands: 3 planned, 3 completed, 2 identical, 1 differ, 0 incomplete; exit 1
+inventory: 3 files identical (1 generated); commands: 3 planned, 3 completed, 2 identical, 1 differ, 0 incomplete; exit 1
+inventory: 3 files identical (1 generated); commands: 3 planned, 2 completed, 2 identical, 0 differ, 1 incomplete; exit 2
+inventory: 1 file(s) differ (first: tests/rlt006/gen/c.rlt); see /tmp/compare-selftest-z2bz21mh/out-gen/summary.tsv
+inventory: 1 file(s) differ (first: tests/rlt006/gen/c.rlt); see /tmp/compare-selftest-z2bz21mh/out-missing/summary.tsv
+# compare-outputs self-test
+PASS	binary difference: none	exit 0 (want 0)
+PASS	binary difference: stdout	exit 1 (want 1)
+PASS	binary difference: stderr	exit 1 (want 1)
+PASS	binary difference: exit	exit 1 (want 1)
+PASS	binary difference: write	exit 1 (want 1)
+PASS	binary difference: hang	exit 2 (want 2)
+PASS	generated certificate content differs	exit 1 (want 1)
+PASS	generated certificate missing	exit 1 (want 1)
+# RESULT every difference detected

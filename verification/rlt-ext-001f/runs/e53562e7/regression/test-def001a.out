@@ -1,0 +1,30 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/def001a.rs (target/release/deps/def001a-8613ed633daf2d83)
+
+running 23 tests
+test dr02_an_exact_copy_of_a_registered_file_at_another_path_is_refused ... ok
+test dr03_a_layout_only_variant_shares_content_identity_and_is_refused ... ok
+test dr04_an_edited_registered_file_is_refused_even_with_the_header_updated ... ok
+test dr05_a_registry_edit_without_a_new_binary_refuses_every_nat_fun_check ... ok
+test dr06_registry_and_file_edited_together_still_need_the_binary_pin ... ok
+test dr07_a_file_whose_id_convention_or_domain_differs_from_its_entry_is_refused ... ok
+test dr08_defines_must_list_exactly_the_computed_identities ... ok
+test dr01_a_second_file_claiming_id_double_is_refused_on_every_authoritative_path ... ok
+test dr10_duplicate_ids_shared_paths_and_unplain_paths_are_refused ... ok
+test dr11_symbolic_links_are_refused_for_the_registry_and_for_definitions ... ok
+test dr12_unknown_keys_duplicate_keys_and_other_versions_are_refused ... ok
+test dr09_one_name_with_two_content_identities_is_refused ... ok
+test dr13_the_nat_def_entry_must_equal_pinned_definitions ... ok
+test dr14_registered_names_stay_disjoint_from_rules_axioms_and_nat_def_names ... ok
+test dr15_an_exploratory_certificate_cannot_be_cited ... ok
+test dr16_an_exploratory_discovery_record_is_refused_by_verify ... ok
+test dr17_records_libraries_and_composition_recheck_registration_from_bytes ... ok
+test dr18_removing_the_exploratory_header_line_gains_nothing ... ok
+test dr19_exploratory_output_never_overwrites_a_tracked_file ... ok
+test dr21_a_malformed_unregistered_file_keeps_its_parse_message ... ok
+test dr22_the_python_cross_check_agrees_and_detects_a_mutated_canonical_text ... ok
+test dr20_the_flag_changes_nothing_for_registered_definitions ... ok
+test the_committed_registry_is_consistent_and_its_identities_are_the_specified_ones ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.81s
+

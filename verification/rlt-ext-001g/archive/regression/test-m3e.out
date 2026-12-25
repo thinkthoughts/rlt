@@ -1,0 +1,16 @@
+   Compiling rlt v0.1.0 (/home/dan/rlt-ext-001f-replay/cli)
+    Finished `release` profile [optimized] target(s) in 1.04s
+     Running tests/m3e.rs (target/release/deps/m3e-89ced6e03f7b809a)
+
+running 8 tests
+test ct1_obligations ... ok
+test ct3_the_list_equals_residue_30s_pinned_representatives ... ok
+test ct4_citation_graph_and_budget ... ok
+test ct2_checked_goal_is_the_classification ... ok
+test er15_residue_30_still_refuses_a_backed_by_key ... ok
+test accepted_proofs_are_unconditional_theorems_under_robinson_q ... ok
+test ct5_rules_used_are_kernel_rules ... ok
+test rejected_cases_fail_for_their_stated_reason ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.05s
+

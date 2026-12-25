@@ -1,0 +1,31 @@
+# RLT-EXT-001F F01: pinned Python dependencies of the external-registry
+# verification (scripts/check-external.py, scripts/ext-probes.py,
+# scripts/verify-deps.py and the historical probe reproductions).
+#
+# Interpreter: CPython 3.13 series (checked by scripts/verify-deps.py).
+#
+# Install into a fresh virtual environment, hash-checked:
+#   python3.13 -m venv ~/rlt-verify-venv
+#   ~/rlt-verify-venv/bin/pip install --require-hashes --only-binary=:all: \
+#       -r verification/rlt-ext-001f/requirements-verify.txt
+#
+# The hashes are those of the CPython 3.13 Linux x86_64 wheels (manylinux)
+# for the two compiled packages, and of the universal wheels for the rest,
+# as downloaded from PyPI on 2026-12-07. Another platform needs its own
+# wheel hashes; scripts/verify-deps.py checks names and versions on every
+# platform, never hashes of installed files.
+#
+# Direct dependencies.
+PyYAML==6.0.3 \
+    --hash=sha256:0f29edc409a6392443abf94b9cf89ce99889a1dd5376d94316ae5145dfedd5d6
+jsonschema==4.26.0 \
+    --hash=sha256:d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce
+# Transitive dependencies of jsonschema 4.26.0.
+attrs==26.1.0 \
+    --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309
+jsonschema-specifications==2025.9.1 \
+    --hash=sha256:98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe
+referencing==0.37.0 \
+    --hash=sha256:381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231
+rpds-py==2026.6.3 \
+    --hash=sha256:acac386b453c2516111b50985d60ce46e7fadb5ea71ae7b25f4c946935bf27cf

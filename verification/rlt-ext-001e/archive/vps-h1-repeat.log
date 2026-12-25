@@ -1,0 +1,60 @@
+===== H1 replay 1 =====
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/def001a_h1.rs (target/release/deps/def001a_h1-aa54b1657ae119a0)
+
+running 4 tests
+test h1_severity_order_is_accept_exploratory_reject_malformed ... ok
+test h1_each_file_alone_has_its_expected_exit ... ok
+test h1_audit_reproductions ... ok
+test h1_multi_file_exit_is_the_most_severe_in_every_order ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.75s
+
+===== H1 replay 2 =====
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/def001a_h1.rs (target/release/deps/def001a_h1-aa54b1657ae119a0)
+
+running 4 tests
+test h1_severity_order_is_accept_exploratory_reject_malformed ... ok
+test h1_each_file_alone_has_its_expected_exit ... ok
+test h1_audit_reproductions ... ok
+test h1_multi_file_exit_is_the_most_severe_in_every_order ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.50s
+
+===== H1 replay 3 =====
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/def001a_h1.rs (target/release/deps/def001a_h1-aa54b1657ae119a0)
+
+running 4 tests
+test h1_severity_order_is_accept_exploratory_reject_malformed ... ok
+test h1_each_file_alone_has_its_expected_exit ... ok
+test h1_audit_reproductions ... ok
+test h1_multi_file_exit_is_the_most_severe_in_every_order ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.32s
+
+===== H1 replay 4 =====
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/def001a_h1.rs (target/release/deps/def001a_h1-aa54b1657ae119a0)
+
+running 4 tests
+test h1_severity_order_is_accept_exploratory_reject_malformed ... ok
+test h1_each_file_alone_has_its_expected_exit ... ok
+test h1_audit_reproductions ... ok
+test h1_multi_file_exit_is_the_most_severe_in_every_order ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.57s
+
+===== H1 replay 5 =====
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/def001a_h1.rs (target/release/deps/def001a_h1-aa54b1657ae119a0)
+
+running 4 tests
+test h1_severity_order_is_accept_exploratory_reject_malformed ... ok
+test h1_audit_reproductions ... ok
+test h1_each_file_alone_has_its_expected_exit ... ok
+test h1_multi_file_exit_is_the_most_severe_in_every_order ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.09s
+

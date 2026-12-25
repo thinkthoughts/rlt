@@ -1,0 +1,4 @@
+candidate 18515733c6a615f68cef6bf2c4549ea47c965811
+== 01 source and parent identity                                   PASS
+== 02 mandatory Python dependency preflight                        PASS
+== 03 mandatory toolchain preflight (Lean 4.34.0-rc2, Rust, FloatSpec clone) 

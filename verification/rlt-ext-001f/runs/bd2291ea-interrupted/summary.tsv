@@ -1,0 +1,9 @@
+01	source and parent identity	PASS
+02	mandatory Python dependency preflight	PASS
+03	mandatory toolchain preflight (Lean 4.34.0-rc2, Rust, FloatSpec clone)	PASS
+04	cargo fmt --check	PASS
+05	cargo clippy -D warnings	PASS
+06	cargo build --release --locked	PASS
+07	full parallel regression (cargo test, default threads)	PASS
+08	repeated parallel H1 regression (10 rounds x 2 processes)	PASS
+09	external tests (controls, 001C findings, F04/F05)	PASS

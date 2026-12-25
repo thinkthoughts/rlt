@@ -1,0 +1,8 @@
+candidate 46df6308f71a052b5309f590ade39248f86817eb
+branch HEAD
+native-baseline 58f1d40b3e07fb0e2681e5208da319a1f388a7ce
+ext001-candidate 5b6495fa53311bf798fb534a32f8d0295c1b3593
+parent e61e62ebc3c89116797198da8849307bc71eeff6
+floatspec-clone-origin https://github.com/thinkthoughts/FloatSpec.git
+h1-repeats 10
+uname Linux 6.8.0-138-generic x86_64

@@ -1,0 +1,12 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/rlt007s3.rs (target/release/deps/rlt007s3-7ece66a7de77feaf)
+
+running 5 tests
+test every_rejected_case_is_refused_for_its_reason ... ok
+test the_generator_reproduces_every_output_and_refuses_altered_tuples ... ok
+test the_statement_is_exactly_the_approved_one_and_is_accepted ... ok
+test the_statement_record_is_valid_current_and_accepted ... ok
+test deps_agrees_with_check_on_the_committed_proofs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.83s
+

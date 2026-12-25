@@ -1,0 +1,34 @@
+# Expected results of the RLT-EXT-001F probe runner on the EXT-001D
+# candidate e61e62ebc3c89116797198da8849307bc71eeff6 (before the F04/F05
+# repairs). Rows CTRL-C .. M2d equal
+# verification/rlt-ext-001d/expect-rlt-ext-001d.tsv unchanged. Rows F04a ..
+# F05c are CONSISTENT 0 0: each F04/F05 defect reproduces, in Rust and in
+# the Python cross-check alike. F05r is the residual, CONSISTENT on both.
+# probe	rust_verdict	rust_exit	python_exit	python_git_exit
+CTRL-C	CONSISTENT	0	0	0
+CTRL-D	CONSISTENT	0	0	0
+B1a	UNSUPPORTED	1	1	-
+B1b	MISMATCHED	3	1	-
+B2	UNSUPPORTED	1	1	-
+B3a	UNSUPPORTED	1	1	-
+B3r	CONSISTENT	0	0	-
+B4	UNSUPPORTED	1	1	-
+H1a	UNSUPPORTED	1	1	-
+H1b	UNSUPPORTED	1	1	-
+H2a	MALFORMED	2	1	-
+H2b	MALFORMED	2	1	-
+H3a	MALFORMED	2	1	-
+H3b	MISMATCHED	3	1	1
+H3c	CONSISTENT	0	0	1
+M1	UNSUPPORTED	1	1	-
+M3	UNSUPPORTED	1	1	-
+M2a	MALFORMED	2	1	-
+M2b	CONSISTENT	0	0	-
+M2c	MISMATCHED	3	1	-
+M2d	MALFORMED	2	1	-
+F04a	CONSISTENT	0	0	-
+F04b	CONSISTENT	0	0	-
+F05a	CONSISTENT	0	0	-
+F05b	CONSISTENT	0	0	-
+F05c	CONSISTENT	0	0	-
+F05r	CONSISTENT	0	0	-

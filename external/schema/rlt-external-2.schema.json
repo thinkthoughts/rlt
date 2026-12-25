@@ -1,0 +1,833 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/thinkthoughts/rlt/external/schema/rlt-external-2.schema.json",
+ "title": "rlt-external/2 external verification record",
+ "description": "Structural schema for external/records/*.yaml (YAML 1.2 core schema; every string quoted where it could read as another type). The authoritative validator is `rlt external validate` (cli/src/external.rs); scripts/check-external.py enforces this schema with its own walker. cli/tests/external.rs keeps every object's property and required sets equal to cli/src/external.rs KEYSETS and every enum equal to the validator's vocabulary. Registry policy (axiom policies, acceptance requirements, sources, tool requirements, gate roles) lives in external/registry.yaml, pinned by SHA-256 in the binary.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "id",
+  "title",
+  "rlt_authority",
+  "research_spec",
+  "source",
+  "evidence_root",
+  "artifacts",
+  "gates",
+  "dimensions",
+  "scope",
+  "obligations",
+  "provenance"
+ ],
+ "properties": {
+  "format": {
+   "const": "rlt-external/2"
+  },
+  "id": {
+   "$ref": "#/$defs/plain_id"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "rlt_authority": {
+   "type": "string",
+   "minLength": 1
+  },
+  "research_spec": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "parent": {
+     "type": "string",
+     "minLength": 1
+    },
+    "canonical_record": {
+     "$ref": "#/$defs/https"
+    }
+   }
+  },
+  "source": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "repository",
+    "commit",
+    "observed"
+   ],
+   "properties": {
+    "repository": {
+     "$ref": "#/$defs/https"
+    },
+    "commit": {
+     "$ref": "#/$defs/sha1"
+    },
+    "branch": {
+     "type": "string",
+     "minLength": 1
+    },
+    "baseline": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "repository",
+      "commit"
+     ],
+     "properties": {
+      "repository": {
+       "$ref": "#/$defs/https"
+      },
+      "commit": {
+       "$ref": "#/$defs/sha1"
+      }
+     }
+    },
+    "observed": {
+     "$ref": "#/$defs/observed"
+    }
+   }
+  },
+  "evidence_root": {
+   "type": "string",
+   "pattern": "^external/evidence/[a-z0-9]([a-z0-9._-]*[a-z0-9])?/[0-9a-f]{40}$"
+  },
+  "artifacts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "path",
+     "sha256",
+     "role"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/plain_id"
+     },
+     "path": {
+      "$ref": "#/$defs/rel_path"
+     },
+     "sha256": {
+      "$ref": "#/$defs/sha256"
+     },
+     "git_blob": {
+      "$ref": "#/$defs/sha1"
+     },
+     "role": {
+      "enum": [
+       "source",
+       "sha256-list",
+       "axiom-report",
+       "declaration-list",
+       "statement-record",
+       "manifest",
+       "toolchain-pin",
+       "dependency-manifest",
+       "specification",
+       "transcript",
+       "decision",
+       "measurement",
+       "other"
+      ]
+     },
+     "list_base": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "toolchain": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [],
+   "properties": {
+    "lean": {
+     "type": "string",
+     "minLength": 1
+    },
+    "toolchain_artifact": {
+     "$ref": "#/$defs/plain_id"
+    },
+    "manifest_artifact": {
+     "$ref": "#/$defs/plain_id"
+    },
+    "dependencies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "rev"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "rev": {
+        "$ref": "#/$defs/sha1"
+       }
+      }
+     }
+    }
+   }
+  },
+  "declarations": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "axiom_policy",
+    "items"
+   ],
+   "properties": {
+    "axiom_policy": {
+     "type": "string",
+     "minLength": 1
+    },
+    "allowed_axioms": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "expected_artifact": {
+     "$ref": "#/$defs/plain_id"
+    },
+    "axiom_report_artifact": {
+     "$ref": "#/$defs/plain_id"
+    },
+    "statement_artifact": {
+     "$ref": "#/$defs/plain_id"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "origin"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "pattern": "^\\S+$"
+       },
+       "origin": {
+        "enum": [
+         "research",
+         "upstream",
+         "test"
+        ]
+       },
+       "axioms": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "statement_sha256": {
+        "$ref": "#/$defs/sha256"
+       }
+      }
+     }
+    }
+   }
+  },
+  "gates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "kind",
+     "result",
+     "level",
+     "independence",
+     "summary"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/gate_id"
+     },
+     "kind": {
+      "enum": [
+       "specification",
+       "source-identity",
+       "toolchain-pins",
+       "source-hygiene",
+       "build",
+       "declaration-set",
+       "axiom-policy",
+       "statement-record",
+       "reference-comparison",
+       "replay",
+       "correspondence",
+       "implementation-correspondence",
+       "physical-measurement",
+       "review"
+      ]
+     },
+     "result": {
+      "enum": [
+       "pass",
+       "fail",
+       "void",
+       "not-run"
+      ]
+     },
+     "level": {
+      "enum": [
+       "reported",
+       "committed",
+       "rechecked",
+       "reproduced"
+      ]
+     },
+     "independence": {
+      "$ref": "#/$defs/independence"
+     },
+     "reported_by": {
+      "type": "string",
+      "minLength": 1
+     },
+     "date": {
+      "$ref": "#/$defs/date"
+     },
+     "artifacts": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/plain_id"
+      }
+     },
+     "required_tools": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "observed"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "observed": {
+         "enum": [
+          "available",
+          "unavailable",
+          "unrecorded"
+         ]
+        }
+       }
+      }
+     },
+     "replay": {
+      "$ref": "#/$defs/gate_id"
+     },
+     "void_reason": {
+      "type": "string",
+      "minLength": 1
+     },
+     "summary": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "replays": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "evidence_root",
+     "operator",
+     "operator_identity",
+     "environment",
+     "date",
+     "independence",
+     "transcript",
+     "regenerated"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "#/$defs/gate_id"
+     },
+     "evidence_root": {
+      "type": "string",
+      "pattern": "^external/replays/[a-z0-9]([a-z0-9._-]*[a-z0-9])?/[a-z0-9]([a-z0-9._-]*[a-z0-9])?$"
+     },
+     "operator": {
+      "type": "string",
+      "minLength": 1
+     },
+     "operator_identity": {
+      "enum": [
+       "asserted",
+       "authenticated"
+      ]
+     },
+     "environment": {
+      "type": "string",
+      "minLength": 1
+     },
+     "date": {
+      "$ref": "#/$defs/date"
+     },
+     "independence": {
+      "$ref": "#/$defs/independence"
+     },
+     "transcript": {
+      "$ref": "#/$defs/pinned"
+     },
+     "signature": {
+      "$ref": "#/$defs/pinned"
+     },
+     "regenerated": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "reference",
+        "path",
+        "sha256"
+       ],
+       "properties": {
+        "reference": {
+         "$ref": "#/$defs/plain_id"
+        },
+        "path": {
+         "$ref": "#/$defs/rel_path"
+        },
+        "sha256": {
+         "$ref": "#/$defs/sha256"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "dimensions": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "written_specification",
+    "formal_statement",
+    "proof_kernel_verification",
+    "executable_reproduction",
+    "implementation_correspondence",
+    "physical_observation",
+    "research_acceptance",
+    "upstream_contribution"
+   ],
+   "properties": {
+    "written_specification": {
+     "$ref": "#/$defs/evidence_dimension"
+    },
+    "formal_statement": {
+     "$ref": "#/$defs/evidence_dimension"
+    },
+    "proof_kernel_verification": {
+     "$ref": "#/$defs/evidence_dimension"
+    },
+    "executable_reproduction": {
+     "$ref": "#/$defs/evidence_dimension"
+    },
+    "implementation_correspondence": {
+     "$ref": "#/$defs/evidence_dimension"
+    },
+    "physical_observation": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "not-claimed",
+        "unestablished",
+        "evidence-submitted"
+       ]
+      },
+      "basis": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/gate_id"
+       }
+      },
+      "scope": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "research_acceptance": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "pending",
+        "accepted",
+        "rejected"
+       ]
+      },
+      "basis": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/gate_id"
+       }
+      },
+      "authority": {
+       "type": "string",
+       "minLength": 1
+      },
+      "date": {
+       "$ref": "#/$defs/date"
+      },
+      "requires": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "independent-replay",
+         "rlt-review"
+        ]
+       }
+      },
+      "observations": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "state",
+         "by",
+         "date",
+         "method"
+        ],
+        "properties": {
+         "state": {
+          "enum": [
+           "accepted",
+           "rejected",
+           "pending"
+          ]
+         },
+         "by": {
+          "type": "string",
+          "minLength": 1
+         },
+         "date": {
+          "$ref": "#/$defs/date"
+         },
+         "method": {
+          "type": "string",
+          "minLength": 1
+         },
+         "basis": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/gate_id"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "upstream_contribution": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "not-submitted",
+        "submitted",
+        "withdrawn"
+       ]
+      },
+      "pull_request": {
+       "$ref": "#/$defs/https"
+      },
+      "head_commit": {
+       "$ref": "#/$defs/sha1"
+      },
+      "observed": {
+       "$ref": "#/$defs/observed"
+      },
+      "observations": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "state",
+         "by",
+         "date",
+         "method"
+        ],
+        "properties": {
+         "state": {
+          "enum": [
+           "open",
+           "accepted",
+           "merged",
+           "declined",
+           "closed"
+          ]
+         },
+         "by": {
+          "type": "string",
+          "minLength": 1
+         },
+         "date": {
+          "$ref": "#/$defs/date"
+         },
+         "method": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "scope": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "findings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "summary",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "summary": {
+      "type": "string",
+      "minLength": 1
+     },
+     "refs": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "status": {
+      "enum": [
+       "open",
+       "resolved"
+      ]
+     }
+    }
+   }
+  },
+  "obligations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "summary",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "summary": {
+      "type": "string",
+      "minLength": 1
+     },
+     "refs": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "status": {
+      "enum": [
+       "open",
+       "discharged"
+      ]
+     }
+    }
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "authenticated",
+    "mechanism"
+   ],
+   "properties": {
+    "authenticated": {
+     "type": "boolean"
+    },
+    "mechanism": {
+     "type": "string",
+     "minLength": 1
+    },
+    "note": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  }
+ },
+ "$defs": {
+  "plain_id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$"
+  },
+  "gate_id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$"
+  },
+  "sha1": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{40}$"
+  },
+  "sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "https": {
+   "type": "string",
+   "pattern": "^https://\\S+$"
+  },
+  "date": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+  },
+  "rel_path": {
+   "type": "string",
+   "pattern": "^[^/\\\\\\u0000-\\u001f]([^\\\\\\u0000-\\u001f]*[^/\\\\\\u0000-\\u001f])?$",
+   "not": {
+    "pattern": "(^|/)\\.{1,2}(/|$)|//"
+   }
+  },
+  "independence": {
+   "enum": [
+    "author",
+    "asserted-independent",
+    "registry",
+    "established-independent"
+   ]
+  },
+  "pinned": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "path",
+    "sha256"
+   ],
+   "properties": {
+    "path": {
+     "$ref": "#/$defs/rel_path"
+    },
+    "sha256": {
+     "$ref": "#/$defs/sha256"
+    }
+   }
+  },
+  "observed": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "date",
+    "by",
+    "method"
+   ],
+   "properties": {
+    "date": {
+     "$ref": "#/$defs/date"
+    },
+    "by": {
+     "type": "string",
+     "minLength": 1
+    },
+    "method": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "evidence_dimension": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "not-claimed",
+      "reported",
+      "committed",
+      "rechecked",
+      "reproduced"
+     ]
+    },
+    "basis": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/gate_id"
+     }
+    },
+    "scope": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  }
+ }
+}

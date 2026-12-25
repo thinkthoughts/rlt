@@ -1,0 +1,14 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/rlt007s1.rs (target/release/deps/rlt007s1-7b28ed89fc9d6137)
+
+running 7 tests
+test a_missing_or_modified_per_element_theorem_is_never_accepted ... ok
+test every_rejected_case_is_refused_for_its_reason ... ok
+test four_groups_and_the_bounds_theorem_are_accepted ... ok
+test deps_agrees_with_check_on_the_committed_proofs ... ok
+test the_generator_reproduces_every_output_and_refuses_altered_transcriptions ... ok
+test the_five_statement_records_are_valid_current_and_accepted ... ok
+test the_manifest_pins_44_accepted_per_element_theorems ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 45.99s
+

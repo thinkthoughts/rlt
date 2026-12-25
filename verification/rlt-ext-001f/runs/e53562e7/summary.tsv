@@ -1,0 +1,58 @@
+# segment 1 started 2026-12-08T01:20:45Z head e53562e7068cc1ff55a7f4303c0358f6a5b91257
+01	source and parent identity	PASS
+02	mandatory Python dependency preflight	PASS
+03	mandatory toolchain preflight (Lean 4.34.0-rc2, Rust, FloatSpec clone)	PASS
+04	cargo fmt --check	PASS
+05	cargo clippy -D warnings	PASS
+06	cargo build --release --locked	PASS
+07	regression: unit tests (cli lib and bin, kernel, syntax)	PASS
+08	regression: doc tests	PASS
+09	regression: cli/tests/def001a.rs	PASS
+10	regression: cli/tests/def001a_h1.rs	PASS
+11	regression: cli/tests/definitions.rs	PASS
+12	regression: cli/tests/deps.rs	PASS
+13	regression: cli/tests/explain.rs	PASS
+14	regression: cli/tests/external.rs	PASS
+15	regression: cli/tests/golden.rs	PASS
+16	regression: cli/tests/hardening.rs	PASS
+17	regression: cli/tests/m2.rs	PASS
+18	regression: cli/tests/m3a.rs	PASS
+19	regression: cli/tests/m3b.rs	PASS
+20	regression: cli/tests/m3c.rs	PASS
+21	regression: cli/tests/m3d.rs	PASS
+22	regression: cli/tests/m3e.rs	PASS
+23	regression: cli/tests/prover.rs	PASS
+24	regression: cli/tests/rlt005.rs	PASS
+25	regression: cli/tests/rlt006.rs	PASS
+26	regression: cli/tests/rlt007d.rs	PASS
+27	regression: cli/tests/rlt007s1.rs	PASS
+28	regression: cli/tests/rlt007s2a.rs	PASS
+29	regression: cli/tests/rlt007s3.rs	PASS
+30	regression: cli/tests/rlt007s4.rs	PASS
+31	full regression totals (every target, 29 result lines, 0 failed)	PASS
+32	repeated parallel H1 regression (10 rounds x 2 processes)	PASS
+33	external tests (controls, 001C findings, F04/F05)	PASS
+34	worktree 5b6495fa (original candidate), built	PASS
+35	worktree e61e62eb (EXT-001D candidate), built	PASS
+36	historical: EXT-001D runner on 5b6495fa = expect-5b6495fa.tsv	PASS
+37	historical: EXT-001D runner on e61e62eb = expect-rlt-ext-001d.tsv	PASS
+38	F04/F05 before repair: runner on e61e62eb = expect-e61e62eb.tsv	PASS
+39	candidate: 21 hardened + 6 F04/F05 probes = expect-rlt-ext-001f.tsv	PASS
+40	check-external.py --git (remote, ancestry, blobs)	PASS
+41	F01: absent/incompatible dependencies; M2b discrepancy reproduced	PASS
+42	rlt external validate floatspec-rlt-fp-001c.yaml	PASS
+43	rlt external validate floatspec-rlt-fp-001d.yaml	PASS
+44	rlt external list	PASS
+45	F03: mutation classifier self-test (fabricated/contradictory results)	PASS
+46	mutation run: 15 original + 6 new mutants, restoration, post-run regression	PASS
+47	EXT-001C evidence SHA256SUMS	PASS
+48	historical evidence preservation	PASS
+49	authorized changes vs native baseline 58f1d40b	PASS
+50	authorized changes vs EXT-001D e61e62eb	PASS
+51	tree id of kernel equals 58f1d40b	PASS
+52	tree id of syntax equals 58f1d40b	PASS
+53	tree id of spec equals 58f1d40b	PASS
+54	tree id of certificates equals 58f1d40b	PASS
+55	compare-outputs self-test	PASS
+56	strict native comparison 58f1d40b..HEAD (inventory and commands)	PASS
+57	comparison coverage: 3651 paths (3648 identical + 3 allowed), 3479 commands	PASS

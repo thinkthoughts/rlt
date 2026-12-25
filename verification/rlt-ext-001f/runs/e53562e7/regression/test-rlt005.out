@@ -1,0 +1,12 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/rlt005.rs (target/release/deps/rlt005-a41f7e5358021ce9)
+
+running 5 tests
+test every_obligation_is_an_unconditional_theorem ... ok
+test explain_reports_the_four_outcomes ... ok
+test every_rejected_case_is_refused_for_its_reason ... ok
+test the_dependency_graph_of_matchable_not_8 ... ok
+test validate_refuses_a_malformed_archived_source ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.02s
+

@@ -1,0 +1,10 @@
+MISSING setup-python 3.13
+MISSING hash-pinned venv install
+MISSING verify-deps preflight
+ok scripts/verify.sh (step 8)
+problem setup-python 3.13 absent
+problem hash-pinned venv install absent
+problem verify-deps preflight absent
+problem step 7: unpinned `pip install pyyaml`
+# RESULT CI PYTHON PROVISIONING CHECK FAILED
+exit 1

@@ -1,0 +1,14 @@
+extended (remaining): 321 compared, 0 differ
+proof files: 2846 compared, 0 differ
+same: rlt validate
+same: rlt rp math0
+same: rlt rp math5
+same: rlt rp math29
+same: rlt points points/oxygen-and-people.yaml
+same: rlt points points/co2-and-o2.yaml
+same: rlt residues residues/residue-30.yaml
+same: rlt chem CO₂ CHEM-MOLFORMULA
+same: rlt chem COO CHEM-MOLFORMULA
+same: rlt lean tests/accept/*.rlt
+differences: 0
+exit 0

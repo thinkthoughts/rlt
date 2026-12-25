@@ -1,0 +1,29 @@
+   Compiling rlt v0.1.0 (/home/dan/rlt-ext-001f-replay/cli)
+    Finished `release` profile [optimized] target(s) in 1.96s
+     Running tests/explain.rs (target/release/deps/explain-4081534085fa4eae)
+
+running 21 tests
+test audit_d1_non_utf8_proof_reports_as_rlt_check ... ok
+test audit_m2_proof_strings_cannot_forge_report_lines ... ok
+test audit_m1_assumptions_compare_pairwise_not_as_text ... ok
+test exit_meaning_follows_the_record_state ... ok
+test assessments_never_change_kernel_fields_or_exit ... ok
+test audit_m3_cites_come_from_the_parsed_proof ... ok
+test json_strings_survive_hostile_content ... ok
+test json_round_trip_matches_the_report_structure ... ok
+test malformed_inputs_give_valid_reports ... ok
+test command_line_exit_and_formats ... ok
+test problems_are_repository_relative_for_any_root_spelling ... ok
+test registry_fidelity_is_distinct_from_upstream_verification ... ok
+test relative_root_is_removed_only_where_it_starts_a_path ... ok
+test output_is_deterministic ... ok
+test x01_golden_text_and_json ... ok
+test stale_assessment_is_visible_and_separate_from_stale_records ... ok
+test x02_x03_x04_sections ... ok
+test xr05_symlinked_proof_path_is_invalid ... ok
+test x01_to_x04_records_are_valid_current_and_accepted ... ok
+test fixtures_match_expected_exit_and_line ... ok
+test kernel_block_equals_rlt_check ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.20s
+

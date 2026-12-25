@@ -1,0 +1,18 @@
+# rlt-ext-mutants/1 source-sha256 c0f8ce71615f4c1534b6bd7c94683437b9224b03f776da097494cc77d0f0fea6
+# mutant	finding	result	required failing tests
+B1-policy-check-skipped	B1	killed	b1a_lowered_level_does_not_hide_a_disallowed_axiom n04b_record_and_evidence_both_show_disallowed_axiom
+B1-declaration-set-skipped	B1	killed	n02b_expected_list_omits_a_declaration
+B2-maintainer-states-recordable	B2	killed	n09a_upstream_maintainer_states_are_refused
+B3-transcript-commit-unchecked	B3	killed	b3b_transcript_commit_must_match
+B3-regenerated-vs-reference-unchecked	B3	killed	b3d_regenerated_file_must_equal_its_reference
+B3-transcript-format-unchecked	B3	killed	b3a_manifest_as_transcript_is_refused
+B4-expansion-allowed	B4	killed	b4a_policy_cannot_be_expanded
+H1-requires-self-selected	H1	killed	h1a_requirements_are_registry_controlled
+H2-tool-declaration-optional	H2	killed	h2a_deleted_tool_declaration_is_refused h2b_replay_and_build_must_declare_lake
+H2-void-reason-on-pass	H2	killed	n08a_void_gate_reasserted_as_pass
+H3-duplicate-id-allowed	H3	killed	h3a_duplicate_record_identity
+H3-repository-unbound	H3	killed	h3b_repository_substitution
+M1-names-as-statements	M1	killed	m1_names_alone_cannot_establish_statements
+M3-roles-unchecked	M3	killed	m3_artifact_role_must_fit_the_gate_kind
+Registry-pin-unchecked	B4/H1	killed	p7_registry_is_pinned
+# RESULT all mutants killed

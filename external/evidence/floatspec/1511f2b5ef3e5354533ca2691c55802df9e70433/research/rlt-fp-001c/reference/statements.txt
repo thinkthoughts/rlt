@@ -1,0 +1,246 @@
+RLTFP001C.C01_operand_error_decomposition : ∀ (x y xt yt : ℝ), xt - yt - (x - y) = xt - x - (yt - y)
+RLTFP001C.C02_abs_sub_error_le : ∀ (x y xt yt : ℝ), |xt - yt - (x - y)| ≤ |xt - x| + |yt - y|
+RLTFP001C.C03_abs_sub_error_of_rel : ∀ (x y xt yt ux uy : ℝ),
+  |xt - x| ≤ ux * |x| → |yt - y| ≤ uy * |y| → |xt - yt - (x - y)| ≤ ux * |x| + uy * |y|
+RLTFP001C.C03_abs_sub_error_of_rel_common : ∀ (x y xt yt u : ℝ),
+  |xt - x| ≤ u * |x| → |yt - y| ≤ u * |y| → |xt - yt - (x - y)| ≤ u * (|x| + |y|)
+def RLTFP001C.subCond : ℝ → ℝ → ℝ :=
+fun (x y : ℝ) => (|x| + |y|) / |x - y|
+RLTFP001C.one_le_subCond : ∀ (x y : ℝ), x ≠ y → (1 : ℝ) ≤ RLTFP001C.subCond x y
+RLTFP001C.C04_rel_sub_error : ∀ (x y xt yt u : ℝ),
+  x ≠ y → |xt - x| ≤ u * |x| → |yt - y| ≤ u * |y| → |xt - yt - (x - y)| / |x - y| ≤ u * RLTFP001C.subCond x y
+RLTFP001C.C05_sterbenz_rounded_operands : ∀ (beta : ℤ) [inst : ValidRadix beta] (fexp : ℤ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_exp fexp] [FloatSpec.Core.Generic_fmt.Monotone_exp fexp] (rx ry : ℝ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rx] [FloatSpec.Core.Generic_fmt.Valid_rnd ry],
+  (1 : ℤ) < beta →
+    ∀ (x y : ℝ),
+      FloatSpec.Core.Generic_fmt.roundR beta fexp ry y / (2 : ℝ) ≤ FloatSpec.Core.Generic_fmt.roundR beta fexp rx x ∧
+          FloatSpec.Core.Generic_fmt.roundR beta fexp rx x ≤
+            (2 : ℝ) * FloatSpec.Core.Generic_fmt.roundR beta fexp ry y →
+        generic_format beta fexp
+          (FloatSpec.Core.Generic_fmt.roundR beta fexp rx x - FloatSpec.Core.Generic_fmt.roundR beta fexp ry y)
+RLTFP001C.C06_round_sub_eq : ∀ (beta : ℤ) [inst : ValidRadix beta] (fexp : ℤ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_exp fexp] [FloatSpec.Core.Generic_fmt.Monotone_exp fexp] (rx ry rs : ℝ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rx] [FloatSpec.Core.Generic_fmt.Valid_rnd ry]
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rs],
+  (1 : ℤ) < beta →
+    ∀ (x y : ℝ),
+      FloatSpec.Core.Generic_fmt.roundR beta fexp ry y / (2 : ℝ) ≤ FloatSpec.Core.Generic_fmt.roundR beta fexp rx x ∧
+          FloatSpec.Core.Generic_fmt.roundR beta fexp rx x ≤
+            (2 : ℝ) * FloatSpec.Core.Generic_fmt.roundR beta fexp ry y →
+        FloatSpec.Core.Generic_fmt.roundR beta fexp rs
+            (FloatSpec.Core.Generic_fmt.roundR beta fexp rx x - FloatSpec.Core.Generic_fmt.roundR beta fexp ry y) =
+          FloatSpec.Core.Generic_fmt.roundR beta fexp rx x - FloatSpec.Core.Generic_fmt.roundR beta fexp ry y
+RLTFP001C.C07_total_error_eq_operand_error : ∀ (beta : ℤ) [inst : ValidRadix beta] (fexp : ℤ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_exp fexp] [FloatSpec.Core.Generic_fmt.Monotone_exp fexp] (rx ry rs : ℝ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rx] [FloatSpec.Core.Generic_fmt.Valid_rnd ry]
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rs],
+  (1 : ℤ) < beta →
+    ∀ (x y : ℝ),
+      FloatSpec.Core.Generic_fmt.roundR beta fexp ry y / (2 : ℝ) ≤ FloatSpec.Core.Generic_fmt.roundR beta fexp rx x ∧
+          FloatSpec.Core.Generic_fmt.roundR beta fexp rx x ≤
+            (2 : ℝ) * FloatSpec.Core.Generic_fmt.roundR beta fexp ry y →
+        FloatSpec.Core.Generic_fmt.roundR beta fexp rs
+              (FloatSpec.Core.Generic_fmt.roundR beta fexp rx x - FloatSpec.Core.Generic_fmt.roundR beta fexp ry y) -
+            (x - y) =
+          FloatSpec.Core.Generic_fmt.roundR beta fexp rx x - x - (FloatSpec.Core.Generic_fmt.roundR beta fexp ry y - y)
+RLTFP001C.C07_generic_bounds : ∀ (beta : ℤ) [inst : ValidRadix beta] (fexp : ℤ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_exp fexp] [FloatSpec.Core.Generic_fmt.Monotone_exp fexp] (rx ry rs : ℝ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rx] [FloatSpec.Core.Generic_fmt.Valid_rnd ry]
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rs],
+  (1 : ℤ) < beta →
+    ∀ (x y u : ℝ),
+      FloatSpec.Core.Generic_fmt.roundR beta fexp ry y / (2 : ℝ) ≤ FloatSpec.Core.Generic_fmt.roundR beta fexp rx x ∧
+          FloatSpec.Core.Generic_fmt.roundR beta fexp rx x ≤
+            (2 : ℝ) * FloatSpec.Core.Generic_fmt.roundR beta fexp ry y →
+        |FloatSpec.Core.Generic_fmt.roundR beta fexp rx x - x| ≤ u * |x| →
+          |FloatSpec.Core.Generic_fmt.roundR beta fexp ry y - y| ≤ u * |y| →
+            |FloatSpec.Core.Generic_fmt.roundR beta fexp rs
+                      (FloatSpec.Core.Generic_fmt.roundR beta fexp rx x -
+                        FloatSpec.Core.Generic_fmt.roundR beta fexp ry y) -
+                    (x - y)| ≤
+                u * (|x| + |y|) ∧
+              (x ≠ y →
+                |FloatSpec.Core.Generic_fmt.roundR beta fexp rs
+                          (FloatSpec.Core.Generic_fmt.roundR beta fexp rx x -
+                            FloatSpec.Core.Generic_fmt.roundR beta fexp ry y) -
+                        (x - y)| /
+                    |x - y| ≤
+                  u * RLTFP001C.subCond x y)
+RLTFP001C.FLX_operand_bound : ∀ (beta : ℤ) [inst : ValidRadix beta] (prec : ℤ) [Prec_gt_0 prec] (rnd : ℝ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rnd],
+  (1 : ℤ) < beta →
+    ∀ (x : ℝ), |FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) rnd x - x| ≤ ↑beta ^ (-prec + (1 : ℤ)) * |x|
+RLTFP001C.FLX_N_operand_bound : ∀ (beta : ℤ) [inst : ValidRadix beta] (prec : ℤ) [Prec_gt_0 prec] (choice : ℤ → Bool),
+  (1 : ℤ) < beta →
+    ∀ (x : ℝ),
+      |FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) (FloatSpec.Core.Generic_fmt.Znearest choice) x - x| ≤
+        (1 / 2 : ℝ) * ↑beta ^ (-prec + (1 : ℤ)) * |x|
+RLTFP001C.C07_FLX : ∀ (beta : ℤ) [inst : ValidRadix beta] (prec : ℤ) [Prec_gt_0 prec] (rx ry rs : ℝ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rx] [FloatSpec.Core.Generic_fmt.Valid_rnd ry]
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rs],
+  (1 : ℤ) < beta →
+    ∀ (x y : ℝ),
+      FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) ry y / (2 : ℝ) ≤
+            FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) rx x ∧
+          FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) rx x ≤
+            (2 : ℝ) * FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) ry y →
+        |FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) rs
+                  (FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) rx x -
+                    FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) ry y) -
+                (x - y)| ≤
+            ↑beta ^ (-prec + (1 : ℤ)) * (|x| + |y|) ∧
+          (x ≠ y →
+            |FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) rs
+                      (FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) rx x -
+                        FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) ry y) -
+                    (x - y)| /
+                |x - y| ≤
+              ↑beta ^ (-prec + (1 : ℤ)) * RLTFP001C.subCond x y)
+RLTFP001C.C07_FLX_N : ∀ (beta : ℤ) [inst : ValidRadix beta] (prec : ℤ) [Prec_gt_0 prec] (cx cy : ℤ → Bool) (rs : ℝ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rs],
+  (1 : ℤ) < beta →
+    ∀ (x y : ℝ),
+      FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) (FloatSpec.Core.Generic_fmt.Znearest cy) y / (2 : ℝ) ≤
+            FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) (FloatSpec.Core.Generic_fmt.Znearest cx) x ∧
+          FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) (FloatSpec.Core.Generic_fmt.Znearest cx) x ≤
+            (2 : ℝ) * FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) (FloatSpec.Core.Generic_fmt.Znearest cy) y →
+        |FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) rs
+                  (FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) (FloatSpec.Core.Generic_fmt.Znearest cx) x -
+                    FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) (FloatSpec.Core.Generic_fmt.Znearest cy) y) -
+                (x - y)| ≤
+            u_ro beta prec * (|x| + |y|) ∧
+          (x ≠ y →
+            |FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) rs
+                      (FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) (FloatSpec.Core.Generic_fmt.Znearest cx)
+                          x -
+                        FloatSpec.Core.Generic_fmt.roundR beta (FLX_exp prec) (FloatSpec.Core.Generic_fmt.Znearest cy)
+                          y) -
+                    (x - y)| /
+                |x - y| ≤
+              u_ro beta prec * RLTFP001C.subCond x y)
+RLTFP001C.FLT_operand_bound : ∀ (beta : ℤ) [inst : ValidRadix beta] (emin prec : ℤ) [Prec_gt_0 prec] (rnd : ℝ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rnd],
+  (1 : ℤ) < beta →
+    ∀ (x : ℝ),
+      ↑beta ^ (emin + prec - (1 : ℤ)) ≤ |x| →
+        |FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) rnd x - x| ≤ ↑beta ^ (-prec + (1 : ℤ)) * |x|
+RLTFP001C.C07_FLT : ∀ (beta : ℤ) [inst : ValidRadix beta] (emin prec : ℤ) [Prec_gt_0 prec] (rx ry rs : ℝ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rx] [FloatSpec.Core.Generic_fmt.Valid_rnd ry]
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rs],
+  (1 : ℤ) < beta →
+    ∀ (x y : ℝ),
+      ↑beta ^ (emin + prec - (1 : ℤ)) ≤ |x| →
+        ↑beta ^ (emin + prec - (1 : ℤ)) ≤ |y| →
+          FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) ry y / (2 : ℝ) ≤
+                FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) rx x ∧
+              FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) rx x ≤
+                (2 : ℝ) * FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) ry y →
+            |FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) rs
+                      (FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) rx x -
+                        FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) ry y) -
+                    (x - y)| ≤
+                ↑beta ^ (-prec + (1 : ℤ)) * (|x| + |y|) ∧
+              (x ≠ y →
+                |FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) rs
+                          (FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) rx x -
+                            FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) ry y) -
+                        (x - y)| /
+                    |x - y| ≤
+                  ↑beta ^ (-prec + (1 : ℤ)) * RLTFP001C.subCond x y)
+RLTFP001C.C07_FLT_N : ∀ (beta : ℤ) [inst : ValidRadix beta] (emin prec : ℤ) [Prec_gt_0 prec] (cx cy : ℤ → Bool)
+  (rs : ℝ → ℤ) [FloatSpec.Core.Generic_fmt.Valid_rnd rs],
+  (1 : ℤ) < beta →
+    ∀ (x y : ℝ),
+      ↑beta ^ (emin + prec - (1 : ℤ)) ≤ |x| →
+        ↑beta ^ (emin + prec - (1 : ℤ)) ≤ |y| →
+          FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) (FloatSpec.Core.Generic_fmt.Znearest cy) y /
+                  (2 : ℝ) ≤
+                FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) (FloatSpec.Core.Generic_fmt.Znearest cx) x ∧
+              FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) (FloatSpec.Core.Generic_fmt.Znearest cx) x ≤
+                (2 : ℝ) *
+                  FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) (FloatSpec.Core.Generic_fmt.Znearest cy)
+                    y →
+            |FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) rs
+                      (FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec)
+                          (FloatSpec.Core.Generic_fmt.Znearest cx) x -
+                        FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec)
+                          (FloatSpec.Core.Generic_fmt.Znearest cy) y) -
+                    (x - y)| ≤
+                u_ro beta prec * (|x| + |y|) ∧
+              (x ≠ y →
+                |FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec) rs
+                          (FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec)
+                              (FloatSpec.Core.Generic_fmt.Znearest cx) x -
+                            FloatSpec.Core.Generic_fmt.roundR beta (FLT_exp emin prec)
+                              (FloatSpec.Core.Generic_fmt.Znearest cy) y) -
+                        (x - y)| /
+                    |x - y| ≤
+                  u_ro beta prec * RLTFP001C.subCond x y)
+RLTFP001C.roundR_toy : ∀ (rnd : ℝ → ℤ) (x : ℝ),
+  (1 : ℝ) ≤ x →
+    x < (2 : ℝ) → FloatSpec.Core.Generic_fmt.roundR (2 : ℤ) (FLX_exp (3 : ℤ)) rnd x = ↑(rnd ((4 : ℝ) * x)) / (4 : ℝ)
+RLTFP001C.C08a_exact_sub_inaccurate : ∀ (cx cy : ℤ → Bool) (rs : ℝ → ℤ) [FloatSpec.Core.Generic_fmt.Valid_rnd rs],
+  have xt : ℝ :=
+    FloatSpec.Core.Generic_fmt.roundR (2 : ℤ) (FLX_exp (3 : ℤ)) (FloatSpec.Core.Generic_fmt.Znearest cx) (13 / 10 : ℝ);
+  have yt : ℝ :=
+    FloatSpec.Core.Generic_fmt.roundR (2 : ℤ) (FLX_exp (3 : ℤ)) (FloatSpec.Core.Generic_fmt.Znearest cy) (11 / 10 : ℝ);
+  have d : ℝ := FloatSpec.Core.Generic_fmt.roundR (2 : ℤ) (FLX_exp (3 : ℤ)) rs (xt - yt);
+  generic_format (2 : ℤ) (FLX_exp (3 : ℤ)) (xt - yt) ∧
+    d = xt - yt ∧
+      d = (1 / 4 : ℝ) ∧
+        (13 / 10 : ℝ) - (11 / 10 : ℝ) = (1 / 5 : ℝ) ∧
+          |d - ((13 / 10 : ℝ) - (11 / 10 : ℝ))| / |(13 / 10 : ℝ) - (11 / 10 : ℝ)| = (1 / 4 : ℝ) ∧
+            |d - ((13 / 10 : ℝ) - (11 / 10 : ℝ))| / |(13 / 10 : ℝ) - (11 / 10 : ℝ)| = (2 : ℝ) * u_ro (2 : ℤ) (3 : ℤ) ∧
+              u_ro (2 : ℤ) (3 : ℤ) < |d - ((13 / 10 : ℝ) - (11 / 10 : ℝ))| / |(13 / 10 : ℝ) - (11 / 10 : ℝ)| ∧
+                u_ro (2 : ℤ) (3 : ℤ) * RLTFP001C.subCond (13 / 10 : ℝ) (11 / 10 : ℝ) = (3 / 2 : ℝ)
+RLTFP001C.C08b_exact_sub_total_loss : ∀ (cx cy : ℤ → Bool) (rs : ℝ → ℤ) [FloatSpec.Core.Generic_fmt.Valid_rnd rs],
+  have xt : ℝ :=
+    FloatSpec.Core.Generic_fmt.roundR (2 : ℤ) (FLX_exp (3 : ℤ)) (FloatSpec.Core.Generic_fmt.Znearest cx) (13 / 10 : ℝ);
+  have yt : ℝ :=
+    FloatSpec.Core.Generic_fmt.roundR (2 : ℤ) (FLX_exp (3 : ℤ)) (FloatSpec.Core.Generic_fmt.Znearest cy) (6 / 5 : ℝ);
+  have d : ℝ := FloatSpec.Core.Generic_fmt.roundR (2 : ℤ) (FLX_exp (3 : ℤ)) rs (xt - yt);
+  generic_format (2 : ℤ) (FLX_exp (3 : ℤ)) (xt - yt) ∧
+    d = xt - yt ∧
+      d = (0 : ℝ) ∧
+        (13 / 10 : ℝ) - (6 / 5 : ℝ) = (1 / 10 : ℝ) ∧
+          |d - ((13 / 10 : ℝ) - (6 / 5 : ℝ))| / |(13 / 10 : ℝ) - (6 / 5 : ℝ)| = (1 : ℝ)
+sterbenz : ∀ (beta : ℤ) [inst : ValidRadix beta] (fexp : ℤ → ℤ) [FloatSpec.Core.Generic_fmt.Valid_exp fexp]
+  [FloatSpec.Core.Generic_fmt.Monotone_exp fexp] (x y : ℝ),
+  generic_format beta fexp x →
+    generic_format beta fexp y → (1 : ℤ) < beta → y / (2 : ℝ) ≤ x ∧ x ≤ (2 : ℝ) * y → generic_format beta fexp (x - y)
+FloatSpec.Core.Generic_fmt.generic_format_roundR : ∀ (beta : ℤ) [inst : ValidRadix beta] (fexp : ℤ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_exp fexp] (rnd : ℝ → ℤ) [FloatSpec.Core.Generic_fmt.Valid_rnd rnd] (x : ℝ),
+  (1 : ℤ) < beta →
+    FloatSpec.Core.Generic_fmt.generic_format beta fexp (FloatSpec.Core.Generic_fmt.roundR beta fexp rnd x)
+FloatSpec.Core.Generic_fmt.roundR_generic : ∀ (beta : ℤ) [inst : ValidRadix beta] (fexp : ℤ → ℤ) (rnd : ℝ → ℤ)
+  [FloatSpec.Core.Generic_fmt.Valid_rnd rnd] (x : ℝ),
+  (1 : ℤ) < beta →
+    FloatSpec.Core.Generic_fmt.generic_format beta fexp x → FloatSpec.Core.Generic_fmt.roundR beta fexp rnd x = x
+relative_error_FLX_ex : ∀ (beta : ℤ) [inst : ValidRadix beta] (prec : ℤ) [Prec_gt_0 prec] (rnd : ℝ → ℤ)
+  [inst_2 : FloatSpec.Core.Generic_fmt.Valid_rnd rnd] (x : ℝ),
+  (1 : ℤ) < beta →
+    ∃ (eps : ℝ),
+      |eps| < ↑beta ^ (-prec + (1 : ℤ)) ∧
+        FloatSpec.Calc.Round.round beta (FLX_exp prec) (FloatSpec.Calc.Round.Mode.ofRnd rnd) x = x * ((1 : ℝ) + eps)
+relative_error_N_FLX : ∀ (beta : ℤ) [inst : ValidRadix beta] (choice : ℤ → Bool) (prec : ℤ) [Prec_gt_0 prec],
+  (1 : ℤ) < beta →
+    ∀ (x : ℝ),
+      |FloatSpec.Calc.Round.round beta (FLX_exp prec) (Znearest choice) x - x| ≤
+        (1 / 2 : ℝ) * ↑beta ^ (-prec + (1 : ℤ)) * |x|
+relative_error_FLT_ex : ∀ (beta : ℤ) [inst : ValidRadix beta] (prec : ℤ) [Prec_gt_0 prec] (emin : ℤ) (rnd : ℝ → ℤ)
+  [inst_2 : FloatSpec.Core.Generic_fmt.Valid_rnd rnd] (x : ℝ),
+  (1 : ℤ) < beta →
+    ↑beta ^ (emin + prec - (1 : ℤ)) ≤ |x| →
+      ∃ (eps : ℝ),
+        |eps| < ↑beta ^ (-prec + (1 : ℤ)) ∧
+          FloatSpec.Calc.Round.round beta (FLT_exp emin prec) (FloatSpec.Calc.Round.Mode.ofRnd rnd) x =
+            x * ((1 : ℝ) + eps)
+relative_error_N_FLT : ∀ (beta : ℤ) [inst : ValidRadix beta] (choice : ℤ → Bool) (prec : ℤ) [Prec_gt_0 prec] (emin : ℤ)
+  (x : ℝ),
+  (1 : ℤ) < beta →
+    ↑beta ^ (emin + prec - (1 : ℤ)) ≤ |x| →
+      |FloatSpec.Calc.Round.round beta (FLT_exp emin prec) (Znearest choice) x - x| ≤
+        (1 / 2 : ℝ) * ↑beta ^ (-prec + (1 : ℤ)) * |x|
+def u_ro : ℤ → ℤ → ℝ :=
+fun (beta prec : ℤ) => (1 / 2 : ℝ) * ↑beta ^ (-prec + (1 : ℤ))
