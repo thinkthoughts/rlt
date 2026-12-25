@@ -89,7 +89,7 @@ QSN-001 needs none of these. A to C matter before Studio exports quantum records
 |---|---|---|---|
 | **Q1 · QSN-001** (built 2026-12-23, undeployed) | the live page brought into Git; one record, QEC-002, in four lanes; read-only | Dan's approval of the registration | Dan rebuilds the record and reads the page |
 | **Q2 · Corrections and requirements** (done 2026-12-23; addendum replay open) | Marqov addendum; requirements A–H reviewed and given IDs | Dan's approval | addendum replayed; backlog entry merged |
-| **Q3 · More records** | BH-001, then LeanQEC 001B, then Marqov, one at a time | Q1 in use; LeanQEC accepted on the VPS; Marqov corrected; authors' names and wording approved by Dan | each record rebuilt from its pin |
+| **Q3 · More records** | BH-001, then LeanQEC 001B, then Marqov, one at a time | Q1 in use; terminology T1 to T4 of [QSN-001 correction 001](https://github.com/thinkthoughts/quantum/blob/4e3c95add35ca9dcca545f9104097331995c417a/docs/QSN-001-CORRECTION-001.md) settled by Dan; LeanQEC accepted on the VPS; Marqov corrected; authors' names and wording approved by Dan | each record rebuilt from its pin |
 | **Q4 · First new quantum check** | RLT-STIM-001A and B on a few one- and two-qubit circuits: expected error signatures written down first, then compared with Stim | Q1; own registration | expected values fixed before Stim runs |
 | **Q5 · Quantum drafts and Studio** | the sister.now draft file with a lane chosen for each question; Studio export of lanes | sister phases 2 and 3 accepted; requirements A–C | as registered there |
 | **Q6 · A physical observation** | one published experiment with open raw data, for instance RLT-QCVV-001: recompute one figure from the data | requirement B; own registration | the observation stays the authors'; our recomputation is an execution |
@@ -111,4 +111,4 @@ Hosted Studio, accounts, running checkers or simulators on the site, OXI O4, SDK
 
 Dan approved all four on 2026-12-23: QSN-001 with QEC-002 as the first record, the Marqov addendum, requirements A–H, and LeanQEC 001B in the acceptance queue after Studio 002.
 
-Open: Dan's review of the [QSN-001 candidate](https://github.com/thinkthoughts/quantum/blob/qsn-001-candidate/docs/QSN-001-REVIEW.md). Merging and deployment are separate decisions.
+Open: review of the [corrected QSN-001 candidate](https://github.com/thinkthoughts/quantum/blob/4e3c95add35ca9dcca545f9104097331995c417a/docs/QSN-001-REVIEW.md). Merging and deployment are separate decisions.
