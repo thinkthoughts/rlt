@@ -1,0 +1,23 @@
+# RLT-MR-000 G0 addendum: pins and revised scores (documentation only).
+milestone: RLT-MR-000
+stage: G0
+date: 2026-12-25
+status: provisional selection; stopped at the selection gate
+execution_authorized: false
+addendum: docs/RLT-MR-000-G0-ADDENDUM.md
+original_report: {path: docs/RLT-MR-000-REPORT.md, commit: 1a2de654cbe1a9a66eb04a5b0da42dfbd33de8d2, sha256: 34266cfebbf3fea68b77990da4469854d27720353014fdcddcf10918bf21281f, state: unchanged}
+sources:
+  - {name: complete-proof-peres-conjecture, url: "https://github.com/a3yz4hm/complete-proof-peres-conjecture", commit: d7ab17ef2c987c7631ae6559715dc5351994250a, license: none specified, paper: "arXiv:2612.27917v1"}
+  - {name: ztl-classical KS23, url: "https://github.com/inventor1975/ztl-classical", commit: 5166012a30bf600ae1d5cba0973a8b3af0b463c4, license: Apache-2.0 or MIT}
+  - {name: kscert issue 1, url: "https://github.com/shayaansiddique06/kscert/issues/1", read: 2026-12-25, state: open with no replies}
+  - {name: Refuto, url: "https://github.com/thinkthoughts/Refuto", commit: 7fa4b50aceee4590d8d68a194021b8e4c58c5e25, license: MIT}
+unread: ["arXiv:2612.27917 full text (abstract, repository and search extracts read)", "arXiv:2306.13319 section 8.2 in full"]
+weights: {relevance: 0.30, novelty: 0.25, evidence: 0.20, upstream_value: 0.15, resources: 0.10}
+scores:   # order as in weights
+  B_kernel_checked_complex_method: {values: [5, 3, 4, 4, 3], total: 3.95, range: [2.95, 4.65], decision: provisional primary}
+  A_complex_classification:        {values: [4, 2, 5, 3, 3], total: 3.45, range: [2.45, 4.50], previous: 4.40, decision: secondary after B}
+  C_order23_correspondence:        {values: [4, 1, 5, 4, 4], total: 3.45, range: [2.30, 3.95], decision: hold}
+  leanscreen:                      {values: [4, 1, 4, 4, 4], total: 3.25, range: [2.25, 3.70], previous: 3.50, decision: defer}
+  Pilus:                           {values: [3, 3, 4, 3, 3], total: 3.20, range: [2.20, 4.00], previous: 3.20, decision: defer}
+  Tesserarius:                     {values: [4, 2, 4, 3, 1], total: 3.05, range: [2.05, 3.55], previous: 3.05, decision: defer (blocked)}
+text_check: {what: KS23 edge lists against kscert unresolved.json, result: equal, edges_each: 47}
