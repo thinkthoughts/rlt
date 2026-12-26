@@ -1,0 +1,28 @@
+# RLT-MR-000 source pins and scores (documentation only; no execution registered).
+milestone: RLT-MR-000
+report: docs/RLT-MR-000-REPORT.md
+date: 2026-12-25
+status: awaiting review at the research selection gate
+execution_authorized: false
+baseline: {repository: thinkthoughts/rlt, commit: 6514e29a59e2805b7feded176763318afe05b1d5}
+upstream:
+  - {name: leanscreen, url: "https://github.com/ibrahimmian36/leanscreen", commit: 99c0ace88a6e21cb7da4c90d2b3a6b4b37a9ee9b, license: FSL-1.1-Apache-2.0}
+  - {name: Pilus, url: "https://github.com/ibrahimmian36/Pilus", commit: e62945652c0a9e991f01e588d6a4025d24c47e8f, license: Apache-2.0}
+  - {name: Tesserarius, url: "https://github.com/ibrahimmian36/Tesserarius", commit: 6ddbfa77129be055e6817c7ffe58ff0666dc3021, license: Apache-2.0}
+  - {name: kscert, url: "https://github.com/shayaansiddique06/kscert", commit: dc7f772ca0b15fa9bdf7a2109fa9cc1d7d0990dc, license: Apache-2.0}
+context:
+  - {name: KS24, url: "https://github.com/BrianLi009/KS24", commit: 88c9702a0ca0af7f1a68601b3df40474f6854318, license: none found at root}
+  - {name: formal-conjectures, url: "https://github.com/google-deepmind/formal-conjectures", commit: 685248b9d6c7d694d8f07fa39723ebd7d4c32768}
+  - {name: ShouqiaoW/erdos (audited pin), url: "https://github.com/ShouqiaoW/erdos", commit: 61325b10bbdc29f4fb5e0618b414b9f2189333ad}
+  - {name: RLT Priority Register r36, url: "https://github.com/thinkthoughts/rlt", commit: 7fbf2bd}
+papers: ["arXiv:2607.26413", "arXiv:2611.35799", "arXiv:2306.13319", "arXiv:2609.20205", "arXiv:2605.00301"]
+weights: {relevance: 0.30, novelty: 0.25, evidence: 0.20, upstream_value: 0.15, resources: 0.10}
+scores:   # order as in weights; range = low and high score per criterion
+  kscert:      {proposed_id: RLT-MR-001, values: [5, 4, 5, 4, 3], total: 4.40, range: [[4, 5], [3, 4], [4, 5], [3, 5], [2, 4]], decision: primary}
+  leanscreen:  {proposed_id: RLT-MR-002, values: [4, 2, 4, 4, 4], total: 3.50, range: [[3, 4], [1, 3], [3, 5], [3, 4], [3, 4]], decision: secondary}
+  Pilus:       {proposed_id: RLT-MR-003, values: [3, 3, 4, 3, 3], total: 3.20, range: [[2, 4], [2, 4], [3, 4], [2, 4], [2, 4]], decision: defer}
+  Tesserarius: {proposed_id: RLT-MR-004, values: [4, 2, 4, 3, 1], total: 3.05, range: [[3, 4], [1, 3], [3, 4], [2, 4], [0, 2]], decision: defer (blocked)}
+static_count:   # node kinds in kscert certs_10..13.json; nothing was replayed
+  certificates: 180
+  using_sos_or_positiv: 165
+  using_neither: 15
