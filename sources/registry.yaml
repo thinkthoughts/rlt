@@ -374,6 +374,8 @@ sources:
     status: "available"
     note: "Source of record. SHA-256 c8c337b32f2624cca47eef047feea14138231fc4699f919fc513dd7737c179ae. Local RH semantics, no RLT kernel import."
     excerpts:
+      - "\\mathrm{left4}(s):=\\Re(s)."
+      - "Z:=\\{s\\in\\mathbb C:\\zeta(s)=0\\ \\text{and}\\ 0<\\Re(s)<1\\},"
       - "\\mathrm{left5}(A):=\\{s\\in A:\\mathrm{left4}(s)=\\tfrac12\\}."
       - "\\mathrm{lift5}(s)\\ :\\Longleftrightarrow\\ \\mathrm{left4}(s)=\\tfrac12."
       - "\\boxed{Z=\\mathrm{left5}(Z)}"
