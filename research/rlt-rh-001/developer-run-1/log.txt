@@ -1,0 +1,12 @@
+native build
+exports
+audits
+oxilean-solution
+nanoda-pinned-solution
+oxilean-controls
+nanoda-pinned-controls
+oxilean-submissions
+nanoda-pinned-submissions
+oxilean-solution-stopped
+accepted RLT-RV adapter
+controls 17/33, deviations ['P01', 'P03', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'Q05', 'Q06', 'R03', 'R04', 'E02', 'E03']; evidence PASS; audit PASS; engines [('oxilean-solution', 'FAIL'), ('nanoda-pinned-solution', 'PASS'), ('oxilean-controls', 'PASS'), ('nanoda-pinned-controls', 'PASS'), ('oxilean-submissions', 'PASS'), ('nanoda-pinned-submissions', 'PASS'), ('oxilean-solution-stopped', 'BLOCKED')]

@@ -1,0 +1,28 @@
+{
+ "format": "rlt-rh-001/audit-1",
+ "export_sha256": "cf917dab754187e216568facb302c11bb9b4cccbc9b494b6c6a3181489e03009",
+ "challenge_sha256": null,
+ "records": 3,
+ "constants": 4,
+ "verdict": "REFUSED",
+ "findings": [
+  {
+   "check": "axioms",
+   "detail": "propext states something else than Lean's propext"
+  }
+ ],
+ "axiom_records": {
+  "propext": "5e4b613123fb45d65a9ab2562cdeb2dc6ee9e10ea818ad2509aa4652bb912c69"
+ },
+ "targets": {
+  "target": {
+   "kind": "thm",
+   "statement": "db7ab3d5549b5ab69aab10f95188b7b4caf153437bbfe49c5bf14f67b65ecf55",
+   "constants": 4,
+   "axioms": [
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  }
+ }
+}

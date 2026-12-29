@@ -1,0 +1,13 @@
+{
+ "untouched": [],
+ "E01": [
+  "seal: reports/axiom-reference.json changed"
+ ],
+ "E02": [
+  "run oxilean-solution: raw output missing ['raw/oxilean-solution.json']"
+ ],
+ "E03": [
+  "run oxilean-solution: report is about another export",
+  "run oxilean-solution: totals {'verified': 59899, 'unsupported': 0, 'rejected': 0, 'wall_ms': 132402} against 59745 records"
+ ]
+}

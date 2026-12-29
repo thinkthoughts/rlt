@@ -1,0 +1,8 @@
+{"targets": {"RLT.RH001.R0_left4": "RLT.RH001.R0_left4", "RLT.RH001.R0_Z": "RLT.RH001.R0_Z", "RLT.RH001.R0_left5": "RLT.RH001.R0_left5",
+  "RLT.RH001.R0_lift5": "RLT.RH001.R0_lift5", "RLT.RH001.R0_left5_v1": "RLT.RH001.R0_left5_v1", "RLT.RH001.R0_lift5_v1": "RLT.RH001.R0_lift5_v1",
+  "RLT.RH001.R1_general": "RLT.RH001.R1_general", "RLT.RH001.R1": "RLT.RH001.R1", "RLT.RH001.R1_lift5": "RLT.RH001.R1_lift5",
+  "RLT.RH001.R4": "RLT.RH001.R4", "RLT.RH001.R2": "RLT.RH001.R2", "RLT.RH001.R3": "RLT.RH001.R3"},
+ "require": {"RLT.RH001.R3": ["RLT.RH001.R4", "riemannZeta_ne_zero_of_one_le_re", "riemannZeta_eq_zero_iff_of_re_nonpos"], "RLT.RH001.R2": ["RLT.RH001.R4"]},
+ "forbid": {"RLT.RH001.R4": ["riemannZeta", "RiemannHypothesis"], "RLT.RH001.R1_general": ["riemannZeta", "RiemannHypothesis"],
+  "RLT.RH001.R1": ["RiemannHypothesis", "riemannZeta_ne_zero_of_one_le_re", "riemannZeta_eq_zero_iff_of_re_nonpos"]},
+ "apply": {"RLT.RH001.R3": ["RLT.RH001.R4", "riemannZeta"]}}

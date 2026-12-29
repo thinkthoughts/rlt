@@ -1,0 +1,26 @@
+compare: challenge /home/claude/w2/challenge.ndjson read (52303 declaration records); targets: RLT.RH001.R0_left4, RLT.RH001.R0_Z, RLT.RH001.R0_left5, RLT.RH001.R0_lift5, RLT.RH001.R0_left5_v1, RLT.RH001.R0_lift5_v1, RLT.RH001.R1_general, RLT.RH001.R1, RLT.RH001.R1_lift5, RLT.RH001.R4, RLT.RH001.R2, RLT.RH001.R3
+59745 verified · 0 unsupported · 0 rejected
+compare: challenge /home/claude/w2/challenge.ndjson
+         sha256 9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1, 52303 declaration records
+  ✓  target RLT.RH001.R0_left4                       statement identical to the challenge; proof verified
+  ✓  target RLT.RH001.R0_Z                           statement identical to the challenge; proof verified
+  ✓  target RLT.RH001.R0_left5                       statement identical to the challenge; proof verified
+  ✓  target RLT.RH001.R0_lift5                       statement identical to the challenge; proof verified
+  ✓  target RLT.RH001.R0_left5_v1                    statement identical to the challenge; proof verified
+  ✓  target RLT.RH001.R0_lift5_v1                    statement identical to the challenge; proof verified
+  ✓  target RLT.RH001.R1_general                     statement identical to the challenge; proof verified
+  ✓  target RLT.RH001.R1                             statement identical to the challenge; proof verified
+  ✓  target RLT.RH001.R1_lift5                       statement identical to the challenge; proof verified
+  ✓  target RLT.RH001.R4                             statement identical to the challenge; proof verified
+  ✓  target RLT.RH001.R2                             statement identical to the challenge; proof verified
+  ✓  target RLT.RH001.R3                             statement identical to the challenge; proof verified
+  statement closure: 52297 of 52303 challenge records identical in the solution (5 differ, 0 missing; sorryAx excluded)
+       differs: _private.Mathlib.Data.Bool.Set.0.Bool.range_eq._proof_1_1: type differs
+       differs: Bool.range_eq: type differs
+       differs: _private.Mathlib.Data.Bool.Basic.0.Bool.injective_iff._proof_1_1: type differs
+       differs: Bool.injective_iff: type differs
+       differs: RLT.RH001.MathlibForm: value differs
+  target closure: 59745 declaration records; 0 not verified; 0 unsafe/partial; 0 constants undeclared
+  axioms used by the targets: Classical.choice, Quot.sound, propext (permitted: propext, Classical.choice, Quot.sound)
+  axiom records in the solution file: propext, Classical.choice, Quot.sound
+compare verdict: NOT ESTABLISHED — see the lines marked above

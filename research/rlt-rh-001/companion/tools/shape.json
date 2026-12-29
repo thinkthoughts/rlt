@@ -1,0 +1,25 @@
+{
+ "note": "R01 (ii): one statement, two proofs. The circular one bypasses R4.",
+ "cases": {
+  "R01_genuine": {
+   "targets": {
+    "RLT.RH001.Controls.R01_genuine": "RLT.RH001.Controls.R01_genuine"
+   },
+   "require": {
+    "RLT.RH001.Controls.R01_genuine": [
+     "RLT.RH001.R4"
+    ]
+   }
+  },
+  "R01_circular": {
+   "targets": {
+    "RLT.RH001.Controls.R01_circular": "RLT.RH001.Controls.R01_genuine"
+   },
+   "require": {
+    "RLT.RH001.Controls.R01_circular": [
+     "RLT.RH001.R4"
+    ]
+   }
+  }
+ }
+}

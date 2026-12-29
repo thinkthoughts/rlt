@@ -1,8 +1,8 @@
 axiom sets      PEANO-ADD (2 axioms), PEANO-ARITH (4 axioms), ROBINSON-Q (7 axioms)
-sources         32 registered
+sources         38 registered
   ambiguous     1
   archived      1
-  available     15
+  available     21
   conversation  6
   missing       4
   reference     4

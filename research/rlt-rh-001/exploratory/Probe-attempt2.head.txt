@@ -1,0 +1,45 @@
+RiemannHypothesis : Prop
+def RiemannHypothesis : Prop :=
+∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → s.re = 1 / 2
+riemannZeta_ne_zero_of_one_le_re : ∀ ⦃s : ℂ⦄, 1 ≤ s.re → riemannZeta s ≠ 0
+@riemannZeta_eq_zero_iff_of_re_nonpos : ∀ {s : ℂ}, s.re ≤ 0 → (riemannZeta s = 0 ↔ ∃ n, s = -2 * (↑n + 1))
+riemannZeta_neg_two_mul_nat_add_one : ∀ (n : ℕ), riemannZeta (-2 * (↑n + 1)) = 0
+@riemannZeta_one_sub : ∀ {s : ℂ},
+  (∀ (n : ℕ), s ≠ -↑n) →
+    s ≠ 1 →
+      riemannZeta (1 - s) = 2 * (2 * ↑Real.pi) ^ (-s) * Complex.Gamma s * Complex.cos (↑Real.pi * s / 2) * riemannZeta s
+riemannZeta_zero : riemannZeta 0 = -1 / 2
+riemannZeta_one_ne_zero : riemannZeta 1 ≠ 0
+@Set.sep_eq_self_iff_mem_true : ∀ {α : Type u_1} {s : Set α} {p : α → Prop}, {x | x ∈ s ∧ p x} = s ↔ ∀ x ∈ s, p x
+'RiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_ne_zero_of_one_le_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_iff_of_re_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_neg_two_mul_nat_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/claude/probe/Probe.lean:41:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat MessageData 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  MessageData
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/claude/probe/Probe.lean:41:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat MessageData 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  MessageData
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/claude/probe/Probe.lean:41:50: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat MessageData 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  MessageData
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/claude/probe/Probe.lean:46:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd MessageData ℕ MessageData
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/claude/probe/Probe.lean:47:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd Messa

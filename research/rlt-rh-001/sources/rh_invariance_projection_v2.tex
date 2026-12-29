@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+
+\title{A Structural Reformulation of the Riemann Hypothesis via Invariance and Projection}
+\author{}
+\date{Version 2 --- November 22, 2026}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We express the Riemann Hypothesis (RH) as a set equality obtained by selecting the nontrivial zeros of the Riemann zeta function that satisfy a real-part constraint. The notation \(\mathrm{left4}\), \(\mathrm{left5}\), and \(\mathrm{lift5}\) makes explicit the distinction between projecting a complex number, selecting members of a set, and asserting satisfaction of a constraint. The resulting equivalence with the conventional formulation of RH follows directly from the definitions; it does not prove RH. We also record the Euler product, the symmetry of nontrivial zeros, and a finite-versus-unbounded prime-exclusion density comparison, distinguishing these established facts from the proposed interpretive vocabulary of invariance and projection. Finally, we state a precise correspondence task for a Lean formalization and an independent Reading Level Test (RLT) source record.
+\end{abstract}
+
+\section{Introduction}
+The Riemann Hypothesis asserts that every nontrivial zero of the Riemann zeta function has real part \(\tfrac12\). This manuscript develops a notation for that assertion by separating three operations: a real-part projection, a subset selection, and a predicate on individual zeros. It also explains how prime factorization, the Euler product, and zero symmetry provide mathematical context for the statement.
+
+The main result here is a reformulation by definition, rather than a proof of the Riemann Hypothesis or a new restriction on zeta zeros. The distinction matters when comparing a human mathematical expression with a formal theorem prover's declaration.
+
+\section{Definitions: Projection, Selection, and Satisfaction}
+Let \(s=\sigma+it\in\mathbb C\) and let \(\zeta\) denote the meromorphic continuation of the Riemann zeta function.
+
+\begin{definition}[Real-part projection]
+Define
+\[
+\mathrm{left4}:\mathbb C\to\mathbb R,
+\qquad \mathrm{left4}(s):=\Re(s).
+\]
+\end{definition}
+
+\begin{definition}[Nontrivial zeros and critical-line selection]
+Define
+\[
+Z:=\{s\in\mathbb C:\zeta(s)=0\ \text{and}\ 0<\Re(s)<1\},
+\]
+and, for any \(A\subseteq\mathbb C\), define
+\[
+\mathrm{left5}(A):=\{s\in A:\mathrm{left4}(s)=\tfrac12\}.
+\]
+In particular, \(\mathrm{left5}(Z)\) is the subset of nontrivial zeros on the critical line.
+\end{definition}
+
+\begin{definition}[Critical-line satisfaction]
+For \(s\in\mathbb C\), define the predicate
+\[
+\mathrm{lift5}(s)\ :\Longleftrightarrow\ \mathrm{left4}(s)=\tfrac12.
+\]
+For \(s\in Z\), this says that the nontrivial zero satisfies the critical-line condition.
+\end{definition}
+
+These names are local to the present RH formulation. Any connection to earlier uses of \texttt{left5} or \texttt{lift5} requires an explicit correspondence statement; shared spelling alone does not establish one.
+
+\section{Projection and Complex Constraints}
+There is no order on \(\mathbb C\) making it an ordered field. A condition involving the real part, such as \(\Re(s)=\tfrac12\) or \(\Re(s)>0\), can be written using the real-valued map \(\mathrm{left4}\). Other conditions on complex numbers, including \(\zeta(s)=0\), do not require a real-valued projection.
+
+\begin{proposition}[Real-part constraint]
+For every \(s\in\mathbb C\),
+\[
+\mathrm{lift5}(s)\ \Longleftrightarrow\ \mathrm{left4}(s)=\tfrac12
+\ \Longleftrightarrow\ \Re(s)=\tfrac12.
+\]
+\end{proposition}
+\begin{proof}
+Unfold the definitions of \(\mathrm{lift5}\) and \(\mathrm{left4}\).
+\end{proof}
+
+\section{The RH Equivalence}
+\begin{proposition}[Selection form of the Riemann Hypothesis]
+The following statements are equivalent:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Every \(s\in Z\) has \(\Re(s)=\tfrac12\) (the conventional RH assertion).
+\item Every \(s\in Z\) satisfies \(\mathrm{lift5}(s)\).
+\item \(Z=\mathrm{left5}(Z)\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By definition, \(\mathrm{lift5}(s)\) is the condition \(\Re(s)=\tfrac12\), so (i) and (ii) are equivalent. Also \(\mathrm{left5}(Z)\subseteq Z\) by definition. Thus equality holds if and only if each element of \(Z\) belongs to \(\mathrm{left5}(Z)\), which holds if and only if each element satisfies \(\Re(s)=\tfrac12\). Hence (i) and (iii) are equivalent.
+\end{proof}
+
+The displayed equality
+\[
+\boxed{Z=\mathrm{left5}(Z)}
+\]
+is therefore another expression of the RH proposition. Proving this equivalence does not prove that either equivalent assertion is true.
+
+\section{Prime Factorization and the Euler Product}
+A prime is a positive integer greater than \(1\) whose only positive divisors are \(1\) and itself. By the fundamental theorem of arithmetic, every integer \(n>1\) has a unique prime factorization, up to the ordering of factors.
+
+The term \emph{multiplicative invariance} is used here as interpretive vocabulary for the stable role of primes in unique factorization. No group action or additional invariant has been defined; consequently, the term is not an independent theorem.
+
+For \(\Re(s)>1\), absolute convergence justifies the Euler product identity
+\[
+\zeta(s)=\sum_{n=1}^{\infty}n^{-s}
+=\prod_{p\text{ prime}}\frac{1}{1-p^{-s}}
+=\prod_{p\text{ prime}}\frac{p^s}{p^s-1}.
+\]
+The geometric-series expansion of each prime factor, together with unique factorization and absolute convergence, explains the identity: each positive integer appears exactly once in the expanded product.
+
+This Euler product holds in \(\Re(s)>1\). The RH statement concerns zeros in \(0<\Re(s)<1\), where this product representation is not asserted to converge. The meromorphic continuation of \(\zeta\) is required to discuss those zeros.
+
+\section{Symmetry of Nontrivial Zeros}
+The completed zeta function and its functional equation give the symmetry of the nontrivial zero set under \(s\mapsto1-s\); complex conjugation gives symmetry under \(s\mapsto\overline{s}\). Combining them yields reflection across the critical line,
+\[
+s\longmapsto1-\overline{s}.
+\]
+Thus the nontrivial zeros form a set symmetric about \(\Re(s)=\tfrac12\). Symmetry does not imply that every zero lies on that line. The RH proposition in Section 4 is precisely the additional universal assertion.
+
+\section{Finite and Unbounded Prime-Exclusion Products}
+For a finite set \(S\) of distinct primes, define
+\[
+\delta(S):=\prod_{p\in S}\left(1-\frac1p\right).
+\]
+By the Chinese remainder theorem, \(\delta(S)\) is the natural density of positive integers divisible by none of the primes in \(S\). The empty product, for \(S=\varnothing\), is \(1\).
+
+\begin{lemma}[Finite exclusion density]
+For any finite set \(S\) of distinct primes, \(\delta(S)>0\). If \(S\ne\varnothing\), then \(\delta(S)<1\).
+\end{lemma}
+\begin{proof}
+Every factor \(1-1/p\) belongs to \((0,1)\); a finite product is positive, and it is less than \(1\) when there is at least one factor.
+\end{proof}
+
+For \(P\ge5\), define
+\[
+D(P):=\prod_{\substack{5\le p\le P\\p\text{ prime}}}
+\left(1-\frac1p\right).
+\]
+\begin{lemma}[Unbounded prime-exclusion product]
+As \(P\to\infty\), \(D(P)\to0\).
+\end{lemma}
+\begin{proof}
+Taking logarithms gives
+\[
+\log D(P)=\sum_{\substack{5\le p\le P\\p\text{ prime}}}
+\log\left(1-\frac1p\right)
+\le-\sum_{\substack{5\le p\le P\\p\text{ prime}}}\frac1p.
+\]
+The sum of the reciprocals of the primes diverges; omitting \(2\) and \(3\) does not affect divergence. Therefore the right-hand side tends to \(-\infty\), and \(D(P)\to0\).
+\end{proof}
+
+This compares positive densities for fixed finite prime-exclusion sets with a limiting product tending to zero as the set of excluded primes grows. It does not imply any zero-location statement about \(\zeta\).
+
+\section{A Separate Normalization Reference}
+The unit vector
+\[
+\widehat v=\frac1{\sqrt2}(1,1)\in\mathbb R^2
+\]
+points at an angle of \(45^\circ\) from the positive horizontal axis. It may serve as an example of equal-coordinate normalization, but it is not the same geometric object as the vertical critical line \(\Re(s)=\tfrac12\) in \(\mathbb C\simeq\mathbb R^2\). No inference about RH is made from this vector.
+
+\section{Formal Correspondence and Reading-Point Records}
+The equivalence proved in Section 4 is an ordinary mathematical equivalence of expressions as defined here. A prospective Lean companion should explicitly identify:
+\begin{enumerate}[leftmargin=2em]
+\item the zeta function and its complex-number conventions;
+\item the predicate defining nontrivial zeros and the scope of its quantifiers;
+\item \(\mathrm{left4}\) with the real-part map;
+\item \(\mathrm{left5}\) with set selection by the critical-line predicate;
+\item \(\mathrm{lift5}\) with that predicate; and
+\item the statement-equivalence theorem connecting this manuscript's formula with the exact targeted Mathlib declaration.
+\end{enumerate}
+
+An RLT record can separately preserve the original expressions, definitions, stated assumptions, source identity, and machine-checking artifacts. These are proposed correspondence and recording tasks, not results claimed to be completed in this manuscript. Even a machine-checked equivalence would not constitute a proof of RH itself.
+
+\section{Conclusion}
+With \(Z\) and \(\mathrm{left5}\) as explicitly defined, the set equality \(Z=\mathrm{left5}(Z)\) is equivalent to the conventional Riemann Hypothesis. The projection, selection, and satisfaction vocabulary makes the quantification and critical-line constraint visible. Prime factorization, the Euler product, zero symmetry, and prime-exclusion densities supply separate mathematical context, without being treated as a derivation of RH. The next verification task is to check correspondence of this formulation with a precise formal declaration and to record the source-to-statement relationship.
+
+\end{document}

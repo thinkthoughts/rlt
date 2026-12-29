@@ -1,0 +1,24 @@
+R0_left4 : ∀ (s : ℂ), left4 s = s.re
+'RLT.RH001.R0_left4' depends on axioms: [propext, Classical.choice, Quot.sound]
+R0_Z : ∀ (s : ℂ), s ∈ Z ↔ riemannZeta s = 0 ∧ 0 < s.re ∧ s.re < 1
+'RLT.RH001.R0_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+R0_left5 : ∀ (A : Set ℂ) (s : ℂ), s ∈ left5 A ↔ s ∈ A ∧ s.re = 1 / 2
+'RLT.RH001.R0_left5' depends on axioms: [propext, Classical.choice, Quot.sound]
+R0_lift5 : ∀ (s : ℂ), lift5 s ↔ s.re = 1 / 2
+'RLT.RH001.R0_lift5' depends on axioms: [propext, Classical.choice, Quot.sound]
+R0_left5_v1 : left5 Z = left5V1
+'RLT.RH001.R0_left5_v1' depends on axioms: [propext, Classical.choice, Quot.sound]
+R0_lift5_v1 : ∀ (s : ↑Z), lift5 ↑s ↔ lift5V1 s
+'RLT.RH001.R0_lift5_v1' depends on axioms: [propext, Classical.choice, Quot.sound]
+R1_general : ∀ (f : ℂ → ℂ), stripZeros f = left5 (stripZeros f) ↔ StripForm f
+'RLT.RH001.R1_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+R1 : Z = left5 Z ↔ ∀ (s : ℂ), riemannZeta s = 0 → 0 < s.re → s.re < 1 → s.re = 1 / 2
+'RLT.RH001.R1' depends on axioms: [propext, Classical.choice, Quot.sound]
+R1_lift5 : Z = left5 Z ↔ ∀ s ∈ Z, lift5 s
+'RLT.RH001.R1_lift5' depends on axioms: [propext, Classical.choice, Quot.sound]
+R4 : ∀ (f : ℂ → ℂ), N1 f → N2 f → (stripZeros f = left5 (stripZeros f) ↔ MathlibForm f)
+'RLT.RH001.R4' depends on axioms: [propext, Classical.choice, Quot.sound]
+R2 : (∀ (s : ℂ), riemannZeta s = 0 → 0 < s.re → s.re < 1 → s.re = 1 / 2) ↔ RiemannHypothesis
+'RLT.RH001.R2' depends on axioms: [propext, Classical.choice, Quot.sound]
+R3 : Z = left5 Z ↔ RiemannHypothesis
+'RLT.RH001.R3' depends on axioms: [propext, Classical.choice, Quot.sound]

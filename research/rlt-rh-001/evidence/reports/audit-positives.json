@@ -1,0 +1,368 @@
+{
+ "format": "rlt-rh-001/audit-1",
+ "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+ "challenge_sha256": null,
+ "records": 59899,
+ "constants": 62053,
+ "verdict": "PASS",
+ "findings": [],
+ "axiom_records": {
+  "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+  "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+  "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+ },
+ "targets": {
+  "RLT.RH001.Controls.P03_half_N1": {
+   "kind": "thm",
+   "statement": "452e2c5407719f7f5b2bad240c1840357c7558985bc09d1ff68b05345b9bbb2d",
+   "constants": 8360,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.P03_half_N2": {
+   "kind": "thm",
+   "statement": "0f3f2a8bf843f0ab4e2d3519d964a69da79935fac87a26968b75a752a3462e7c",
+   "constants": 8338,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.P03_half_projection": {
+   "kind": "thm",
+   "statement": "11d5104b55a06cd5379fd8aff3dae882f6ece177ff61c208be56c24882be0c30",
+   "constants": 8373,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.P03_half_mathlib": {
+   "kind": "thm",
+   "statement": "7ab883d8bb309e254f2e1232e0cf14c8bbaac1d716a26f38baf07661d5e72664",
+   "constants": 8312,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.P03_quarter_N1": {
+   "kind": "thm",
+   "statement": "1598799b094ea2f5c8d9854af794d6c755baacfcaa4faddd5cd1de9cea743249",
+   "constants": 8360,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.P03_quarter_N2": {
+   "kind": "thm",
+   "statement": "6bba9e6b687e59ab4daf732d39521d645c3dbea7535f831bbc5d2e60f8c5b83e",
+   "constants": 8338,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.P03_quarter_projection": {
+   "kind": "thm",
+   "statement": "5136fe4b1f05c057658cc720ecf6566aca7f14f999b5331cf4e18574f7fafe70",
+   "constants": 8392,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.P03_quarter_mathlib": {
+   "kind": "thm",
+   "statement": "80f2aa6d3a61fdad8a4cdb514b0ecd42e613f141ff78bf2b5ff4e01f8379602f",
+   "constants": 8379,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R03_N1": {
+   "kind": "thm",
+   "statement": "986a0c9711360db3ffd139063538f95f2cd43a8c5d0d7633cc748b8ee7eb459b",
+   "constants": 8113,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R03_N2": {
+   "kind": "thm",
+   "statement": "25a4c51cae769ba9afbd9dcf6422927ef4275f14156bf7f14d461b3f90f30a87",
+   "constants": 8035,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R03_projection": {
+   "kind": "thm",
+   "statement": "8ef853d71b2fc79829950019f13c3ee782159a0fe1ea6bd5e7fbc72640732fc0",
+   "constants": 8170,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R03_mathlib": {
+   "kind": "thm",
+   "statement": "3e3e6f2f823f99ee947f623471a58ff5e070396c3f373cc04b2a32f275e36988",
+   "constants": 8146,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R03": {
+   "kind": "thm",
+   "statement": "33bf14d46a7242399a721df56f66a20a58f41fc368878b38d1b81fbbef2a9741",
+   "constants": 8192,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R04_N1": {
+   "kind": "thm",
+   "statement": "161448a08288d231d7f066d692609497ad0814ab534c6b9afc447fadb9b3b947",
+   "constants": 8112,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R04_N2": {
+   "kind": "thm",
+   "statement": "4c72e5c97cab0d09b2a820db699c5efaa184096c49d2e99dd1be9af14248aec9",
+   "constants": 8099,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R04_projection": {
+   "kind": "thm",
+   "statement": "d3a5333e61c81b2f11bfb234b4c0bf7635882ef3870e7336194eebaa3afab04d",
+   "constants": 8172,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R04_mathlib": {
+   "kind": "thm",
+   "statement": "6c83f50ead0c673d5c08dde1daaf2c9a648f3bbe9da8eaf198fcb49fdf552ed0",
+   "constants": 8160,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R04": {
+   "kind": "thm",
+   "statement": "bdbccb8c47066ad4b44469bf5cffaefdb2f9f3ab0d0d66199953b896e62b284a",
+   "constants": 8221,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R01_genuine": {
+   "kind": "thm",
+   "statement": "a1c1fecc791a49cec09a18ec67ed89ceee982106ac1107a64484ca6973ad2811",
+   "constants": 8395,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.R01_circular": {
+   "kind": "thm",
+   "statement": "a1c1fecc791a49cec09a18ec67ed89ceee982106ac1107a64484ca6973ad2811",
+   "constants": 8377,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.D01": {
+   "kind": "thm",
+   "statement": "836f1c223ed884b378cdbc14244068631aa6436a1408ffbff9a00c8e9f6ee821",
+   "constants": 7887,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.D02": {
+   "kind": "thm",
+   "statement": "1eb5394ab77b11832fc2c7021ba2eedbdbd0267d0c395934452f16d3df7b2765",
+   "constants": 8301,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.D03": {
+   "kind": "thm",
+   "statement": "8787096062d962594628a94b516ce22e5356638b9a4f339d9bd1878951c3c3ba",
+   "constants": 8313,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.D04": {
+   "kind": "thm",
+   "statement": "6f71f00c5936a93c16fb6ffce5ed396444d2133438837b02b662eef58b428d77",
+   "constants": 7935,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.D05_a": {
+   "kind": "thm",
+   "statement": "d72433c94d8431ac5b3d30d0fe4c3e371fc7436b90795f39e257333ae3395263",
+   "constants": 8319,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.D05_witness": {
+   "kind": "thm",
+   "statement": "1d7d2aa10991db943312f93f7cbbff482235a5afaeac2a5ee0416286709b9138",
+   "constants": 61270,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.D05_b": {
+   "kind": "thm",
+   "statement": "afdca67580964b847699f49345c75ad717590b6b1996b8d66b36044f0ba8f11b",
+   "constants": 61273,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.D06_a": {
+   "kind": "thm",
+   "statement": "45c7f667c43fe55b4cba290ac3bdf64169f23be9061f191ac79dc35098fce302",
+   "constants": 55045,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.D06_b": {
+   "kind": "thm",
+   "statement": "2f24339bf9a469a0d38967f793884e1d6d1af86736aa949d7519d0f191ed35c3",
+   "constants": 55035,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.D07_equivalent": {
+   "kind": "thm",
+   "statement": "474ac8eea22d835c1dc2d0f5f57e1c5163c6f31c77c3d2902979f816c4f681eb",
+   "constants": 61875,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.D08_equivalent": {
+   "kind": "thm",
+   "statement": "d28798ec8fe4354812a9c82f978e41722c6a56bec6bacbea347ee74ef72bacea",
+   "constants": 61201,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.Controls.Q05": {
+   "kind": "thm",
+   "statement": "0659ca3991bdb3db5862ec4f93ebf8b92275fa230dea5780b2d28a922dd5067f",
+   "constants": 55044,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  }
+ }
+}

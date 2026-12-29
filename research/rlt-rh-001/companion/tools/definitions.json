@@ -1,0 +1,45 @@
+{
+ "note": "Altered definitions against the challenge's. All eight digests must differ, the equivalent changes D07 and D08 included.",
+ "cases": {
+  "D01": {
+   "targets": {
+    "RLT.RH001.Controls.left4D01": "RLT.RH001.left4"
+   }
+  },
+  "D02": {
+   "targets": {
+    "RLT.RH001.Controls.left5D02": "RLT.RH001.left5"
+   }
+  },
+  "D03": {
+   "targets": {
+    "RLT.RH001.Controls.left5D03": "RLT.RH001.left5"
+   }
+  },
+  "D04": {
+   "targets": {
+    "RLT.RH001.Controls.lift5D04": "RLT.RH001.lift5"
+   }
+  },
+  "D05": {
+   "targets": {
+    "RLT.RH001.Controls.ZD05": "RLT.RH001.Z"
+   }
+  },
+  "D06": {
+   "targets": {
+    "RLT.RH001.Controls.ZD06": "RLT.RH001.Z"
+   }
+  },
+  "D07": {
+   "targets": {
+    "RLT.RH001.Controls.ZD07": "RLT.RH001.Z"
+   }
+  },
+  "D08": {
+   "targets": {
+    "RLT.RH001.Controls.ZD08": "RLT.RH001.Z"
+   }
+  }
+ }
+}

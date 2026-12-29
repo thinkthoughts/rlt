@@ -1,0 +1,95 @@
+{
+ "format": "rlt-rh-001/evidence-1-draft",
+ "status": "PROPOSED",
+ "layout": {
+  "RECORD.json": "the fields below",
+  "SHA256SUMS": "every other file, sorted by path",
+  "source/": "companion, challenge, manifest, toolchain file",
+  "raw/": "unedited stdout, stderr and exit status of each run",
+  "reports/": "engine reports",
+  "exports/README": "digest, size and command of each export; the export itself is held outside Git because of its size"
+ },
+ "record": {
+  "registration_commit": "40 hex",
+  "candidate_commit": "40 hex",
+  "written_sources": [
+   {
+    "path": "",
+    "sha256": ""
+   }
+  ],
+  "environment": {
+   "lean": "",
+   "lean_githash": "",
+   "mathlib_commit": "",
+   "manifest_sha256": "",
+   "os": ""
+  },
+  "statements": [
+   {
+    "id": "R1|R2|R3|R4",
+    "lean_name": "",
+    "type_sha256": "",
+    "binders": "none for R1 and R3"
+   }
+  ],
+  "target": {
+   "constant": "RiemannHypothesis",
+   "module": "Mathlib.NumberTheory.LSeries.RiemannZeta",
+   "type_and_value_sha256": ""
+  },
+  "axioms": [
+   {
+    "name": "",
+    "statement_sha256": ""
+   }
+  ],
+  "exports": [
+   {
+    "role": "solution|challenge|control",
+    "sha256": "",
+    "bytes": 0,
+    "command": []
+   }
+  ],
+  "runs": [
+   {
+    "engine": "native|oxilean|nanoda-pinned",
+    "executable_sha256": "",
+    "request": {},
+    "export_sha256": "",
+    "limits": {},
+    "exit": 0,
+    "wall_s": 0,
+    "peak_rss_mib": 0,
+    "counts": {},
+    "status": "PASS|FAIL|BLOCKED|NOT_RUN"
+   }
+  ],
+  "controls": [
+   {
+    "id": "",
+    "predicted": "",
+    "observed": "",
+    "match": true
+   }
+  ],
+  "dependency_assessment": "NOT_ASSESSED until RV-DEV-018 is accepted",
+  "actor": {
+   "role": "developer|independent",
+   "name": "",
+   "ai_assistance": ""
+  },
+  "acceptance": "PENDING; set only by the independent reviewer in a separate file",
+  "deviations": [],
+  "unresolved": []
+ },
+ "separate_verdicts": [
+  "source identity",
+  "written-to-formal correspondence (author review)",
+  "kernel acceptance per engine",
+  "axiom policy",
+  "dependency assessment",
+  "independent acceptance"
+ ]
+}

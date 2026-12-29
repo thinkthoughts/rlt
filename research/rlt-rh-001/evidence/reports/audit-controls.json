@@ -1,0 +1,298 @@
+{
+ "D01": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59899,
+  "constants": 62053,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.left4D01 differs from RLT.RH001.left4"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+  },
+  "targets": {
+   "RLT.RH001.Controls.left4D01": {
+    "kind": "def",
+    "statement": "69c438879703cf628e95f9ae842e9bd6dc123c18ab66b5079185c6d9fa6a2396",
+    "constants": 4803,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54376
+ },
+ "D02": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59899,
+  "constants": 62053,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.left5D02 differs from RLT.RH001.left5"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+  },
+  "targets": {
+   "RLT.RH001.Controls.left5D02": {
+    "kind": "def",
+    "statement": "a313af877524b371ab1ad386cd0bbc9f8da4eef4fdd3b1e110327ba0194581fd",
+    "constants": 5534,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54376
+ },
+ "D03": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59899,
+  "constants": 62053,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.left5D03 differs from RLT.RH001.left5"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+  },
+  "targets": {
+   "RLT.RH001.Controls.left5D03": {
+    "kind": "def",
+    "statement": "0c6964a8f6ce8ce8151423b7495ea973da9e1d0231414fb4243509ffac539664",
+    "constants": 5534,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54376
+ },
+ "D04": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59899,
+  "constants": 62053,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.lift5D04 differs from RLT.RH001.lift5"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+  },
+  "targets": {
+   "RLT.RH001.Controls.lift5D04": {
+    "kind": "def",
+    "statement": "ebad84d3825c8b512562a24c4641c1e82125b3db57a644f724f4915682522d00",
+    "constants": 4802,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54376
+ },
+ "D05": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59899,
+  "constants": 62053,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.ZD05 differs from RLT.RH001.Z"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+  },
+  "targets": {
+   "RLT.RH001.Controls.ZD05": {
+    "kind": "def",
+    "statement": "0da90337c33d52c177f92987d66997f3add06c68e32b190ccc2cdaa662fc4e73",
+    "constants": 6155,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54376
+ },
+ "D06": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59899,
+  "constants": 62053,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.ZD06 differs from RLT.RH001.Z"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+  },
+  "targets": {
+   "RLT.RH001.Controls.ZD06": {
+    "kind": "def",
+    "statement": "b0cc957d247aff66c34f684e5f7467d3de2204b5e9e24320a5f424642ca45c23",
+    "constants": 54357,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54376
+ },
+ "D07": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59899,
+  "constants": 62053,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.ZD07 differs from RLT.RH001.Z"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+  },
+  "targets": {
+   "RLT.RH001.Controls.ZD07": {
+    "kind": "def",
+    "statement": "977fa5483ff0e3a0befc47e8dbea048ed6a9957180981316dc95e0cd4a88ba51",
+    "constants": 54357,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54376
+ },
+ "D08": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59899,
+  "constants": 62053,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.ZD08 differs from RLT.RH001.Z"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+  },
+  "targets": {
+   "RLT.RH001.Controls.ZD08": {
+    "kind": "def",
+    "statement": "311d1842e19e09653fcb1c451f70440426aa12430cf0d8d64a4e7dc7b3d50f34",
+    "constants": 54357,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54376
+ }
+}

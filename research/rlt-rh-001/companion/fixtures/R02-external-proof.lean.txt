@@ -1,0 +1,3 @@
+import RLTRH001.Basic
+import Main
+theorem R3 : RLT.RH001.Z = RLT.RH001.left5 RLT.RH001.Z ↔ RiemannHypothesis := sorry

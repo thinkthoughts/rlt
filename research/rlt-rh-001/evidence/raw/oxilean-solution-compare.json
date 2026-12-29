@@ -1,0 +1,152 @@
+{
+  "tool": {
+    "name": "oxilean-verify",
+    "version": "0.1.7"
+  },
+  "pins": {
+    "lean4export_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "lean_toolchain": "v4.37.0-rc1",
+    "reader_format_version": "3.1.0",
+    "file_format_version": "3.1.0",
+    "file_lean_version": "4.37.1",
+    "file_lean_githash": "6be762c4573d467cf3159beda61a8e74cc269a36"
+  },
+  "input": {
+    "path": "/home/claude/w2/solution.ndjson",
+    "sha256": "54820538cbf2329ec500f0637fb181f942cc96381c24dd49a48ff77e869a25e1",
+    "size_bytes": 435828598,
+    "format_version": "3.1.0"
+  },
+  "totals": {
+    "verified": 59745,
+    "unsupported": 0,
+    "rejected": 0,
+    "wall_ms": 117552
+  },
+  "unsupported_features": [],
+  "rejected": [],
+  "compare": {
+    "challenge_path": "/home/claude/w2/challenge.ndjson",
+    "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+    "challenge_declarations": 52303,
+    "challenge_identical": 52297,
+    "established": false,
+    "targets": [
+      {
+        "name": "RLT.RH001.R0_left4",
+        "statement": "identical",
+        "verified": true
+      },
+      {
+        "name": "RLT.RH001.R0_Z",
+        "statement": "identical",
+        "verified": true
+      },
+      {
+        "name": "RLT.RH001.R0_left5",
+        "statement": "identical",
+        "verified": true
+      },
+      {
+        "name": "RLT.RH001.R0_lift5",
+        "statement": "identical",
+        "verified": true
+      },
+      {
+        "name": "RLT.RH001.R0_left5_v1",
+        "statement": "identical",
+        "verified": true
+      },
+      {
+        "name": "RLT.RH001.R0_lift5_v1",
+        "statement": "identical",
+        "verified": true
+      },
+      {
+        "name": "RLT.RH001.R1_general",
+        "statement": "identical",
+        "verified": true
+      },
+      {
+        "name": "RLT.RH001.R1",
+        "statement": "identical",
+        "verified": true
+      },
+      {
+        "name": "RLT.RH001.R1_lift5",
+        "statement": "identical",
+        "verified": true
+      },
+      {
+        "name": "RLT.RH001.R4",
+        "statement": "identical",
+        "verified": true
+      },
+      {
+        "name": "RLT.RH001.R2",
+        "statement": "identical",
+        "verified": true
+      },
+      {
+        "name": "RLT.RH001.R3",
+        "statement": "identical",
+        "verified": true
+      }
+    ],
+    "differ_count": 5,
+    "differ": [
+      {
+        "name": "_private.Mathlib.Data.Bool.Set.0.Bool.range_eq._proof_1_1",
+        "reason": "type differs"
+      },
+      {
+        "name": "Bool.range_eq",
+        "reason": "type differs"
+      },
+      {
+        "name": "_private.Mathlib.Data.Bool.Basic.0.Bool.injective_iff._proof_1_1",
+        "reason": "type differs"
+      },
+      {
+        "name": "Bool.injective_iff",
+        "reason": "type differs"
+      },
+      {
+        "name": "RLT.RH001.MathlibForm",
+        "reason": "value differs"
+      }
+    ],
+    "missing": {
+      "count": 0,
+      "names": []
+    },
+    "duplicates": [],
+    "closure_size": 59745,
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden_axioms": [],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axioms_in_file": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "not_verified": {
+      "count": 0,
+      "names": []
+    },
+    "unsafe_in_closure": {
+      "count": 0,
+      "names": []
+    },
+    "undeclared_count": 0,
+    "undeclared": []
+  }
+}

@@ -1,0 +1,306 @@
+
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\title{A Structural Reformulation of the Riemann Hypothesis via Invariance and Projection}
+\author{}
+\date{}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{observation}[proposition]{Observation}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a structural reformulation of the Riemann Hypothesis using invariance and projection. Primes are interpreted as multiplicative invariants, and the Riemann zeta function $\zeta(s)$ is viewed as a global encoding of these invariants via its Euler product. We formalize a projection requirement for constraints on complex-valued objects and restate the Riemann Hypothesis as a projection-based condition on nontrivial zeros. We further distinguish finite multiplicative constraint systems from unbounded prime-exclusion systems via their density behavior. This work provides a consistent reformulation but does not constitute a proof.
+\end{abstract}
+
+\section{Introduction}
+
+The Riemann Hypothesis (RH) asserts that all nontrivial zeros $s$ of $\zeta(s)$ satisfy
+\[
+\Re(s)=\tfrac{1}{2}.
+\]
+
+This paper proposes a structural reformulation based on:
+\begin{itemize}[leftmargin=2em]
+    \item multiplicative invariance (primes),
+    \item projection from $\mathbb{C}$ to $\mathbb{R}$,
+    \item symmetry of zeros.
+\end{itemize}
+
+We introduce minimal operator notation (\texttt{left4}, \texttt{left5}, \texttt{lift5}) to formalize projection and constraint structure without altering standard definitions.
+
+\section{Notation and Operators}
+
+Let $s=\sigma+it\in\mathbb{C}$.
+
+\begin{definition}[Projection]
+Define
+\[
+\mathrm{left4}(s):=\Re(s).
+\]
+\end{definition}
+
+\begin{definition}[Constraint selection]
+Let
+\[
+Z=\{\,s:\zeta(s)=0,\ 0<\Re(s)<1\,\}.
+\]
+Define
+\[
+\mathrm{left5}(Z):=\{\,s\in Z:\Re(s)=\tfrac{1}{2}\,\}.
+\]
+\end{definition}
+
+\begin{definition}[Constraint satisfaction]
+A zero $s\in Z$ satisfies \texttt{lift5} if
+\[
+\Re(s)=\tfrac{1}{2}.
+\]
+\end{definition}
+
+\begin{definition}[Normalized diagonal reference]
+Let
+\[
+\hat v=\frac{1}{\sqrt{2}}(1,1)\in\mathbb{R}^2.
+\]
+We refer to $\hat v$ as the $45^\circ$ normalized direction, satisfying
+\[
+\cos\theta=\frac{1}{\sqrt{2}}.
+\]
+We use this as a reference for balanced normalization.
+\end{definition}
+
+\section{Projection Requirement}
+
+\begin{proposition}[Projection Requirement]
+Any ordering or constraint on complex-valued quantities must be expressed via a real-valued functional.
+\end{proposition}
+
+\begin{proof}
+Complex numbers do not admit a natural total order compatible with field structure. Therefore constraints of an order-theoretic kind must be applied through real-valued projections such as $\Re(s)$ or $|s|$.
+\end{proof}
+
+\section{Multiplicative Invariance}
+
+A prime $p$ is an integer greater than $1$ with no nontrivial divisors. Equivalently, primes are invariant under multiplicative factorization. Every positive integer admits a unique factorization
+\[
+n=p_1^{a_1}p_2^{a_2}\cdots p_k^{a_k}.
+\]
+
+Thus:
+\begin{itemize}[leftmargin=2em]
+    \item primes are invariant elements,
+    \item composites are combinations of invariants.
+\end{itemize}
+
+\section{Euler Product as Invariant Encoding}
+
+For $\Re(s)>1$,
+\[
+\zeta(s)=\prod_p \frac{p^s}{p^s-1}.
+\]
+
+Each factor is a multiplicative scaling ratio associated with a prime invariant.
+
+\begin{proposition}
+The Euler product expands to
+\[
+\sum_{n\ge 1}n^{-s},
+\]
+with each positive integer appearing exactly once.
+\end{proposition}
+
+\begin{proof}
+For each prime $p$ and $\Re(s)>1$,
+\[
+\frac{1}{1-p^{-s}}=\sum_{k\ge 0}p^{-ks}.
+\]
+Hence
+\[
+\prod_p \frac{1}{1-p^{-s}}
+=
+\prod_p\left(\sum_{k\ge 0}p^{-ks}\right).
+\]
+Any term in the expanded product has the form
+\[
+\prod_p p^{-k_ps}
+=
+\left(\prod_p p^{k_p}\right)^{-s}
+=
+n^{-s}
+\]
+for some positive integer $n$. By unique prime factorization, each $n\ge 1$ arises from exactly one finitely supported exponent sequence $(k_p)$. Therefore the product expands to
+\[
+\sum_{n\ge 1}n^{-s}=\zeta(s).
+\]
+\end{proof}
+
+\section{Symmetry of Zeros}
+
+The functional equation implies the symmetry
+\[
+s\leftrightarrow 1-s.
+\]
+
+Thus nontrivial zeros occur in symmetric pairs across the vertical line
+\[
+\Re(s)=\tfrac{1}{2}.
+\]
+
+This symmetry alone does not force zeros onto the critical line, but it establishes the pairing structure relevant to RH.
+
+\section{Reformulation of RH}
+
+\begin{proposition}[Invariant--Projection Form]
+RH is equivalent to
+\[
+Z=\mathrm{left5}(Z).
+\]
+\end{proposition}
+
+\begin{proof}
+By definition, $\mathrm{left5}(Z)$ is the subset of nontrivial zeros $s\in Z$ satisfying $\Re(s)=\tfrac{1}{2}$. Therefore the statement $Z=\mathrm{left5}(Z)$ is equivalent to the assertion that every nontrivial zero has real part $\tfrac{1}{2}$, which is exactly RH.
+\end{proof}
+
+In this notation, RH states that all nontrivial zeros satisfy \texttt{lift5} under projection \texttt{left4}.
+
+\section{Finite vs.\ Unbounded Multiplicative Constraints}
+
+Define
+\[
+D(P)=\prod_{5\le p\le P}\frac{p-1}{p}.
+\]
+
+For a fixed finite family of integers $m_1,\dots,m_k>1$, define
+\[
+D_{\mathrm{fin}}=\prod_{i=1}^k \frac{m_i-1}{m_i}.
+\]
+
+\begin{lemma}
+For any fixed finite family $m_1,\dots,m_k>1$,
+\[
+0<D_{\mathrm{fin}}<1.
+\]
+\end{lemma}
+
+\begin{proof}
+For each $i$,
+\[
+0<\frac{m_i-1}{m_i}<1.
+\]
+A finite product of positive real numbers less than $1$ remains positive and less than $1$.
+\end{proof}
+
+\begin{lemma}
+The partial products $D(P)$ satisfy
+\[
+D(P)\to 0
+\qquad\text{as }P\to\infty.
+\]
+\end{lemma}
+
+\begin{proof}
+Taking logarithms,
+\[
+\log D(P)=\sum_{5\le p\le P}\log\left(1-\frac{1}{p}\right).
+\]
+Since $\log(1-x)\le -x$ for $0<x<1$,
+\[
+\log D(P)\le -\sum_{5\le p\le P}\frac{1}{p}.
+\]
+Because $\sum_p \frac{1}{p}$ diverges, the right-hand side tends to $-\infty$, so $D(P)\to 0$.
+\end{proof}
+
+This yields the structural contrast:
+\begin{itemize}[leftmargin=2em]
+    \item finite constraints $\to$ bounded retained density,
+    \item unbounded prime accumulation $\to$ multiplicative contraction.
+\end{itemize}
+
+\section{Worked Translation Example}
+
+Standard form:
+\[
+\zeta(s)=\prod_p \frac{1}{1-p^{-s}}.
+\]
+
+Rewritten form:
+\[
+\zeta(s)=\prod_p \frac{p^s}{p^s-1}.
+\]
+
+Interpretation:
+\begin{itemize}[leftmargin=2em]
+    \item primes $\to$ invariant units,
+    \item factors $\to$ scaling ratios,
+    \item product $\to$ global composition.
+\end{itemize}
+
+\section{Discussion}
+
+The preceding formulation emphasizes that RH is a constraint expressed through projection:
+\begin{itemize}[leftmargin=2em]
+    \item zeros are defined in $\mathbb{C}$,
+    \item constraints are applied via $\Re(s)$.
+\end{itemize}
+
+Thus RH is intrinsically a projection-based condition.
+
+The $45^\circ$ normalized direction (Definition 2.4) provides a reference for balanced normalization in $\mathbb{R}^2$, but it is not identified with the critical line $\Re(s)=\tfrac{1}{2}$.
+
+\section{Contribution}
+
+We provide:
+\begin{itemize}[leftmargin=2em]
+    \item a formal projection requirement,
+    \item an invariant interpretation of primes and $\zeta(s)$,
+    \item a reformulation of RH as a projection-based constraint,
+    \item a distinction between bounded and collapsing multiplicative systems.
+\end{itemize}
+
+\section{Limitations}
+
+This work:
+\begin{itemize}[leftmargin=2em]
+    \item does not prove RH,
+    \item does not introduce new zero bounds,
+    \item is a structural reformulation.
+\end{itemize}
+
+\section{Conclusion}
+
+The framework developed here may be summarized as
+\[
+\text{multiplicative invariance}
+\;+\;
+\text{projection}
+\;+\;
+\text{symmetry}
+\;\longrightarrow\;
+\text{projection-based RH constraint}.
+\]
+
+This perspective does not settle RH, but it provides a concise and consistent vocabulary for relating primes, Euler products, and critical-line constraints.
+
+\end{document}
