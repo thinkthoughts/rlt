@@ -1,0 +1,17 @@
+⚠ [6607/6609] Built Challenge.Statements (1.0s)
+warning: Challenge/Statements.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge/Statements.lean:55:8: declaration uses `sorry`
+warning: Challenge/Statements.lean:59:8: declaration uses `sorry`
+warning: Challenge/Statements.lean:63:8: declaration uses `sorry`
+warning: Challenge/Statements.lean:67:8: declaration uses `sorry`
+warning: Challenge/Statements.lean:71:8: declaration uses `sorry`
+warning: Challenge/Statements.lean:75:8: declaration uses `sorry`
+warning: Challenge/Statements.lean:79:8: declaration uses `sorry`
+warning: Challenge/Statements.lean:83:8: declaration uses `sorry`
+warning: Challenge/Statements.lean:88:8: declaration uses `sorry`
+warning: Challenge/Statements.lean:92:8: declaration uses `sorry`
+warning: Challenge/Statements.lean:97:8: declaration uses `sorry`
+warning: Challenge/Statements.lean:103:8: declaration uses `sorry`
+⚠ [6608/6609] Ran Challenge.Statements:irArts
+warning: Challenge/Statements.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (6609 jobs).

@@ -1,0 +1,12 @@
+{
+ "target": {
+  "assessment": "VERIFIED_PASS",
+  "axioms_reported": [
+   "propext"
+  ]
+ },
+ "Fx.target": {
+  "assessment": "VERIFIED_PASS",
+  "axioms_reported": []
+ }
+}

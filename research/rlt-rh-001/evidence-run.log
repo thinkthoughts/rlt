@@ -1,0 +1,14 @@
+native build
+exports
+audits
+oxilean-solution
+nanoda-pinned-solution
+oxilean-controls
+nanoda-pinned-controls
+oxilean-submissions
+nanoda-pinned-submissions
+oxilean-solution-compare
+lake comparator --paranoid
+oxilean-solution-stopped
+accepted RLT-RV adapter
+controls 33/33, deviations []; evidence PASS; audit PASS; engines [('oxilean-solution', 'PASS'), ('nanoda-pinned-solution', 'PASS'), ('oxilean-controls', 'PASS'), ('nanoda-pinned-controls', 'PASS'), ('oxilean-submissions', 'PASS'), ('nanoda-pinned-submissions', 'PASS'), ('oxilean-solution-compare', 'FAIL'), ('lake-comparator', 'PASS'), ('oxilean-solution-stopped', 'BLOCKED')]

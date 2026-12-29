@@ -1,0 +1,13 @@
+{
+ "format": "rlt-rh-001/axiom-reference-1",
+ "source_export_sha256": "f9152ce8763284c515df587045fd3bef32dbba5e5cb2263bae3d252180f39aed",
+ "lean": {
+  "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "version": "4.37.1"
+ },
+ "axioms": {
+  "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+  "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+  "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+ }
+}

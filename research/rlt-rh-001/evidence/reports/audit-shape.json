@@ -1,0 +1,61 @@
+{
+ "R01_genuine": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+  "challenge_sha256": null,
+  "records": 59899,
+  "constants": 62053,
+  "verdict": "PASS",
+  "findings": [],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+  },
+  "targets": {
+   "RLT.RH001.Controls.R01_genuine": {
+    "kind": "thm",
+    "statement": "a1c1fecc791a49cec09a18ec67ed89ceee982106ac1107a64484ca6973ad2811",
+    "constants": 8395,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  }
+ },
+ "R01_circular": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+  "challenge_sha256": null,
+  "records": 59899,
+  "constants": 62053,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "shape",
+    "detail": "RLT.RH001.Controls.R01_circular does not rest on RLT.RH001.R4"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+  },
+  "targets": {
+   "RLT.RH001.Controls.R01_circular": {
+    "kind": "thm",
+    "statement": "a1c1fecc791a49cec09a18ec67ed89ceee982106ac1107a64484ca6973ad2811",
+    "constants": 8377,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  }
+ }
+}

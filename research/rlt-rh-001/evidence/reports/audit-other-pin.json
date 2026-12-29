@@ -1,0 +1,169 @@
+{
+ "format": "rlt-rh-001/audit-1",
+ "export_sha256": "54820538cbf2329ec500f0637fb181f942cc96381c24dd49a48ff77e869a25e1",
+ "challenge_sha256": "7c60828df3ce44b2effc8457843fb13da91fcab7cc263e63c1650b0a1b072791",
+ "records": 59745,
+ "constants": 61897,
+ "verdict": "REFUSED",
+ "findings": [
+  {
+   "check": "header",
+   "detail": "challenge names {'githash': '0b77e12952ad39077d80d8bd6b66d601f225c321', 'version': '4.37.0-rc1'}"
+  },
+  {
+   "check": "definitions",
+   "detail": "3415 challenge records differ or are missing: ['AddAction.quotient._proof_2', 'AddAction.quotient._proof_3', 'AddCircle.coe_image_Icc_eq', 'AddCircle.instAddQuotientMeasureEqMeasurePreimageSubtypeAddOppositeRealMemAddSubgroupOpZmultiplesVolume', 'AddCircle.measure_univ']"
+  }
+ ],
+ "axiom_records": {
+  "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+  "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+  "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+ },
+ "targets": {
+  "RLT.RH001.R0_left4": {
+   "kind": "thm",
+   "statement": "f7d05bb9249ab71245e3c88d62009b10e344588599de925e143c82cdce77562a",
+   "constants": 4804,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.R0_Z": {
+   "kind": "thm",
+   "statement": "edbc7f37ef16f985e84dbd9c0209cf7412f11127887539257f2592d16efc5d50",
+   "constants": 54358,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.R0_left5": {
+   "kind": "thm",
+   "statement": "d05750947c5ec7ca6d3d9d4ec9954e473ad2845b259b500336ea0259306fa29e",
+   "constants": 5535,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.R0_lift5": {
+   "kind": "thm",
+   "statement": "859db60ff1d8a9524db4dea0075001f43fd4967f9028ea0f9c2c0094748a6c0b",
+   "constants": 5535,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.R0_left5_v1": {
+   "kind": "thm",
+   "statement": "1b4b5df2bd928a3d5d4be71d49a7d48e25f83deb64eb0c56f525760c9d7a59d7",
+   "constants": 54362,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.R0_lift5_v1": {
+   "kind": "thm",
+   "statement": "becf33fcd57ba21ea8137738c9aea747cd3dd85e70d1574a2a5e6eb3f17eda85",
+   "constants": 54362,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.R1_general": {
+   "kind": "thm",
+   "statement": "2073f7ff2afbb675c2415ed24eba636c3661a63b5b85302503214c7898549181",
+   "constants": 6845,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.R1": {
+   "kind": "thm",
+   "statement": "a95164f94e8c10c8f45d2f1ca5897cdb419708924ade3833469b045859df37f2",
+   "constants": 54364,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.R1_lift5": {
+   "kind": "thm",
+   "statement": "d48f751d24eee1ba31658b1e1fa129e2e63b440d698e4dfb18cf42557b27602b",
+   "constants": 54366,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.R4": {
+   "kind": "thm",
+   "statement": "a5a2e49f479ff4b9e47ca94426c1200f57c803f1d035b4a800dc65651227872f",
+   "constants": 8085,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  "RLT.RH001.R2": {
+   "kind": "thm",
+   "statement": "24d02d8946512caa9c651c0f3462e1598aebb7dfefb6467a49041bf355d1528a",
+   "constants": 61887,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": [
+    "RLT.RH001.R2",
+    "RLT.RH001.R3"
+   ]
+  },
+  "RLT.RH001.R3": {
+   "kind": "thm",
+   "statement": "56b260e598460fc03b1461d3e837611abf1620f9a0c254dd3a53f6a8871467ff",
+   "constants": 61885,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": [
+    "RLT.RH001.R3"
+   ],
+   "proof_head": [
+    "RLT.RH001.R4",
+    "riemannZeta",
+    "RLT.RH001.zeta_N1",
+    "RLT.RH001.zeta_N2"
+   ]
+  }
+ },
+ "challenge_records_compared": 54206
+}

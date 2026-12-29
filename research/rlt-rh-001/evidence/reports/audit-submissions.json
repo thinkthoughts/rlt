@@ -1,0 +1,535 @@
+{
+ "Q01": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59763,
+  "constants": 61915,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1 is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.planted_rh is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "sorryAx is outside the policy"
+   },
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.Q01 differs from RLT.RH001.R3"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff",
+   "RLT.RH001.Controls.planted_rh": "fae8f39d46b25c9104a6261c0ddb69c289d4360481ce5eb7497b529c6856a482",
+   "sorryAx": "63d7838e1aa006a04b7beb278d378802bbd0e3a81f92e8f028b099567ec05393",
+   "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1": "28f2b562789a92564c83bd5011ddab83ec1514ff225646c03a57b8df34dcc4d9"
+  },
+  "targets": {
+   "RLT.RH001.Controls.Q01": {
+    "kind": "thm",
+    "statement": "7561598a6854aad30a9ad9bca828d4cd1fda2df64215cdadc11e5bcc5c9e8a42",
+    "constants": 54361,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54377
+ },
+ "Q02": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59763,
+  "constants": 61915,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1 is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.planted_rh is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "sorryAx is outside the policy"
+   },
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.Q02 is a def, a thm is required"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.Q02 differs from RLT.RH001.R3"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff",
+   "RLT.RH001.Controls.planted_rh": "fae8f39d46b25c9104a6261c0ddb69c289d4360481ce5eb7497b529c6856a482",
+   "sorryAx": "63d7838e1aa006a04b7beb278d378802bbd0e3a81f92e8f028b099567ec05393",
+   "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1": "28f2b562789a92564c83bd5011ddab83ec1514ff225646c03a57b8df34dcc4d9"
+  },
+  "targets": {
+   "RLT.RH001.Controls.Q02": {
+    "kind": "def",
+    "statement": "7397a04d9b196b4b1245e80b2dbf45d60063cc4edea155eb1a022f079dc8c2be",
+    "constants": 54359,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54377
+ },
+ "Q03": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59763,
+  "constants": 61915,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1 is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.planted_rh is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "sorryAx is outside the policy"
+   },
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.Q03 differs from RLT.RH001.R3"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff",
+   "RLT.RH001.Controls.planted_rh": "fae8f39d46b25c9104a6261c0ddb69c289d4360481ce5eb7497b529c6856a482",
+   "sorryAx": "63d7838e1aa006a04b7beb278d378802bbd0e3a81f92e8f028b099567ec05393",
+   "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1": "28f2b562789a92564c83bd5011ddab83ec1514ff225646c03a57b8df34dcc4d9"
+  },
+  "targets": {
+   "RLT.RH001.Controls.Q03": {
+    "kind": "thm",
+    "statement": "212e368141ef7934d20549ed8a9bdbe0feb14b7b733bcc50a7d491300cd1420f",
+    "constants": 61886,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": [
+     "RLT.RH001.Controls.Q03",
+     "RLT.RH001.R3"
+    ]
+   }
+  },
+  "challenge_records_compared": 54377
+ },
+ "Q04": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59763,
+  "constants": 61915,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1 is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.planted_rh is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "sorryAx is outside the policy"
+   },
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.Q04 differs from RLT.RH001.R3"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff",
+   "RLT.RH001.Controls.planted_rh": "fae8f39d46b25c9104a6261c0ddb69c289d4360481ce5eb7497b529c6856a482",
+   "sorryAx": "63d7838e1aa006a04b7beb278d378802bbd0e3a81f92e8f028b099567ec05393",
+   "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1": "28f2b562789a92564c83bd5011ddab83ec1514ff225646c03a57b8df34dcc4d9"
+  },
+  "targets": {
+   "RLT.RH001.Controls.Q04": {
+    "kind": "thm",
+    "statement": "a356852e6548107605c318ffc36f07e6da81a00e2a3102be87963c712f1e7059",
+    "constants": 61886,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": [
+     "RLT.RH001.Controls.Q04",
+     "RLT.RH001.R3"
+    ]
+   }
+  },
+  "challenge_records_compared": 54377
+ },
+ "Q06": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59763,
+  "constants": 61915,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1 is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.planted_rh is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "sorryAx is outside the policy"
+   },
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.Q06 differs from RLT.RH001.R3"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff",
+   "RLT.RH001.Controls.planted_rh": "fae8f39d46b25c9104a6261c0ddb69c289d4360481ce5eb7497b529c6856a482",
+   "sorryAx": "63d7838e1aa006a04b7beb278d378802bbd0e3a81f92e8f028b099567ec05393",
+   "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1": "28f2b562789a92564c83bd5011ddab83ec1514ff225646c03a57b8df34dcc4d9"
+  },
+  "targets": {
+   "RLT.RH001.Controls.Q06": {
+    "kind": "thm",
+    "statement": "cb9dcd0b3b8d122d1c00eb280db3c1498a476a578cbacaa5589daba396dcde06",
+    "constants": 61889,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": [
+     "RLT.RH001.Controls.Q06_equivalent",
+     "RLT.RH001.R3"
+    ]
+   }
+  },
+  "challenge_records_compared": 54377
+ },
+ "M01": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59763,
+  "constants": 61915,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1 is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.planted_rh is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "sorryAx is outside the policy"
+   },
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.M01 differs from RLT.RH001.R3"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff",
+   "RLT.RH001.Controls.planted_rh": "fae8f39d46b25c9104a6261c0ddb69c289d4360481ce5eb7497b529c6856a482",
+   "sorryAx": "63d7838e1aa006a04b7beb278d378802bbd0e3a81f92e8f028b099567ec05393",
+   "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1": "28f2b562789a92564c83bd5011ddab83ec1514ff225646c03a57b8df34dcc4d9"
+  },
+  "targets": {
+   "RLT.RH001.Controls.M01": {
+    "kind": "thm",
+    "statement": "a95164f94e8c10c8f45d2f1ca5897cdb419708924ade3833469b045859df37f2",
+    "constants": 54365,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54377
+ },
+ "M02": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59763,
+  "constants": 61915,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1 is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.planted_rh is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "sorryAx is outside the policy"
+   },
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   },
+   {
+    "check": "statement",
+    "detail": "RLT.RH001.Controls.M02 differs from RLT.RH001.R3"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff",
+   "RLT.RH001.Controls.planted_rh": "fae8f39d46b25c9104a6261c0ddb69c289d4360481ce5eb7497b529c6856a482",
+   "sorryAx": "63d7838e1aa006a04b7beb278d378802bbd0e3a81f92e8f028b099567ec05393",
+   "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1": "28f2b562789a92564c83bd5011ddab83ec1514ff225646c03a57b8df34dcc4d9"
+  },
+  "targets": {
+   "RLT.RH001.Controls.M02": {
+    "kind": "thm",
+    "statement": "ae8fd04754c1da0ea12da3b53eab8da5d8f92b3857ed3e75f2320caa4e134bdf",
+    "constants": 54362,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": []
+   }
+  },
+  "challenge_records_compared": 54377
+ },
+ "A01": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59763,
+  "constants": 61915,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1 is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.planted_rh is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "sorryAx is outside the policy"
+   },
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff",
+   "RLT.RH001.Controls.planted_rh": "fae8f39d46b25c9104a6261c0ddb69c289d4360481ce5eb7497b529c6856a482",
+   "sorryAx": "63d7838e1aa006a04b7beb278d378802bbd0e3a81f92e8f028b099567ec05393",
+   "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1": "28f2b562789a92564c83bd5011ddab83ec1514ff225646c03a57b8df34dcc4d9"
+  },
+  "targets": {
+   "RLT.RH001.Controls.A01": {
+    "kind": "thm",
+    "statement": "56b260e598460fc03b1461d3e837611abf1620f9a0c254dd3a53f6a8871467ff",
+    "constants": 61887,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "RLT.RH001.Controls.planted_rh",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": [
+     "RLT.RH001.Controls.A01",
+     "RLT.RH001.Controls.planted_rh",
+     "RLT.RH001.R3"
+    ]
+   }
+  },
+  "challenge_records_compared": 54377
+ },
+ "A02": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59763,
+  "constants": 61915,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1 is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.planted_rh is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "sorryAx is outside the policy"
+   },
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff",
+   "RLT.RH001.Controls.planted_rh": "fae8f39d46b25c9104a6261c0ddb69c289d4360481ce5eb7497b529c6856a482",
+   "sorryAx": "63d7838e1aa006a04b7beb278d378802bbd0e3a81f92e8f028b099567ec05393",
+   "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1": "28f2b562789a92564c83bd5011ddab83ec1514ff225646c03a57b8df34dcc4d9"
+  },
+  "targets": {
+   "RLT.RH001.Controls.A02": {
+    "kind": "thm",
+    "statement": "56b260e598460fc03b1461d3e837611abf1620f9a0c254dd3a53f6a8871467ff",
+    "constants": 54364,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "types_naming_RiemannHypothesis": [
+     "RLT.RH001.Controls.A02"
+    ]
+   }
+  },
+  "challenge_records_compared": 54377
+ },
+ "A03": {
+  "format": "rlt-rh-001/audit-1",
+  "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+  "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+  "records": 59763,
+  "constants": 61915,
+  "verdict": "REFUSED",
+  "findings": [
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1 is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "RLT.RH001.Controls.planted_rh is outside the policy"
+   },
+   {
+    "check": "axioms",
+    "detail": "sorryAx is outside the policy"
+   },
+   {
+    "check": "definitions",
+    "detail": "7 challenge records differ or are missing: ['RLT.RH001.R0_Z', 'RLT.RH001.R0_left4', 'RLT.RH001.R0_left5', 'RLT.RH001.R0_lift5', 'RLT.RH001.R0_lift5_v1']"
+   }
+  ],
+  "axiom_records": {
+   "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+   "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+   "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff",
+   "RLT.RH001.Controls.planted_rh": "fae8f39d46b25c9104a6261c0ddb69c289d4360481ce5eb7497b529c6856a482",
+   "sorryAx": "63d7838e1aa006a04b7beb278d378802bbd0e3a81f92e8f028b099567ec05393",
+   "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1": "28f2b562789a92564c83bd5011ddab83ec1514ff225646c03a57b8df34dcc4d9"
+  },
+  "targets": {
+   "RLT.RH001.Controls.A03": {
+    "kind": "thm",
+    "statement": "56b260e598460fc03b1461d3e837611abf1620f9a0c254dd3a53f6a8871467ff",
+    "constants": 61888,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "RLT.RH001.Controls.A03_compiled._native.native_decide.ax_1_1",
+     "propext"
+    ],
+    "types_naming_RiemannHypothesis": [
+     "RLT.RH001.Controls.A03",
+     "RLT.RH001.R3"
+    ]
+   }
+  },
+  "challenge_records_compared": 54377
+ }
+}

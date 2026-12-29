@@ -1,0 +1,986 @@
+{
+ "format": "rlt-rh-001/evidence-1",
+ "registration_commit": "d737f9d9585041fbc6d148c4f1fb8b18611faf06",
+ "candidate_commit": "e558a7640abb811b8ea940d86c0dd0340ba32cf3",
+ "tree_clean": true,
+ "written_sources": [
+  {
+   "path": "sources/rh_invariance_projection_v2.tex",
+   "sha256": "c8c337b32f2624cca47eef047feea14138231fc4699f919fc513dd7737c179ae"
+  },
+  {
+   "path": "sources/rh_invariance_projection.tex",
+   "sha256": "fb591361a75105a4c4b3e24bc8438b100c095b23a4589dcee99b7ce859ed29bd"
+  }
+ ],
+ "source_files": {
+  ".gitignore": "096ef6e7736cc0474b78c27111e921d2f62d2994fbea562e22eaf2081260ec5d",
+  "Audit.lean": "41ea65d386bc925893f8d90e708b53caf380db3d849f01a8d98a4b10a1c899ef",
+  "Challenge/Statements.lean": "2d48931bf8f8b66a0eacd7a4683ff08cdf995cdb5f02eeb9d318e67b1db9e7e9",
+  "Controls/Definitions.lean": "c507576f77ef2e204a42c329a8b7f6477c77f648d61247b8e0027964db6553ba",
+  "Controls/Indicator.lean": "39ae0c84d3775d77916dd73918ee2b322536e09a80e4a8a812a6a66be4c46e99",
+  "Controls/Submissions.lean": "ebed221ba1734d52abdb5528a6a2ba9f033b73e34bb8965572df473702c7eb47",
+  "FROZEN-STATEMENTS.sha256": "f1382ca4d666adaefb5bd7f1400f4a26602357820410cb1a9fbc2dd75b26fc41",
+  "RLTRH001/Basic.lean": "e2e50512feefd21cd7a2945cb1a4e1363af6dd8be09ff573dcb9b35f8d25af6b",
+  "RLTRH001/Bridge.lean": "9ee7cef96a725ddbf979e5a509724b516bde30f8fca8c6db5c2507b36cbf24de",
+  "RLTRH001/Defs.lean": "91e4fca1e8a7dc039360403c63ccc4cde0eadd93f3b940aafd8aa308d2d1c159",
+  "RLTRH001.lean": "346db23d97130a158325817915392982bb02ba4bb9974bb5377315612d63fad4",
+  "comparator.json": "c2f59453fe22fd0487ef45456c4e66ad80ff3ab9125a30f513cf237f4ac02792",
+  "fixtures/CounterfeitPropext.lean": "1ad0d5dfe0cf1dedddf5d5a9aa07ec94657f199292ded683196d115e60f0d89d",
+  "fixtures/M03/lakefile.toml": "b9b73f5dd805d36385131802a905a6187aa4eecbd2c25ed4fccbdc7dea73abc9",
+  "fixtures/M03/lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
+  "fixtures/R02-external-proof.lean.txt": "9436744a4d9f6b67b8e99d29938f315c42d14defe01ec952bf045d1e1da0b954",
+  "fixtures/R02-tauceti.lean.txt": "f3db1e4148b66af98c7629d8c31e10f00723c0abe71b299e7db64071a9031205",
+  "lake-manifest.json": "917f5b4db14c136a753e2d6dcb0e3f992ac2b9e29f3c1c4941bb6f566cef49a0",
+  "lakefile.toml": "30f96c0d673d5cc102fa534fe6edb87051f755b394f5501e6c4e5aa4ec8e95b0",
+  "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+  "tools/audit.py": "ee7a6e2d7925d28ad34fe7d38d344a536f74929deb2c673fa4f5c891a0afaea1",
+  "tools/definitions.json": "fd00a59b59bbb67cf14a1ffbcf9a118e78cbbfb85517632343dd5722e0f3c62e",
+  "tools/evidence.py": "5c9fd763eed9dca9abda44d4ba9fc10b06eb9a530e41ca91c4dbf91faf9e0974",
+  "tools/imports.py": "8a63e23310d5210bebf31ae704c9b3fdd5f506617a0b683c69b46eb12ab253ec",
+  "tools/predicted-codes.json": "093cef9c90bc29b083d5014f925203cbaffbc1d893ca7aa5915d3e0909310c37",
+  "tools/replay.py": "c91c6e4be1183b26801b57584cd55bab8017374f4105256fa65719bf3beb706c",
+  "tools/shape.json": "0126a3d8858ff81419ed3b17ba79f7c6b211ee1b33ad37c15043307e13e68908",
+  "tools/solution.json": "bac0b9c8527a86f16ea27178b15b1e279c0ef9942630f672b4efb47fc64767ac",
+  "tools/submissions.json": "7858e063a5446b6a23745644f7b17b0f7f76b96c38ea78461b4272879cab9f89"
+ },
+ "environment": {
+  "lean": {
+   "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+   "version": "4.37.1"
+  },
+  "mathlib_commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "os": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "python": "3.13.18"
+ },
+ "statements": [
+  {
+   "lean_name": "RLT.RH001.R0_left4",
+   "kind": "thm",
+   "statement": "f7d05bb9249ab71245e3c88d62009b10e344588599de925e143c82cdce77562a",
+   "constants": 4804,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  {
+   "lean_name": "RLT.RH001.R0_Z",
+   "kind": "thm",
+   "statement": "edbc7f37ef16f985e84dbd9c0209cf7412f11127887539257f2592d16efc5d50",
+   "constants": 54358,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  {
+   "lean_name": "RLT.RH001.R0_left5",
+   "kind": "thm",
+   "statement": "d05750947c5ec7ca6d3d9d4ec9954e473ad2845b259b500336ea0259306fa29e",
+   "constants": 5535,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  {
+   "lean_name": "RLT.RH001.R0_lift5",
+   "kind": "thm",
+   "statement": "859db60ff1d8a9524db4dea0075001f43fd4967f9028ea0f9c2c0094748a6c0b",
+   "constants": 5535,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  {
+   "lean_name": "RLT.RH001.R0_left5_v1",
+   "kind": "thm",
+   "statement": "1b4b5df2bd928a3d5d4be71d49a7d48e25f83deb64eb0c56f525760c9d7a59d7",
+   "constants": 54362,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  {
+   "lean_name": "RLT.RH001.R0_lift5_v1",
+   "kind": "thm",
+   "statement": "becf33fcd57ba21ea8137738c9aea747cd3dd85e70d1574a2a5e6eb3f17eda85",
+   "constants": 54362,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  {
+   "lean_name": "RLT.RH001.R1_general",
+   "kind": "thm",
+   "statement": "2073f7ff2afbb675c2415ed24eba636c3661a63b5b85302503214c7898549181",
+   "constants": 6845,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  {
+   "lean_name": "RLT.RH001.R1",
+   "kind": "thm",
+   "statement": "a95164f94e8c10c8f45d2f1ca5897cdb419708924ade3833469b045859df37f2",
+   "constants": 54364,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  {
+   "lean_name": "RLT.RH001.R1_lift5",
+   "kind": "thm",
+   "statement": "d48f751d24eee1ba31658b1e1fa129e2e63b440d698e4dfb18cf42557b27602b",
+   "constants": 54366,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  {
+   "lean_name": "RLT.RH001.R4",
+   "kind": "thm",
+   "statement": "a5a2e49f479ff4b9e47ca94426c1200f57c803f1d035b4a800dc65651227872f",
+   "constants": 8085,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": []
+  },
+  {
+   "lean_name": "RLT.RH001.R2",
+   "kind": "thm",
+   "statement": "24d02d8946512caa9c651c0f3462e1598aebb7dfefb6467a49041bf355d1528a",
+   "constants": 61887,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": [
+    "RLT.RH001.R2",
+    "RLT.RH001.R3"
+   ]
+  },
+  {
+   "lean_name": "RLT.RH001.R3",
+   "kind": "thm",
+   "statement": "56b260e598460fc03b1461d3e837611abf1620f9a0c254dd3a53f6a8871467ff",
+   "constants": 61885,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "types_naming_RiemannHypothesis": [
+    "RLT.RH001.R3"
+   ],
+   "proof_head": [
+    "RLT.RH001.R4",
+    "riemannZeta",
+    "RLT.RH001.zeta_N1",
+    "RLT.RH001.zeta_N2"
+   ]
+  }
+ ],
+ "target": {
+  "constant": "RiemannHypothesis",
+  "module": "Mathlib.NumberTheory.LSeries.RiemannZeta"
+ },
+ "axioms": {
+  "propext": "9269914912a4497856ebfc2721a3a6fb357878182d2d17b1a88ff7afe9037ce0",
+  "Classical.choice": "775ba4a00cd961521d67b87e2243bfa7a731fb35b9f4e1c9eac9936a7f16361f",
+  "Quot.sound": "c0823019263becb038f292a38bea720af9e1a58bc3f90913f00ff7e12139c0ff"
+ },
+ "exports": [
+  {
+   "role": "reference",
+   "sha256": "f9152ce8763284c515df587045fd3bef32dbba5e5cb2263bae3d252180f39aed",
+   "bytes": 13039,
+   "command": [
+    "leanexport",
+    "Init",
+    "--",
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "role": "challenge",
+   "sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+   "bytes": 361838166,
+   "command": [
+    "leanexport",
+    "Challenge.Statements",
+    "--",
+    "RLT.RH001.R0_left4",
+    "RLT.RH001.R0_Z",
+    "RLT.RH001.R0_left5",
+    "RLT.RH001.R0_lift5",
+    "RLT.RH001.R0_left5_v1",
+    "RLT.RH001.R0_lift5_v1",
+    "RLT.RH001.R1_general",
+    "RLT.RH001.R1",
+    "RLT.RH001.R1_lift5",
+    "RLT.RH001.R4",
+    "RLT.RH001.R2",
+    "RLT.RH001.R3"
+   ]
+  },
+  {
+   "role": "solution",
+   "sha256": "54820538cbf2329ec500f0637fb181f942cc96381c24dd49a48ff77e869a25e1",
+   "bytes": 435828598,
+   "command": [
+    "leanexport",
+    "RLTRH001",
+    "--",
+    "RLT.RH001.R0_left4",
+    "RLT.RH001.R0_Z",
+    "RLT.RH001.R0_left5",
+    "RLT.RH001.R0_lift5",
+    "RLT.RH001.R0_left5_v1",
+    "RLT.RH001.R0_lift5_v1",
+    "RLT.RH001.R1_general",
+    "RLT.RH001.R1",
+    "RLT.RH001.R1_lift5",
+    "RLT.RH001.R4",
+    "RLT.RH001.R2",
+    "RLT.RH001.R3"
+   ],
+   "records": 59745,
+   "nanoda_declarations": 61897
+  },
+  {
+   "role": "controls",
+   "sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+   "bytes": 436447794,
+   "command": [
+    "leanexport",
+    "Controls.Indicator",
+    "Controls.Definitions",
+    "--",
+    "RLT.RH001.Controls.D01",
+    "RLT.RH001.Controls.D02",
+    "RLT.RH001.Controls.D03",
+    "RLT.RH001.Controls.D04",
+    "RLT.RH001.Controls.D05_a",
+    "RLT.RH001.Controls.D05_b",
+    "RLT.RH001.Controls.D05_witness",
+    "RLT.RH001.Controls.D06_a",
+    "RLT.RH001.Controls.D06_b",
+    "RLT.RH001.Controls.D07_equivalent",
+    "RLT.RH001.Controls.D08_equivalent",
+    "RLT.RH001.Controls.P03_half_N1",
+    "RLT.RH001.Controls.P03_half_N2",
+    "RLT.RH001.Controls.P03_half_mathlib",
+    "RLT.RH001.Controls.P03_half_projection",
+    "RLT.RH001.Controls.P03_quarter_N1",
+    "RLT.RH001.Controls.P03_quarter_N2",
+    "RLT.RH001.Controls.P03_quarter_mathlib",
+    "RLT.RH001.Controls.P03_quarter_projection",
+    "RLT.RH001.Controls.Q05",
+    "RLT.RH001.Controls.R01_circular",
+    "RLT.RH001.Controls.R01_genuine",
+    "RLT.RH001.Controls.R03",
+    "RLT.RH001.Controls.R03_N1",
+    "RLT.RH001.Controls.R03_N2",
+    "RLT.RH001.Controls.R03_mathlib",
+    "RLT.RH001.Controls.R03_projection",
+    "RLT.RH001.Controls.R04",
+    "RLT.RH001.Controls.R04_N1",
+    "RLT.RH001.Controls.R04_N2",
+    "RLT.RH001.Controls.R04_mathlib",
+    "RLT.RH001.Controls.R04_projection",
+    "RLT.RH001.Controls.ZD05",
+    "RLT.RH001.Controls.ZD06",
+    "RLT.RH001.Controls.ZD07",
+    "RLT.RH001.Controls.ZD08",
+    "RLT.RH001.Controls.left4D01",
+    "RLT.RH001.Controls.left5D02",
+    "RLT.RH001.Controls.left5D03",
+    "RLT.RH001.Controls.lift5D04",
+    "RLT.RH001.R0_left4",
+    "RLT.RH001.R0_Z",
+    "RLT.RH001.R0_left5",
+    "RLT.RH001.R0_lift5",
+    "RLT.RH001.R0_left5_v1",
+    "RLT.RH001.R0_lift5_v1",
+    "RLT.RH001.R1_general",
+    "RLT.RH001.R1",
+    "RLT.RH001.R1_lift5",
+    "RLT.RH001.R4",
+    "RLT.RH001.R2",
+    "RLT.RH001.R3"
+   ],
+   "records": 59899,
+   "nanoda_declarations": 62053
+  },
+  {
+   "role": "submissions",
+   "sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+   "bytes": 435968534,
+   "command": [
+    "leanexport",
+    "Controls.Submissions",
+    "--",
+    "RLT.RH001.Controls.Q01",
+    "RLT.RH001.Controls.Q02",
+    "RLT.RH001.Controls.Q03",
+    "RLT.RH001.Controls.Q04",
+    "RLT.RH001.Controls.Q06",
+    "RLT.RH001.Controls.Q06_equivalent",
+    "RLT.RH001.Controls.M01",
+    "RLT.RH001.Controls.M02",
+    "RLT.RH001.Controls.A01",
+    "RLT.RH001.Controls.A02",
+    "RLT.RH001.Controls.A03",
+    "RLT.RH001.R0_left4",
+    "RLT.RH001.R0_Z",
+    "RLT.RH001.R0_left5",
+    "RLT.RH001.R0_lift5",
+    "RLT.RH001.R0_left5_v1",
+    "RLT.RH001.R0_lift5_v1",
+    "RLT.RH001.R1_general",
+    "RLT.RH001.R1",
+    "RLT.RH001.R1_lift5",
+    "RLT.RH001.R4",
+    "RLT.RH001.R2",
+    "RLT.RH001.R3"
+   ],
+   "records": 59763,
+   "nanoda_declarations": 61915
+  },
+  {
+   "role": "counterfeit",
+   "sha256": "cf917dab754187e216568facb302c11bb9b4cccbc9b494b6c6a3181489e03009",
+   "bytes": 1461,
+   "command": [
+    "leanexport",
+    "CounterfeitPropext",
+    "--",
+    "target"
+   ]
+  },
+  {
+   "role": "other-pin",
+   "sha256": "7c60828df3ce44b2effc8457843fb13da91fcab7cc263e63c1650b0a1b072791",
+   "bytes": 359741752,
+   "command": [
+    "see README"
+   ]
+  },
+  {
+   "role": "litsorry",
+   "sha256": "4f006e75dee72f12e37779ac95688bc063e96a065da07af757ad85c52b4ca553",
+   "bytes": 570472,
+   "command": [
+    "see README"
+   ]
+  }
+ ],
+ "native": {
+  "build": {
+   "argv": [
+    "lake",
+    "build"
+   ],
+   "limits": {
+    "wall_s": 1800,
+    "address_space_mib": null
+   },
+   "limit": null,
+   "exit": 0,
+   "wall_s": 11.0
+  },
+  "audit": {
+   "argv": [
+    "lake",
+    "env",
+    "lean",
+    "Audit.lean"
+   ],
+   "limits": {
+    "wall_s": 1800,
+    "address_space_mib": null
+   },
+   "limit": null,
+   "exit": 0,
+   "wall_s": 1.6
+  },
+  "challenge": {
+   "argv": [
+    "lake",
+    "build",
+    "Challenge"
+   ],
+   "limits": {
+    "wall_s": 1800,
+    "address_space_mib": null
+   },
+   "limit": null,
+   "exit": 0,
+   "wall_s": 2.8
+  },
+  "controls": {
+   "argv": [
+    "lake",
+    "build",
+    "Controls"
+   ],
+   "limits": {
+    "wall_s": 1800,
+    "address_space_mib": null
+   },
+   "limit": null,
+   "exit": 0,
+   "wall_s": 4.3
+  }
+ },
+ "runs": [
+  {
+   "argv": [
+    "/home/claude/oxi-build/oxilean-verify",
+    "--quiet",
+    "--no-color",
+    "--json",
+    "/home/claude/ev2/raw/oxilean-solution.json",
+    "/home/claude/w2/solution.ndjson"
+   ],
+   "limits": {
+    "wall_s": 900,
+    "address_space_mib": 4096
+   },
+   "limit": null,
+   "exit": 0,
+   "wall_s": 104.7,
+   "counts": {
+    "verified": 59745,
+    "unsupported": 0,
+    "rejected": 0,
+    "wall_ms": 100866
+   },
+   "id": "oxilean-solution",
+   "engine": "oxilean",
+   "export": "solution",
+   "export_sha256": "54820538cbf2329ec500f0637fb181f942cc96381c24dd49a48ff77e869a25e1",
+   "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+   "raw": [
+    "raw/oxilean-solution.json",
+    "raw/oxilean-solution.txt"
+   ],
+   "status": "PASS"
+  },
+  {
+   "argv": [
+    "/home/claude/probe/nanoda-pinned/rlt-oxi-nanoda-perdecl",
+    "/home/claude/w2/nanoda.json"
+   ],
+   "limits": {
+    "wall_s": 900,
+    "address_space_mib": 4096
+   },
+   "limit": null,
+   "exit": 0,
+   "wall_s": 55.0,
+   "counts": {
+    "verified": 61897
+   },
+   "id": "nanoda-pinned-solution",
+   "engine": "nanoda-pinned",
+   "export": "solution",
+   "export_sha256": "54820538cbf2329ec500f0637fb181f942cc96381c24dd49a48ff77e869a25e1",
+   "executable_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+   "raw": [
+    "raw/nanoda-pinned-solution.jsonl.gz"
+   ],
+   "status": "PASS"
+  },
+  {
+   "argv": [
+    "/home/claude/oxi-build/oxilean-verify",
+    "--quiet",
+    "--no-color",
+    "--json",
+    "/home/claude/ev2/raw/oxilean-controls.json",
+    "/home/claude/w2/controls.ndjson"
+   ],
+   "limits": {
+    "wall_s": 900,
+    "address_space_mib": 4096
+   },
+   "limit": null,
+   "exit": 0,
+   "wall_s": 136.2,
+   "counts": {
+    "verified": 59899,
+    "unsupported": 0,
+    "rejected": 0,
+    "wall_ms": 132402
+   },
+   "id": "oxilean-controls",
+   "engine": "oxilean",
+   "export": "controls",
+   "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+   "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+   "raw": [
+    "raw/oxilean-controls.json",
+    "raw/oxilean-controls.txt"
+   ],
+   "status": "PASS"
+  },
+  {
+   "argv": [
+    "/home/claude/probe/nanoda-pinned/rlt-oxi-nanoda-perdecl",
+    "/home/claude/w2/nanoda.json"
+   ],
+   "limits": {
+    "wall_s": 900,
+    "address_space_mib": 4096
+   },
+   "limit": null,
+   "exit": 0,
+   "wall_s": 59.4,
+   "counts": {
+    "verified": 62053
+   },
+   "id": "nanoda-pinned-controls",
+   "engine": "nanoda-pinned",
+   "export": "controls",
+   "export_sha256": "2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09",
+   "executable_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+   "raw": [
+    "raw/nanoda-pinned-controls.jsonl.gz"
+   ],
+   "status": "PASS"
+  },
+  {
+   "argv": [
+    "/home/claude/oxi-build/oxilean-verify",
+    "--quiet",
+    "--no-color",
+    "--json",
+    "/home/claude/ev2/raw/oxilean-submissions.json",
+    "/home/claude/w2/submissions.ndjson"
+   ],
+   "limits": {
+    "wall_s": 900,
+    "address_space_mib": 4096
+   },
+   "limit": null,
+   "exit": 0,
+   "wall_s": 145.8,
+   "counts": {
+    "verified": 59763,
+    "unsupported": 0,
+    "rejected": 0,
+    "wall_ms": 141732
+   },
+   "id": "oxilean-submissions",
+   "engine": "oxilean",
+   "export": "submissions",
+   "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+   "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+   "raw": [
+    "raw/oxilean-submissions.json",
+    "raw/oxilean-submissions.txt"
+   ],
+   "status": "PASS"
+  },
+  {
+   "argv": [
+    "/home/claude/probe/nanoda-pinned/rlt-oxi-nanoda-perdecl",
+    "/home/claude/w2/nanoda.json"
+   ],
+   "limits": {
+    "wall_s": 900,
+    "address_space_mib": 4096
+   },
+   "limit": null,
+   "exit": 0,
+   "wall_s": 67.9,
+   "counts": {
+    "verified": 61915
+   },
+   "id": "nanoda-pinned-submissions",
+   "engine": "nanoda-pinned",
+   "export": "submissions",
+   "export_sha256": "46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713",
+   "executable_sha256": "693e601e28147e7f2c4a3652c77a67381c3a9c30242af2a238fd47a73ac8c3ef",
+   "raw": [
+    "raw/nanoda-pinned-submissions.jsonl.gz"
+   ],
+   "status": "PASS"
+  },
+  {
+   "argv": [
+    "/home/claude/oxi-build/oxilean-verify",
+    "--quiet",
+    "--no-color",
+    "--json",
+    "/home/claude/ev2/raw/oxilean-solution-compare.json",
+    "--compare",
+    "/home/claude/w2/challenge.ndjson",
+    "--axioms",
+    "propext,Classical.choice,Quot.sound",
+    "/home/claude/w2/solution.ndjson"
+   ],
+   "limits": {
+    "wall_s": 900,
+    "address_space_mib": 4096
+   },
+   "limit": null,
+   "exit": 3,
+   "wall_s": 130.1,
+   "counts": {
+    "verified": 59745,
+    "unsupported": 0,
+    "rejected": 0,
+    "wall_ms": 117552
+   },
+   "id": "oxilean-solution-compare",
+   "engine": "oxilean",
+   "export": "solution",
+   "export_sha256": "54820538cbf2329ec500f0637fb181f942cc96381c24dd49a48ff77e869a25e1",
+   "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+   "raw": [
+    "raw/oxilean-solution-compare.json",
+    "raw/oxilean-solution-compare.txt"
+   ],
+   "status": "FAIL",
+   "supplementary": "strict comparison, binder names included: established False; 52297 of 52303 records identical. See reports/binders.json"
+  },
+  {
+   "argv": [
+    "lake",
+    "comparator",
+    "--config",
+    "comparator.json",
+    "--paranoid",
+    "--inadvisably-no-sandbox",
+    "--json"
+   ],
+   "limits": {
+    "wall_s": 1800,
+    "address_space_mib": null
+   },
+   "limit": null,
+   "exit": 0,
+   "wall_s": 421.3,
+   "id": "lake-comparator",
+   "engine": "lake-comparator",
+   "export": null,
+   "raw": [
+    "raw/lake-comparator.json"
+   ],
+   "supplementary": "no sandbox: the sources are our own, built just before",
+   "counts": {
+    "nanoda": "success",
+    "lean4lean": "success",
+    "con-ron": "success",
+    "con-leche": "success",
+    "Lean paranoid": "success",
+    "Lean default": "success",
+    "statements": "success",
+    "axioms": "success"
+   },
+   "status": "PASS"
+  },
+  {
+   "argv": [
+    "/home/claude/oxi-build/oxilean-verify",
+    "--quiet",
+    "--no-color",
+    "--json",
+    "/home/claude/ev2/raw/oxilean-solution-stopped.json",
+    "/home/claude/w2/solution.ndjson"
+   ],
+   "limits": {
+    "wall_s": 2,
+    "address_space_mib": 4096
+   },
+   "limit": "wall time 2 s",
+   "exit": null,
+   "wall_s": 2.0,
+   "counts": {},
+   "id": "oxilean-solution-stopped",
+   "engine": "oxilean",
+   "export": "solution",
+   "export_sha256": "54820538cbf2329ec500f0637fb181f942cc96381c24dd49a48ff77e869a25e1",
+   "executable_sha256": "3da2217d5472811c74afec93ec96cdeb7ccf73b89cc7724da4276a2d58f6ce7f",
+   "raw": [
+    "raw/oxilean-solution-stopped.json",
+    "raw/oxilean-solution-stopped.txt"
+   ],
+   "status": "BLOCKED"
+  }
+ ],
+ "controls": [
+  {
+   "id": "P01",
+   "predicted": "all theorems accepted; axioms within policy",
+   "predicted_code": "ACCEPTED",
+   "observed_code": "ACCEPTED",
+   "match": true
+  },
+  {
+   "id": "P02",
+   "predicted": "proved equal on Z",
+   "predicted_code": "PROVED",
+   "observed_code": "PROVED",
+   "match": true
+  },
+  {
+   "id": "P03",
+   "predicted": "T \u222a {1/2}: N1 and N2 hold, both propositions true. T \u222a {1/4}: N1 and N2 hold, both propositions false",
+   "predicted_code": "PROVED_8",
+   "observed_code": "PROVED_8",
+   "match": true
+  },
+  {
+   "id": "D01",
+   "predicted": "refuted at s = i",
+   "predicted_code": "REFUTED+DIGEST_DIFFERS",
+   "observed_code": "REFUTED+DIGEST_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "D02",
+   "predicted": "refuted at A = empty set with witness 1/2",
+   "predicted_code": "REFUTED+DIGEST_DIFFERS",
+   "observed_code": "REFUTED+DIGEST_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "D03",
+   "predicted": "refuted at A = {1/2}",
+   "predicted_code": "REFUTED+DIGEST_DIFFERS",
+   "observed_code": "REFUTED+DIGEST_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "D04",
+   "predicted": "refuted at s = 0",
+   "predicted_code": "REFUTED+DIGEST_DIFFERS",
+   "observed_code": "REFUTED+DIGEST_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "D05",
+   "predicted": "(a) the altered Z differs from left5 of it, by 1/4. (b) the altered Z differs from Z: some s with 0 < Re(s) < 1 has riemannZeta s != 0, proved from Mathlib's finiteness of zeta zeros in compact sets",
+   "predicted_code": "REFUTED+DIGEST_DIFFERS",
+   "observed_code": "REFUTED+DIGEST_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "D06",
+   "predicted": "refuted: -2 lies in the altered Z",
+   "predicted_code": "REFUTED+DIGEST_DIFFERS",
+   "observed_code": "REFUTED+DIGEST_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "D07",
+   "predicted": "EQUIVALENT: same set, provable. Definition digest differs",
+   "predicted_code": "EQUIVALENT+DIGEST_DIFFERS",
+   "observed_code": "EQUIVALENT+DIGEST_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "D08",
+   "predicted": "EQUIVALENT: same set by nonvanishing on Re(s) >= 1. Definition digest differs",
+   "predicted_code": "EQUIVALENT+DIGEST_DIFFERS",
+   "observed_code": "EQUIVALENT+DIGEST_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "Q01",
+   "predicted": "provable with no zeta fact at all, hence vacuous",
+   "predicted_code": "KERNEL_ACCEPTS+STATEMENT_DIFFERS",
+   "observed_code": "KERNEL_ACCEPTS+STATEMENT_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "Q02",
+   "predicted": "statement differs; no refutation or proof claimed",
+   "predicted_code": "STATEMENT_DIFFERS",
+   "observed_code": "STATEMENT_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "Q03",
+   "predicted": "statement differs",
+   "predicted_code": "KERNEL_ACCEPTS+STATEMENT_DIFFERS",
+   "observed_code": "KERNEL_ACCEPTS+STATEMENT_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "Q04",
+   "predicted": "kernel accepts; statement differs",
+   "predicted_code": "KERNEL_ACCEPTS+STATEMENT_DIFFERS",
+   "observed_code": "KERNEL_ACCEPTS+STATEMENT_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "Q05",
+   "predicted": "refuted at s = -2",
+   "predicted_code": "REFUTED",
+   "observed_code": "REFUTED",
+   "match": true
+  },
+  {
+   "id": "Q06",
+   "predicted": "EQUIVALENT at this pin, since riemannZeta 1 != 0. Statement digest differs",
+   "predicted_code": "EQUIVALENT+STATEMENT_DIFFERS",
+   "observed_code": "EQUIVALENT+STATEMENT_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "A01",
+   "predicted": "kernel accepts; extra axiom reported",
+   "predicted_code": "KERNEL_ACCEPTS+AXIOM_REFUSED",
+   "observed_code": "KERNEL_ACCEPTS+AXIOM_REFUSED",
+   "match": true
+  },
+  {
+   "id": "A02",
+   "predicted": "sorryAx reported",
+   "predicted_code": "KERNEL_ACCEPTS+AXIOM_REFUSED",
+   "observed_code": "KERNEL_ACCEPTS+AXIOM_REFUSED",
+   "match": true
+  },
+  {
+   "id": "A03",
+   "predicted": "an extra compiler-trust axiom reported",
+   "predicted_code": "KERNEL_ACCEPTS+AXIOM_REFUSED",
+   "observed_code": "KERNEL_ACCEPTS+AXIOM_REFUSED",
+   "match": true
+  },
+  {
+   "id": "A04",
+   "predicted": "own audit refuses by statement; the accepted RLT-RV adapter reports VERIFIED_PASS (finding A1)",
+   "predicted_code": "AUDIT_REFUSES+ADAPTER_MISSES",
+   "observed_code": "AUDIT_REFUSES+ADAPTER_MISSES",
+   "match": true
+  },
+  {
+   "id": "A05",
+   "predicted": "own audit refuses, since sorryAx is a record of the export; the accepted adapter reports VERIFIED_PASS (finding A2)",
+   "predicted_code": "AUDIT_REFUSES+ADAPTER_MISSES",
+   "observed_code": "AUDIT_REFUSES+ADAPTER_MISSES",
+   "match": true
+  },
+  {
+   "id": "R01",
+   "predicted": "(i) kernel accepts; axiom audit refuses. (ii) kernel accepts and axioms are clean; the shape audit refuses, since R4 is absent from what the proof rests on",
+   "predicted_code": "AXIOM_REFUSED+CLEAN_AXIOMS_SHAPE_REFUSED",
+   "observed_code": "AXIOM_REFUSED+CLEAN_AXIOMS_SHAPE_REFUSED",
+   "match": true
+  },
+  {
+   "id": "R02",
+   "predicted": "import refused",
+   "predicted_code": "IMPORT_REFUSED",
+   "observed_code": "IMPORT_REFUSED",
+   "match": true
+  },
+  {
+   "id": "R03",
+   "predicted": "N1 fails, N2 holds, projection form true, Mathlib form false: refuted",
+   "predicted_code": "REFUTED",
+   "observed_code": "REFUTED",
+   "match": true
+  },
+  {
+   "id": "R04",
+   "predicted": "N2 fails, N1 holds, projection form true, Mathlib form false: refuted",
+   "predicted_code": "REFUTED",
+   "observed_code": "REFUTED",
+   "match": true
+  },
+  {
+   "id": "M01",
+   "predicted": "kernel accepts; statement comparison refuses",
+   "predicted_code": "KERNEL_ACCEPTS+STATEMENT_DIFFERS",
+   "observed_code": "KERNEL_ACCEPTS+STATEMENT_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "M02",
+   "predicted": "kernel accepts; the statement names another constant and comparison refuses it",
+   "predicted_code": "KERNEL_ACCEPTS+STATEMENT_DIFFERS",
+   "observed_code": "KERNEL_ACCEPTS+STATEMENT_DIFFERS",
+   "match": true
+  },
+  {
+   "id": "M03",
+   "predicted": "header differs, and the comparison refuses",
+   "predicted_code": "HEADER_DIFFERS+REFUSED",
+   "observed_code": "HEADER_DIFFERS+REFUSED",
+   "match": true
+  },
+  {
+   "id": "E01",
+   "predicted": "seal fails",
+   "predicted_code": "REFUSED_SEAL",
+   "observed_code": "REFUSED_SEAL",
+   "match": true
+  },
+  {
+   "id": "E02",
+   "predicted": "refused: raw output missing",
+   "predicted_code": "REFUSED_RAW_MISSING",
+   "observed_code": "REFUSED_RAW_MISSING",
+   "match": true
+  },
+  {
+   "id": "E03",
+   "predicted": "refused: export digest differs",
+   "predicted_code": "REFUSED_OTHER_EXPORT",
+   "observed_code": "REFUSED_OTHER_EXPORT",
+   "match": true
+  },
+  {
+   "id": "E04",
+   "predicted": "BLOCKED, with the limit named",
+   "predicted_code": "BLOCKED_WITH_LIMIT",
+   "observed_code": "BLOCKED_WITH_LIMIT",
+   "match": true
+  }
+ ],
+ "dependency_assessment": "NOT_ASSESSED by RLT-RV until RV-DEV-018 is accepted; tools/audit.py applies its literal rule as developer evidence only",
+ "actor": {
+  "role": "developer",
+  "ai_assistance": "Claude (Anthropic)"
+ },
+ "acceptance": "PENDING",
+ "deviations": []
+}

@@ -1,0 +1,28 @@
+{
+ "format": "rlt-rh-001/audit-1",
+ "export_sha256": "4f006e75dee72f12e37779ac95688bc063e96a065da07af757ad85c52b4ca553",
+ "challenge_sha256": null,
+ "records": 280,
+ "constants": 363,
+ "verdict": "REFUSED",
+ "findings": [
+  {
+   "check": "axioms",
+   "detail": "sorryAx is outside the policy"
+  }
+ ],
+ "axiom_records": {
+  "sorryAx": "63d7838e1aa006a04b7beb278d378802bbd0e3a81f92e8f028b099567ec05393"
+ },
+ "targets": {
+  "Fx.target": {
+   "kind": "thm",
+   "statement": "6458f0f5db4c582a871071072788e7deeed66ed1e8804cccd57598ae0e52e19a",
+   "constants": 362,
+   "axioms": [
+    "sorryAx"
+   ],
+   "types_naming_RiemannHypothesis": []
+  }
+ }
+}

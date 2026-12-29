@@ -1,0 +1,69 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "kernel_reports":
+  {"nanoda":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "lean4lean":
+   {"output":
+    {"proc": {"stdout": "checked 59746 declarations\n", "stderr": ""}},
+    "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 59749 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 59749 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 1.5s (index 0.0s), check 17.9s\ncon-leche: stats: check pool: 17.959s wall, 2 workers, 59749 records, busy 35.864s (99.8%); tail 0.008s after the last start, 2 busy then, 0.000s worker-time in it (1.9%)\ncon-leche: stats: peak RSS 0.47 GiB\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "export_challenge":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "config":
+  {"theorem_names":
+   ["RLT.RH001.R0_left4",
+    "RLT.RH001.R0_Z",
+    "RLT.RH001.R0_left5",
+    "RLT.RH001.R0_lift5",
+    "RLT.RH001.R0_left5_v1",
+    "RLT.RH001.R0_lift5_v1",
+    "RLT.RH001.R1_general",
+    "RLT.RH001.R1",
+    "RLT.RH001.R1_lift5",
+    "RLT.RH001.R4",
+    "RLT.RH001.R2",
+    "RLT.RH001.R3"],
+   "solution_module": "RLTRH001",
+   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+   "definition_names": null,
+   "challenge_module": "Challenge.Statements"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution":
+  {"output":
+   {"proc":
+    {"stdout":
+     "⚠ [7485/7493] Replayed RLTRH001.Defs\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [7486/7493] Ran RLTRH001.Defs:irArts\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [7487/7493] Replayed RLTRH001.Basic\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [7488/7493] Ran RLTRH001.Basic:irArts\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [7489/7493] Replayed RLTRH001.Bridge\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [7490/7493] Ran RLTRH001.Bridge:irArts\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [7491/7493] Replayed RLTRH001\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [7492/7493] Ran RLTRH001:irArts\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: RLTRH001/Defs.lean: imports `Mathlib.NumberTheory.LSeries.Nonvanishing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (7493 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"},
+  "build_challenge":
+  {"output":
+   {"proc":
+    {"stdout":
+     "⚠ [6607/6608] Replayed Challenge.Statements\nwarning: Challenge/Statements.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Challenge/Statements.lean:55:8: declaration uses `sorry`\nwarning: Challenge/Statements.lean:59:8: declaration uses `sorry`\nwarning: Challenge/Statements.lean:63:8: declaration uses `sorry`\nwarning: Challenge/Statements.lean:67:8: declaration uses `sorry`\nwarning: Challenge/Statements.lean:71:8: declaration uses `sorry`\nwarning: Challenge/Statements.lean:75:8: declaration uses `sorry`\nwarning: Challenge/Statements.lean:79:8: declaration uses `sorry`\nwarning: Challenge/Statements.lean:83:8: declaration uses `sorry`\nwarning: Challenge/Statements.lean:88:8: declaration uses `sorry`\nwarning: Challenge/Statements.lean:92:8: declaration uses `sorry`\nwarning: Challenge/Statements.lean:97:8: declaration uses `sorry`\nwarning: Challenge/Statements.lean:103:8: declaration uses `sorry`\n⚠ [6608/6608] Ran Challenge.Statements:irArts\nwarning: Challenge/Statements.lean: imports `Mathlib.NumberTheory.LSeries.RiemannZeta` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (6608 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"}},
+ "judgement": "accepted"}

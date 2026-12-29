@@ -1,0 +1,26 @@
+{
+ "format": "rlt-rh-001/binder-report-1",
+ "export_sha256": "54820538cbf2329ec500f0637fb181f942cc96381c24dd49a48ff77e869a25e1",
+ "challenge_sha256": "9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1",
+ "records_compared": 54382,
+ "differ_beyond_binders": [],
+ "differ_in_binders_only": {
+  "Bool.injective_iff": [
+   "('a._@._internal._hyg.#0', 'default') against ('synthetic', 'default')"
+  ],
+  "Bool.range_eq": [
+   "('a._@._internal._hyg.#0', 'default') against ('synthetic', 'default')"
+  ],
+  "RLT.RH001.MathlibForm": [
+   "('x._@.RLTRH001.Defs.#2202340194._hygCtx._hyg.#15', 'default') against ('x._@.Challenge.Statements.#2202340194._hygCtx._hyg.#15', 'default')",
+   "('x._@.RLTRH001.Defs.#2202340194._hygCtx._hyg.#22', 'default') against ('x._@.Challenge.Statements.#2202340194._hygCtx._hyg.#22', 'default')",
+   "('x._@.RLTRH001.Defs.#2202340194._hygCtx._hyg.#46', 'default') against ('x._@.Challenge.Statements.#2202340194._hygCtx._hyg.#46', 'default')"
+  ],
+  "_private.Mathlib.Data.Bool.Basic.#0.Bool.injective_iff._proof_1_1": [
+   "('a._@._internal._hyg.#0', 'default') against ('synthetic', 'default')"
+  ],
+  "_private.Mathlib.Data.Bool.Set.#0.Bool.range_eq._proof_1_1": [
+   "('a._@._internal._hyg.#0', 'default') against ('synthetic', 'default')"
+  ]
+ }
+}
