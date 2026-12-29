@@ -21,6 +21,10 @@ def check(d):
         if x["exit"] != 0: bad.append(f"run {n}: PASS with exit {x['exit']}")
         miss = [f for f in x["raw"] if not (d / f).is_file()]
         if miss or not x["raw"]: bad.append(f"run {n}: raw output missing {miss}"); continue
+        if x["engine"] == "lake-comparator":
+            t = (d / x["raw"][0]).read_text(); g = json.loads(t[t.index("{"):])["report"]
+            if {v["judgement"] for v in [*g["kernel_reports"].values(), g["compare_statements"], g["check_axioms"]]} != {"success"}: bad.append(f"run {n}: a step failed")
+            continue
         e = ex[x["export"]]
         if x["engine"] == "oxilean":
             j = json.loads((d / x["raw"][0]).read_text()); t = j["totals"]

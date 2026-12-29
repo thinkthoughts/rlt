@@ -37,7 +37,7 @@ cfg = json.load(open(ROOT / "comparator.json")); names = cfg["theorem_names"]; C
 P03 = [C + f"P03_{a}_{b}" for a in ("half", "quarter") for b in ("N1", "N2", "projection", "mathlib")]
 R34 = [C + f"R0{i}{b}" for i in (3, 4) for b in ("_N1", "_N2", "_projection", "_mathlib", "")]
 SUB = [C + x for x in ("Q01", "Q02", "Q03", "Q04", "Q06", "Q06_equivalent", "M01", "M02", "A01", "A02", "A03")]
-POS = P03 + R34 + [C + x for x in ("R01_genuine", "R01_circular", "D01", "D02", "D03", "D04", "D05_a", "D05_witness", "D05_b", "D06_a", "D06_b", "D07_equivalent", "D08_equivalent", "Q05", "Q06_equivalent",
+POS = P03 + R34 + [C + x for x in ("R01_genuine", "R01_circular", "D01", "D02", "D03", "D04", "D05_a", "D05_witness", "D05_b", "D06_a", "D06_b", "D07_equivalent", "D08_equivalent", "Q05",
     "left4D01", "left5D02", "left5D03", "lift5D04", "ZD05", "ZD06", "ZD07", "ZD08")]
 E = {"reference": (["Init"], ["propext", "Classical.choice", "Quot.sound"]), "challenge": (["Challenge.Statements"], names), "solution": (["RLTRH001"], names),
      "controls": (["Controls.Indicator", "Controls.Definitions"], sorted(set(POS)) + names), "submissions": (["Controls.Submissions"], SUB + names)}
@@ -46,7 +46,8 @@ def export(role, mods, consts, argv=None):
     p = W / f"{role}.ndjson"; argv = argv or ["lake", "env", lean_bin / "leanexport", *mods, "--", *consts]
     if not (A.reuse and p.exists()):
         r = run(argv, p)
-        if r["exit"] != 0: sys.exit(f"export {role} failed")
+        # leanexport panics on a missing constant and still exits 0
+        if r["exit"] != 0 or Path(str(p) + ".stderr").read_text().strip(): p.unlink(); sys.exit(f"export {role} failed")
     exports.append({"role": role, "sha256": sha(p), "bytes": p.stat().st_size, "command": ["leanexport", *mods, "--", *consts]}); return p
 print("exports", flush=True)
 X = {k: export(k, *v) for k, v in E.items()}
@@ -65,13 +66,15 @@ _, aS = aud("solution", HERE / "solution.json"); _, aD = aud("controls", HERE / 
 _, aX = aud("submissions", HERE / "submissions.json"); _, aM = aud("solution", HERE / "solution.json", chal=X["other-pin"], out="other-pin")
 for k, t in (("counterfeit", "target"), ("litsorry", "Fx.target")): (W / f"{k}.json").write_text(json.dumps({"targets": {t: t}}))
 _, aC = aud("counterfeit", W / "counterfeit.json", chal=None); _, aL = aud("litsorry", W / "litsorry.json", chal=None)
+(W / "q06.json").write_text(json.dumps({"targets": {C + "Q06_equivalent": C + "Q06_equivalent"}})); _, aQ = aud("submissions", W / "q06.json", chal=None, out="q06")
+if subprocess.run([sys.executable, HERE / "audit.py", X["solution"], "--challenge", X["challenge"], "--binders", "--out", O / "reports/binders.json"]).returncode: sys.exit("records differ beyond binder names")
 def refused(j, check, frag=""): return any(x["check"] == check and frag in x["detail"] for x in j["findings"])
 rec = {"solution": aS["records"], "controls": aD["D01"]["records"], "submissions": aX["Q01"]["records"]}
 runs = []
 def engine(name, role, wall=900, mem=4096, tag=""):
     e = next(x for x in exports if x["role"] == role); rid = f"{name}-{role}{tag}"; raw = O / f"raw/{rid}.json"; print(rid, flush=True)
     if name == "oxilean":
-        extra = ["--compare", X["challenge"], "--axioms", ",".join(cfg["permitted_axioms"])] if role == "solution" and not tag else []
+        extra = ["--compare", X["challenge"], "--axioms", ",".join(cfg["permitted_axioms"])] if tag == "-compare" else []
         r = run([A.oxilean, "--quiet", "--no-color", "--json", raw, *extra, X[role]], O / f"raw/{rid}.txt", wall=wall, mem=mem)
         r["counts"] = json.load(open(raw))["totals"] if raw.exists() else {}
         files = [f"raw/{rid}.json", f"raw/{rid}.txt"]; good = r["exit"] == 0 and r["counts"].get("verified") == rec[role]
@@ -86,6 +89,12 @@ def engine(name, role, wall=900, mem=4096, tag=""):
 for x in exports:
     if x["role"] in rec: x["records"] = rec[x["role"]]
 R = {(n, k): engine(n, k) for k in ("solution", "controls", "submissions") for n in ("oxilean", "nanoda-pinned")}
+cmpx = engine("oxilean", "solution", tag="-compare"); j = json.load(open(O / "raw/oxilean-solution-compare.json"))["compare"]
+cmpx["supplementary"] = f"strict comparison, binder names included: established {j['established']}; {j['challenge_identical']} of {j['challenge_declarations']} records identical. See reports/binders.json"
+print("lake comparator --paranoid", flush=True)
+lc = run(["lake", "comparator", "--config", "comparator.json", "--paranoid", "--inadvisably-no-sandbox", "--json"], O / "raw/lake-comparator.json"); t = (O / "raw/lake-comparator.json").read_text(); g = json.loads(t[t.index("{"):])["report"]
+lc.update(id="lake-comparator", engine="lake-comparator", export=None, raw=["raw/lake-comparator.json"], supplementary="no sandbox: the sources are our own, built just before", counts={k: v.get("judgement") for k, v in {**g["kernel_reports"], "statements": g["compare_statements"], "axioms": g["check_axioms"]}.items()})
+lc["status"] = "PASS" if lc["exit"] == 0 and set(lc["counts"].values()) == {"success"} else "BLOCKED" if lc["limit"] else "FAIL"; runs.append(lc)
 stop = engine("oxilean", "solution", wall=2, tag="-stopped")
 print("accepted RLT-RV adapter", flush=True)
 (O / "raw/adapter.py").write_text('''import json, sys
@@ -115,7 +124,7 @@ obs = {
  "R03": "REFUTED" if proved("R03", "R03_N1", "R03_N2", "R03_projection", "R03_mathlib") else "OPEN", "R04": "REFUTED" if proved("R04", "R04_N1", "R04_N2", "R04_projection", "R04_mathlib") else "OPEN",
  **{k: "REFUTED+DIGEST_DIFFERS" if proved(*t) and D(k) else "OPEN" for k, t in {"D01": ["D01"], "D02": ["D02"], "D03": ["D03"], "D04": ["D04"], "D05": ["D05_a", "D05_witness", "D05_b"], "D06": ["D06_a", "D06_b"]}.items()},
  **{k: "EQUIVALENT+DIGEST_DIFFERS" if proved(k + "_equivalent") and D(k) else "OPEN" for k in ("D07", "D08")},
- "Q05": "REFUTED" if proved("Q05") else "OPEN", "Q06": "EQUIVALENT+STATEMENT_DIFFERS" if proved("Q06_equivalent") and sub("Q06")[1] else "OPEN",
+ "Q05": "REFUTED" if proved("Q05") else "OPEN", "Q06": "EQUIVALENT+STATEMENT_DIFFERS" if kern("submissions") and aQ["targets"][C + "Q06_equivalent"]["kind"] == "thm" and aQ["targets"][C + "Q06_equivalent"]["axioms"] == std and sub("Q06")[1] else "OPEN",
  "Q02": "STATEMENT_DIFFERS" if sub("Q02")[1] and aX["Q02"]["targets"][C + "Q02"]["kind"] == "def" else "OPEN",
  **{k: "KERNEL_ACCEPTS+STATEMENT_DIFFERS" if (s := sub(k))[0] and s[1] and s[2] == std else "OPEN" for k in ("Q01", "Q03", "Q04", "M01", "M02")},
  **{k: "KERNEL_ACCEPTS+AXIOM_REFUSED" if (s := sub(k))[0] and not s[1] and any(n in a for a in set(s[2]) - set(std)) and refused(aX[k], "axioms", n) else "OPEN" for k, n in {"A01": "planted_rh", "A02": "sorryAx", "A03": "native"}.items()},

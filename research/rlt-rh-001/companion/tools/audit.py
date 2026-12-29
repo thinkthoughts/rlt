@@ -19,7 +19,9 @@ H = lambda *p: hashlib.sha256(b"\x00".join(x if isinstance(x, bytes) else str(x)
 
 
 class Export:
-    def __init__(self, path):
+    def __init__(self, path, strict=False):
+        # strict: also keep a digest of every expression that counts binder names and binder kinds
+        self.strict = [] if strict else None; self.binder = {}
         self.path, self.sha = path, hashlib.sha256()
         self.names, self.levels, self.ex = {0: ""}, {0: H("zero")}, []
         self.kid, self.off = array("q"), array("q", [0])   # child expressions of node i: kid[off[i]:off[i+1]]
@@ -32,9 +34,12 @@ class Export:
                     self._line(json.loads(raw))
         self.sha = self.sha.hexdigest()
 
-    def _add(self, i, h, kids, con=None):
+    def _add(self, i, h, kids, con=None, binder=None):
         if i != len(self.ex):
             raise SystemExit(f"{self.path}: expression {i} out of order")
+        if self.strict is not None:
+            if binder: self.binder[i] = binder
+            self.strict.append(hashlib.sha256(h + b"".join(self.strict[k] for k in kids) + repr(binder).encode()).digest()[:16])
         self.ex.append(h); self.kid.extend(kids); self.off.append(len(self.kid))
         if con:
             self.con[i] = con
@@ -49,12 +54,12 @@ class Export:
                 return self._add(i, H("const", n, *[self.levels[u] for u in x["us"]]), (), [n])
             for k in ("lam", "forallE"):
                 if k in d:
-                    x = d[k]; return self._add(i, H(k, e[x["type"]], e[x["body"]]), (x["type"], x["body"]))
+                    x = d[k]; return self._add(i, H(k, e[x["type"]], e[x["body"]]), (x["type"], x["body"]), None, (self.names[x["name"]], x["binderInfo"]))
             if "bvar" in d: return self._add(i, H("bvar", d["bvar"]), ())
             if "sort" in d: return self._add(i, H("sort", self.levels[d["sort"]]), ())
             if "letE" in d:
                 x = d["letE"]
-                return self._add(i, H("let", e[x["type"]], e[x["value"]], e[x["body"]]), (x["type"], x["value"], x["body"]))
+                return self._add(i, H("let", e[x["type"]], e[x["value"]], e[x["body"]]), (x["type"], x["value"], x["body"]), None, (self.names[x["name"]], "let"))
             if "proj" in d:
                 x = d["proj"]; n = self.names[x["typeName"]]
                 return self._add(i, H("proj", n, x["idx"], e[x["struct"]]), (x["struct"],), [n])
@@ -146,6 +151,30 @@ class Export:
         return self.con.get(e, [None])[0], [self.con.get(a, [None])[0] for a in reversed(args)]
 
 
+def binders(x, c):
+    """Challenge records that differ only once binder names and kinds count. The ordinary record digest covers
+    everything else, so an equal digest beside an unequal strict one leaves names and kinds as the sole difference."""
+    out, real = {}, []
+    for n in sorted(c.dec):
+        if n == "sorryAx": continue
+        if n not in x.dec: real.append(n); continue
+        by_sorry = c.dec[n][0] == "thm" and "sorryAx" in c.closure([n])[0] if n.startswith("RLT.RH001.") else False
+        only = ("type",) if by_sorry else None
+        if by_sorry: same = x.statement(n) == c.statement(n)
+        else: same = x.record(n) == c.record(n)
+        if not same: real.append(n); continue
+        for i, j in zip(x.roots(x.dec[n][1], only), c.roots(c.dec[n][1], only)):
+            st, seen = [(i, j)], set()
+            while st:
+                a, b = st.pop()
+                if (a, b) in seen or x.strict[a] == c.strict[b]: continue
+                seen.add((a, b))
+                if x.binder.get(a) != c.binder.get(b): out.setdefault(n, set()).add(f"{x.binder.get(a)} against {c.binder.get(b)}")
+                st += zip(x.kid[x.off[a]:x.off[a + 1]], c.kid[c.off[b]:c.off[b + 1]])
+    return {"format": "rlt-rh-001/binder-report-1", "export_sha256": x.sha, "challenge_sha256": c.sha, "records_compared": len(c.dec) - ("sorryAx" in c.dec),
+            "differ_beyond_binders": real, "differ_in_binders_only": {k: sorted(v) for k, v in out.items()}}
+
+
 def audit(x, ref, chal, cfg):
     """cfg: targets {solution name: challenge name}, require/forbid {target: [constants]}, apply {target: [head, first argument]}"""
     F, info = [], {}
@@ -161,9 +190,11 @@ def audit(x, ref, chal, cfg):
     cn = set(chal.dec) if chal else set()
     if chal:
         if chal.meta["lean"] != ref["lean"]: f("header", f"challenge names {chal.meta['lean']}")
-        diff = [n for n in sorted(cn) if n != "sorryAx" and n not in cfg["targets"].values()
+        # a challenge theorem closed by `sorry` is a statement to be proved: it counts through the targets
+        held = {n for n in cn if n == "sorryAx" or (chal.dec[n][0] == "thm" and chal.spine(chal.dec[n][1]["value"])[0] == "sorryAx")}
+        diff = [n for n in sorted(cn - held) if n not in cfg["targets"].values()
                 and (n not in x.dec or x.record(n) != chal.record(n))]
-        info["challenge_records_compared"] = len(cn) - ("sorryAx" in cn) - len(set(cfg["targets"].values()) & cn)
+        info["challenge_records_compared"] = len(cn - held - set(cfg["targets"].values()))
         if diff: f("definitions", f"{len(diff)} challenge records differ or are missing: {diff[:5]}")
     for t, c in cfg["targets"].items():
         if t not in x.dec: f("statement", f"{t} is missing"); continue
@@ -191,9 +222,11 @@ def audit(x, ref, chal, cfg):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("export"); ap.add_argument("--challenge"); ap.add_argument("--reference")
     ap.add_argument("--config", action="append", default=[], help="JSON file: one configuration, or an object of named ones under 'cases'")
-    ap.add_argument("--make-reference", action="store_true"); ap.add_argument("--out"); a = ap.parse_args()
-    x = Export(a.export)
-    if a.make_reference:
+    ap.add_argument("--make-reference", action="store_true"); ap.add_argument("--binders", action="store_true"); ap.add_argument("--out"); a = ap.parse_args()
+    x = Export(a.export, a.binders)
+    if a.binders:
+        doc = binders(x, Export(a.challenge, True)); rc = int(bool(doc["differ_beyond_binders"]))
+    elif a.make_reference:
         doc = {"format": "rlt-rh-001/axiom-reference-1", "source_export_sha256": x.sha, "lean": x.meta["lean"],
                "axioms": {n: x.statement(n) for n in ("propext", "Classical.choice", "Quot.sound")}}
         rc = 0
