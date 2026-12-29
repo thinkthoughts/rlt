@@ -1,0 +1,55 @@
+{
+ "note": "Wrong submissions, each offered in place of R3. The export holds them all, so the axiom inventory of the whole file is refused in every case; the statement and per-target findings are what each control reads.",
+ "cases": {
+  "Q01": {
+   "targets": {
+    "RLT.RH001.Controls.Q01": "RLT.RH001.R3"
+   }
+  },
+  "Q02": {
+   "targets": {
+    "RLT.RH001.Controls.Q02": "RLT.RH001.R3"
+   }
+  },
+  "Q03": {
+   "targets": {
+    "RLT.RH001.Controls.Q03": "RLT.RH001.R3"
+   }
+  },
+  "Q04": {
+   "targets": {
+    "RLT.RH001.Controls.Q04": "RLT.RH001.R3"
+   }
+  },
+  "Q06": {
+   "targets": {
+    "RLT.RH001.Controls.Q06": "RLT.RH001.R3"
+   }
+  },
+  "M01": {
+   "targets": {
+    "RLT.RH001.Controls.M01": "RLT.RH001.R3"
+   }
+  },
+  "M02": {
+   "targets": {
+    "RLT.RH001.Controls.M02": "RLT.RH001.R3"
+   }
+  },
+  "A01": {
+   "targets": {
+    "RLT.RH001.Controls.A01": "RLT.RH001.R3"
+   }
+  },
+  "A02": {
+   "targets": {
+    "RLT.RH001.Controls.A02": "RLT.RH001.R3"
+   }
+  },
+  "A03": {
+   "targets": {
+    "RLT.RH001.Controls.A03": "RLT.RH001.R3"
+   }
+  }
+ }
+}

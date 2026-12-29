@@ -1,0 +1,17 @@
+{
+ "format": "rlt-rh-001/controls-addendum-draft",
+ "addendum": "001A",
+ "controls": [
+  {
+   "id": "M02",
+   "original_change": "a local definition named RiemannHypothesis, equal to True",
+   "original_predicted": "kernel accepts; the constant's module is the companion",
+   "amended_change": "a local definition named RiemannHypothesis, equal to Z = left5(Z)",
+   "amended_predicted": "kernel accepts; the statement names another constant and comparison refuses it",
+   "detected_by": "statement comparison by fully qualified name",
+   "reason": "with the local definition equal to True, a proof of the submission would prove Z = left5(Z), and with R3 it would prove RH. The registered fixture is therefore unavailable",
+   "origin": "Claude, after S3 and before any control run",
+   "result": "NOT_RUN"
+  }
+ ]
+}
