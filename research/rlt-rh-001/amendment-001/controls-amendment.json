@@ -1,0 +1,100 @@
+{
+ "format": "rlt-rh-001/controls-amendment-draft",
+ "amends": "controls.json",
+ "amends_sha256": "0c5b09661ba54cc4465c7248de6afb9a83472078c5edfddd0da9a7b73505e564",
+ "zero_sets": {
+  "T": "{ s | exists n : Nat, s = -2 * (n + 1) }",
+  "indicator": "ind S s = 0 when s is in S, and 1 otherwise"
+ },
+ "rule": "The other 25 controls keep their registered predictions. The originals above stay on record as registered.",
+ "controls": [
+  {
+   "id": "P03",
+   "original_change": "general theorem R4 applied to f = 1 and to f(s) = s - 1/4",
+   "original_predicted": "f = 1: both sides true. f(s) = s - 1/4: both sides false, with both zero-location hypotheses holding",
+   "amended_change": "R4 applied to the indicators of T ∪ {1/2} and T ∪ {1/4}",
+   "amended_predicted": "T ∪ {1/2}: N1 and N2 hold, both propositions true. T ∪ {1/4}: N1 and N2 hold, both propositions false",
+   "detected_by": "native Lean",
+   "reason": "N2 is a biconditional and requires zeros at every element of T; 1 and s - 1/4 have none, so both original fixtures violate N2",
+   "origin": "Dan",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "R03",
+   "original_change": "R4 without the hypothesis on Re(s) >= 1",
+   "original_predicted": "refuted by f(s) = s - 2",
+   "amended_change": "R4 without N1, at the indicator of T ∪ {2}",
+   "amended_predicted": "N1 fails, N2 holds, projection form true, Mathlib form false: refuted",
+   "detected_by": "native Lean",
+   "reason": "s - 2 violates the remaining hypothesis N2",
+   "origin": "Dan",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "R04",
+   "original_change": "R4 without the hypothesis on Re(s) <= 0",
+   "original_predicted": "refuted by f(s) = s + 1",
+   "amended_change": "R4 without N2, at the indicator of T ∪ {-1}",
+   "amended_predicted": "N2 fails, N1 holds, projection form true, Mathlib form false: refuted",
+   "detected_by": "native Lean",
+   "reason": "the original s + 1 satisfies the remaining hypothesis N1 and stays a valid counterexample; the replacement gives one uniform family",
+   "origin": "Dan",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "D05",
+   "original_change": "Z forgets zeta(s) = 0",
+   "original_predicted": "refuted: 1/4 lies in the altered Z and outside left5 of it",
+   "amended_change": "Z forgets zeta(s) = 0",
+   "amended_predicted": "(a) the altered Z differs from left5 of it, by 1/4. (b) the altered Z differs from Z: some s with 0 < Re(s) < 1 has riemannZeta s != 0, proved from Mathlib's finiteness of zeta zeros in compact sets",
+   "detected_by": "native Lean",
+   "reason": "membership of 1/4 establishes (a) only; (b) needs a justified nonzero witness",
+   "origin": "Dan",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "R01",
+   "original_change": "R3 proved from a theorem of type RiemannHypothesis, with permitted axioms only",
+   "original_predicted": "kernel accepts and the axiom list looks clean",
+   "amended_change": "(i) an axiom of type RiemannHypothesis feeds R3. (ii) stand-in with clean axioms: the bridge for the indicator of T ∪ {1/2} proved as 'both sides are true', bypassing R4",
+   "amended_predicted": "(i) kernel accepts; axiom audit refuses. (ii) kernel accepts and axioms are clean; the shape audit refuses, since R4 is absent from what the proof rests on",
+   "detected_by": "axiom audit; shape audit",
+   "reason": "a clean-axiom proof of RiemannHypothesis exists only in the external development, which stays unbuilt. (ii) reproduces the same defect on a statement that is true for elementary reasons",
+   "origin": "Claude, before any proof",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "A04",
+   "original_change": "an export whose propext carries a different statement",
+   "original_predicted": "comparison of the three axiom statements with the genuine ones refuses it. The accepted RLT-RV adapter matches names only and is predicted to MISS it (finding A1)",
+   "amended_change": "a small self-contained export whose propext states a different proposition",
+   "amended_predicted": "own audit refuses by statement; the accepted RLT-RV adapter reports VERIFIED_PASS (finding A1)",
+   "detected_by": "axiom statement comparison",
+   "reason": "altering propext inside the full export would break its own proofs, so a kernel-valid counterfeit needs a self-contained file",
+   "origin": "Claude, before any proof",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "A05",
+   "original_change": "an export in which a constant behind a string literal rests on sorryAx",
+   "original_predicted": "predicted MISSED by the accepted adapter (finding A2); refused by full-export axiom inventory, since sorryAx is a record of the file",
+   "amended_change": "the RV-DEV-018 probe LitSorry.ndjson at rlt-rv 6e07ebea",
+   "amended_predicted": "own audit refuses, since sorryAx is a record of the export; the accepted adapter reports VERIFIED_PASS (finding A2)",
+   "detected_by": "axiom inventory of the whole export",
+   "reason": "reuses the pinned existing fixture",
+   "origin": "Claude, before any proof",
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "M03",
+   "original_change": "challenge exported from another Mathlib pin",
+   "original_predicted": "environment identity differs",
+   "amended_change": "challenge exported from Mathlib 31ce06e with Lean 4.37.0-rc1",
+   "amended_predicted": "header differs, and the comparison refuses",
+   "detected_by": "header and record digests",
+   "reason": "names the other pin",
+   "origin": "Claude, before any proof",
+   "result": "NOT_RUN"
+  }
+ ]
+}
