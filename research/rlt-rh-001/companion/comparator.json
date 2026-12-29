@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge.Statements",
+  "solution_module": "RLTRH001",
+  "theorem_names": ["RLT.RH001.R0_left4", "RLT.RH001.R0_Z", "RLT.RH001.R0_left5", "RLT.RH001.R0_lift5",
+    "RLT.RH001.R0_left5_v1", "RLT.RH001.R0_lift5_v1", "RLT.RH001.R1_general", "RLT.RH001.R1",
+    "RLT.RH001.R1_lift5", "RLT.RH001.R4", "RLT.RH001.R2", "RLT.RH001.R3"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
