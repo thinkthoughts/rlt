@@ -355,3 +355,66 @@ sources:
       - "For 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, respectively, its reductions omit the residue classes"
       - "1, 1, 3, 6, 9, 3, 1, 13, 17, 4, 11, 4, 4, 3. Thus the tuple does not cover every residue class for any prime p ≤ 43."
       - "If p ≥ 47, its 45 elements cannot cover all p residue classes. Hence H₄₅ is admissible."
+
+# RLT-RH-001 S7: source and correspondence records, not kernel definitions.
+  - id: RLT-RH-001-MANUSCRIPT-V1
+    title: "RH invariance and projection, manuscript v1 (historical)"
+    location: "https://github.com/thinkthoughts/rlt/blob/e558a7640abb811b8ea940d86c0dd0340ba32cf3/research/rlt-rh-001/sources/rh_invariance_projection.tex"
+    commit: "e558a7640abb811b8ea940d86c0dd0340ba32cf3"
+    status: "available"
+    note: "Predecessor, not source of record for the general set selector. SHA-256 fb591361a75105a4c4b3e24bc8438b100c095b23a4589dcee99b7ce859ed29bd."
+    excerpts:
+      - "\\mathrm{left4}(s):=\\Re(s)."
+      - "\\mathrm{left5}(Z):=\\{\\,s\\in Z:\\Re(s)=\\tfrac{1}{2}\\,\\}."
+
+  - id: RLT-RH-001-MANUSCRIPT-V2
+    title: "A Structural Reformulation of the Riemann Hypothesis via Invariance and Projection, v2"
+    location: "https://github.com/thinkthoughts/rlt/blob/e558a7640abb811b8ea940d86c0dd0340ba32cf3/research/rlt-rh-001/sources/rh_invariance_projection_v2.tex"
+    commit: "e558a7640abb811b8ea940d86c0dd0340ba32cf3"
+    status: "available"
+    note: "Source of record. SHA-256 c8c337b32f2624cca47eef047feea14138231fc4699f919fc513dd7737c179ae. Local RH semantics, no RLT kernel import."
+    excerpts:
+      - "\\mathrm{left5}(A):=\\{s\\in A:\\mathrm{left4}(s)=\\tfrac12\\}."
+      - "\\mathrm{lift5}(s)\\ :\\Longleftrightarrow\\ \\mathrm{left4}(s)=\\tfrac12."
+      - "\\boxed{Z=\\mathrm{left5}(Z)}"
+
+  - id: RLT-RH-001-LEAN-DEFINITIONS
+    title: "Lean companion: local RH definitions"
+    location: "https://github.com/thinkthoughts/rlt/blob/e558a7640abb811b8ea940d86c0dd0340ba32cf3/research/rlt-rh-001/companion/RLTRH001/Defs.lean"
+    commit: "e558a7640abb811b8ea940d86c0dd0340ba32cf3"
+    status: "available"
+    note: "Written formal definitions in RLT.RH001; not RLT kernel definitions."
+    excerpts:
+      - "def left4 (s : ℂ) : ℝ := s.re"
+      - "def Z : Set ℂ := {s | riemannZeta s = 0 ∧ 0 < s.re ∧ s.re < 1}"
+      - "def left5 (A : Set ℂ) : Set ℂ := {s | s ∈ A ∧ left4 s = 1 / 2}"
+      - "def lift5 (s : ℂ) : Prop := left4 s = 1 / 2"
+
+  - id: RLT-RH-001-LEAN-R3
+    title: "Lean companion: exact RH correspondence R3"
+    location: "https://github.com/thinkthoughts/rlt/blob/e558a7640abb811b8ea940d86c0dd0340ba32cf3/research/rlt-rh-001/companion/RLTRH001/Bridge.lean"
+    commit: "e558a7640abb811b8ea940d86c0dd0340ba32cf3"
+    status: "available"
+    note: "Equivalence only; proves neither proposition. Lean 4.37.1, Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf."
+    excerpts:
+      - "theorem R3 : Z = left5 Z ↔ RiemannHypothesis := R4 riemannZeta zeta_N1 zeta_N2"
+
+  - id: RLT-RH-001-S6-ACCEPTANCE
+    title: "Scope-qualified independent VPS acceptance"
+    location: "https://github.com/thinkthoughts/rlt/blob/6603f3780817bebddbff7a82828c451d7dfde558/research/rlt-rh-001/ACCEPTANCE.md"
+    commit: "6603f3780817bebddbff7a82828c451d7dfde558"
+    status: "available"
+    note: "Verifier evidence, not an RLT kernel theorem. Full RLT-RV assurance deferred."
+    excerpts:
+      - "**Verdict:** **ACCEPTED — SCOPE-QUALIFIED (formal correspondence and independent replay only).**"
+      - "**Full RLT-RV assurance:** DEFERRED / NOT ASSESSED."
+
+  - id: RLT-RH-001-MATH-NOTE-01
+    title: "Idempotence is not invariance of the zero set"
+    location: "https://github.com/thinkthoughts/rlt/blob/917c932bf3b0e5be418aa733a0a38c373d709a1f/research/rlt-rh-001/MATH-NOTE-01.md"
+    commit: "917c932bf3b0e5be418aa733a0a38c373d709a1f"
+    status: "available"
+    note: "Hand-proved corollary; no separately replayed idempotence theorem or change to the S6 record."
+    excerpts:
+      - "\\boxed{P(P(A))=P(A).}"
+      - "\\boxed{Z=P(Z).}"
