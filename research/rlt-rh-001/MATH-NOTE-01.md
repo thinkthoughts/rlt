@@ -4,23 +4,23 @@
 2026-12-29 · S7 correspondence supplement
 
 **Status.** Elementary mathematical deduction from the accepted local definition of
-\(\mathrm{left5}\). The fixed-point equivalence with Mathlib's RH is the accepted
+$\mathrm{left5}$. The fixed-point equivalence with Mathlib's RH is the accepted
 S6 result R3; the new general idempotence equation below was not a separately
 frozen or independently replayed S6 target. Neither assertion below proves RH.
 
 ### 1. Three distinct types
 
 Let
-\[
+$
  C=\{s\in\mathbb C:\Re(s)=1/2\},\qquad
  Z=\{s\in\mathbb C:\zeta(s)=0,\ 0<\Re(s)<1\}.
-\]
+$
 The manuscript's v2 definitions are
-\[
+$
  \mathrm{left4}(s)=\Re(s),\qquad
  \mathrm{lift5}(s)\iff \mathrm{left4}(s)=1/2,\qquad
  \mathrm{left5}(A)=A\cap C .
-\]
+$
 Thus left4 is a map from complex to real numbers; lift5 is a predicate on complex
 numbers; left5 is an endomap of the power set of the complex numbers.
 It selects existing members, not moving a point horizontally onto the critical
@@ -28,57 +28,57 @@ line or changing its zeta value. These names are local to RLT.RH001.
 
 ### 2. The idempotence theorem
 
-Put \(P=\mathrm{left5}\). For every \(A\subseteq\mathbb C\),
-\[
+Put $P=\mathrm{left5}$. For every $A\subseteq\mathbb C$,
+$
  \boxed{P(P(A))=P(A).}
-\]
-**Proof.** For each complex number \(s\),
-\[
+$
+**Proof.** For each complex number $s$,
+$
 \begin{aligned}
  s\in P(P(A))
  &\iff (s\in A\ \land\ s\in C)\ \land\ s\in C\\
  &\iff s\in A\ \land\ s\in C\\
  &\iff s\in P(A).
 \end{aligned}
-\]
+$
 Set extensionality gives the equality. Equivalently,
-\((A\cap C)\cap C=A\cap C\). No fact about the zeta function is used.
+$(A\cap C)\cap C=A\cap C$. No fact about the zeta function is used.
 
-In particular, \(P(A)\subseteq A\), and \(P\) is monotone: if \(A\subseteq
-B\) then \(P(A)\subseteq P(B)\). The fixed points of \(P\) are exactly the
-subsets of \(C\):
-\[
+In particular, $P(A)\subseteq A$, and $P$ is monotone: if $A\subseteq
+B$ then $P(A)\subseteq P(B)$. The fixed points of $P$ are exactly the
+subsets of $C$:
+$
  P(A)=A\quad\Longleftrightarrow\quad A\subseteq C.
-\]
-The forward direction follows from membership in \(P(A)\); the reverse
-follows from \(A\cap C=A\).
+$
+The forward direction follows from membership in $P(A)$; the reverse
+follows from $A\cap C=A$.
 
 ### 3. The RH-specific fixed point
 
-Idempotence gives \(P(P(Z))=P(Z)\) unconditionally. It says nothing by itself
-about whether the first application removes any members of \(Z\).
+Idempotence gives $P(P(Z))=P(Z)$ unconditionally. It says nothing by itself
+about whether the first application removes any members of $Z$.
 
 The RH-specific assertion is instead
-\[
+$
  \boxed{Z=P(Z).}
-\]
-Equivalently, every \(s\in Z\) satisfies lift5, or the removed set
-\(Z\setminus P(Z)\) is empty. These statements concern the input \(Z\),
-not the output \(P(Z)\).
+$
+Equivalently, every $s\in Z$ satisfies lift5, or the removed set
+$Z\setminus P(Z)$ is empty. These statements concern the input $Z$,
+not the output $P(Z)$.
 
 For a counterexample to the inference from idempotence to invariance, take
-\(A=\{1/4,1/2\}\) (real numbers embedded in the complex plane). Then
-\(P(A)=\{1/2\}\) and \(P(P(A))=P(A)\), but \(A\ne P(A)\). This is an
+$A=\{1/4,1/2\}$ (real numbers embedded in the complex plane). Then
+$P(A)=\{1/2\}$ and $P(P(A))=P(A)$, but $A\ne P(A)$. This is an
 arbitrary set, not a claim about zeta zeros.
 
 So the unconditional idempotence identity is a structural property of the
-selector. Whether \(Z\) belongs to its fixed-point family is precisely the
+selector. Whether $Z$ belongs to its fixed-point family is precisely the
 mathematical question expressed by RH, not a consequence of idempotence.
 
 ### 4. Exact correspondence and verification boundary
 
 The frozen Lean companion defines left5 by membership and the real-part
-constraint (R0_left5). R1 and R1_lift5 identify \(Z=P(Z)\) with the strip
+constraint (R0_left5). R1 and R1_lift5 identify $Z=P(Z)$ with the strip
 form and the predicate form. R4 bridges the strip and Mathlib-style forms
 for any complex function satisfying the registered N1 and N2 zero-location
 conditions. R3 instantiates R4 with Mathlib's zeta function:
