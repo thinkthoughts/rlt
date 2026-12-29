@@ -1,0 +1,122 @@
+{
+ "format": "rlt-rh-001/definitions-draft",
+ "status": "REGISTERED FOR REVIEW",
+ "note": "written: the paper's bytes at the given lines. interpretation: our reading, to be confirmed by the author. Equality of names across sources is a written fact; equality of meaning is an interpretation.",
+ "definitions": [
+  {
+   "id": "left4",
+   "written": {
+    "v1": {
+     "lines": [
+      57,
+      62
+     ],
+     "file": "sources/rh_invariance_projection.tex",
+     "text": "\\begin{definition}[Projection]\nDefine\n\\[\n\\mathrm{left4}(s):=\\Re(s).\n\\]\n\\end{definition}\n"
+    },
+    "v2": {
+     "lines": [
+      38,
+      44
+     ],
+     "file": "sources/rh_invariance_projection_v2.tex",
+     "text": "\\begin{definition}[Real-part projection]\nDefine\n\\[\n\\mathrm{left4}:\\mathbb C\\to\\mathbb R,\n\\qquad \\mathrm{left4}(s):=\\Re(s).\n\\]\n\\end{definition}\n"
+    }
+   },
+   "interpretation": "the real-part map from the complex to the real numbers; Lean target Complex.re",
+   "difference": "v1 states the value only; v2 adds domain and codomain"
+  },
+  {
+   "id": "Z",
+   "written": {
+    "v1": {
+     "lines": [
+      64,
+      68
+     ],
+     "file": "sources/rh_invariance_projection.tex",
+     "text": "\\begin{definition}[Constraint selection]\nLet\n\\[\nZ=\\{\\,s:\\zeta(s)=0,\\ 0<\\Re(s)<1\\,\\}.\n\\]\n"
+    },
+    "v2": {
+     "lines": [
+      46,
+      50
+     ],
+     "file": "sources/rh_invariance_projection_v2.tex",
+     "text": "\\begin{definition}[Nontrivial zeros and critical-line selection]\nDefine\n\\[\nZ:=\\{s\\in\\mathbb C:\\zeta(s)=0\\ \\text{and}\\ 0<\\Re(s)<1\\},\n\\]\n"
+    }
+   },
+   "interpretation": "complex s with riemannZeta s = 0 and 0 < s.re and s.re < 1; zeta is read as Mathlib's total function riemannZeta, whose value at 1 is an assigned nonzero number outside the strip",
+   "difference": "same condition; v2 names the meromorphic continuation"
+  },
+  {
+   "id": "left5",
+   "written": {
+    "v1": {
+     "lines": [
+      69,
+      73
+     ],
+     "file": "sources/rh_invariance_projection.tex",
+     "text": "Define\n\\[\n\\mathrm{left5}(Z):=\\{\\,s\\in Z:\\Re(s)=\\tfrac{1}{2}\\,\\}.\n\\]\n\\end{definition}\n"
+    },
+    "v2": {
+     "lines": [
+      51,
+      56
+     ],
+     "file": "sources/rh_invariance_projection_v2.tex",
+     "text": "and, for any \\(A\\subseteq\\mathbb C\\), define\n\\[\n\\mathrm{left5}(A):=\\{s\\in A:\\mathrm{left4}(s)=\\tfrac12\\}.\n\\]\nIn particular, \\(\\mathrm{left5}(Z)\\) is the subset of nontrivial zeros on the critical line.\n\\end{definition}\n"
+    }
+   },
+   "interpretation": "for a set A of complex numbers, the members of A whose left4 is one half",
+   "difference": "v1 defines it for Z alone and writes Re(s); v2 defines it for every subset A and writes left4(s)"
+  },
+  {
+   "id": "lift5",
+   "written": {
+    "v1": {
+     "lines": [
+      75,
+      80
+     ],
+     "file": "sources/rh_invariance_projection.tex",
+     "text": "\\begin{definition}[Constraint satisfaction]\nA zero $s\\in Z$ satisfies \\texttt{lift5} if\n\\[\n\\Re(s)=\\tfrac{1}{2}.\n\\]\n\\end{definition}\n"
+    },
+    "v2": {
+     "lines": [
+      58,
+      64
+     ],
+     "file": "sources/rh_invariance_projection_v2.tex",
+     "text": "\\begin{definition}[Critical-line satisfaction]\nFor \\(s\\in\\mathbb C\\), define the predicate\n\\[\n\\mathrm{lift5}(s)\\ :\\Longleftrightarrow\\ \\mathrm{left4}(s)=\\tfrac12.\n\\]\nFor \\(s\\in Z\\), this says that the nontrivial zero satisfies the critical-line condition.\n\\end{definition}\n"
+    }
+   },
+   "interpretation": "the predicate left4 s = 1/2 on complex numbers, with 1/2 real",
+   "difference": "v1 speaks of a zero in Z; v2 of every complex s"
+  },
+  {
+   "id": "projection-form",
+   "written": {
+    "v1": {
+     "lines": [
+      175,
+      184
+     ],
+     "file": "sources/rh_invariance_projection.tex",
+     "text": "\\begin{proposition}[Invariant--Projection Form]\nRH is equivalent to\n\\[\nZ=\\mathrm{left5}(Z).\n\\]\n\\end{proposition}\n\n\\begin{proof}\nBy definition, $\\mathrm{left5}(Z)$ is the subset of nontrivial zeros $s\\in Z$ satisfying $\\Re(s)=\\tfrac{1}{2}$. Therefore the statement $Z=\\mathrm{left5}(Z)$ is equivalent to the assertion that every nontrivial zero has real part $\\tfrac{1}{2}$, which is exactly RH.\n\\end{proof}\n"
+    },
+    "v2": {
+     "lines": [
+      83,
+      99
+     ],
+     "file": "sources/rh_invariance_projection_v2.tex",
+     "text": "\\begin{proposition}[Selection form of the Riemann Hypothesis]\nThe following statements are equivalent:\n\\begin{enumerate}[label=(\\roman*),leftmargin=2em]\n\\item Every \\(s\\in Z\\) has \\(\\Re(s)=\\tfrac12\\) (the conventional RH assertion).\n\\item Every \\(s\\in Z\\) satisfies \\(\\mathrm{lift5}(s)\\).\n\\item \\(Z=\\mathrm{left5}(Z)\\).\n\\end{enumerate}\n\\end{proposition}\n\\begin{proof}\nBy definition, \\(\\mathrm{lift5}(s)\\) is the condition \\(\\Re(s)=\\tfrac12\\), so (i) and (ii) are equivalent. Also \\(\\mathrm{left5}(Z)\\subseteq Z\\) by definition. Thus equality holds if and only if each element of \\(Z\\) belongs to \\(\\mathrm{left5}(Z)\\), which holds if and only if each element satisfies \\(\\Re(s)=\\tfrac12\\). Hence (i) and (iii) are equivalent.\n\\end{proof}\n\nThe displayed equality\n\\[\n\\boxed{Z=\\mathrm{left5}(Z)}\n\\]\nis therefore another expression of the RH proposition. Proving this equivalence does not prove that either equivalent assertion is true.\n"
+    }
+   },
+   "interpretation": "the proposition Z = left5(Z)",
+   "difference": "v1 calls the strip assertion exactly RH; v2 lists three equivalent statements. Neither names Mathlib's declaration as proved equivalent"
+  }
+ ]
+}

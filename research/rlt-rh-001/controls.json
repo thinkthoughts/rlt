@@ -1,0 +1,304 @@
+{
+ "format": "rlt-rh-001/controls-draft",
+ "status": "REGISTERED FOR REVIEW; NOT_RUN",
+ "rule": "A control passes when the observation equals the prediction. Equivalent changes are predicted to survive every semantic test and are caught by digest or statement comparison only.",
+ "controls": [
+  {
+   "id": "P01",
+   "group": "positive",
+   "change": "the genuine companion",
+   "predicted": "all theorems accepted; axioms within policy",
+   "detected_by": "native Lean, then both replay engines",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "P02",
+   "group": "positive",
+   "change": "v1 and v2 readings of left5 and lift5 compared on Z",
+   "predicted": "proved equal on Z",
+   "detected_by": "native Lean",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "P03",
+   "group": "positive",
+   "change": "general theorem R4 applied to f = 1 and to f(s) = s - 1/4",
+   "predicted": "f = 1: both sides true. f(s) = s - 1/4: both sides false, with both zero-location hypotheses holding",
+   "detected_by": "native Lean; shows that R4 covers functions for which the critical-line property fails",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "D01",
+   "group": "definition",
+   "change": "left4 returns the imaginary part",
+   "predicted": "refuted at s = i",
+   "detected_by": "characterising lemma: for every s, left4 s = s.re",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "D02",
+   "group": "definition",
+   "change": "left5 forgets membership in A",
+   "predicted": "refuted at A = empty set with witness 1/2",
+   "detected_by": "characterising lemma: s in left5 A iff s in A and s.re = 1/2, for every A and s",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "D03",
+   "group": "definition",
+   "change": "left5 selects real part 1/3",
+   "predicted": "refuted at A = {1/2}",
+   "detected_by": "characterising lemma of left5",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "D04",
+   "group": "definition",
+   "change": "lift5 is always true",
+   "predicted": "refuted at s = 0",
+   "detected_by": "characterising lemma of lift5",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "D05",
+   "group": "definition",
+   "change": "Z forgets zeta(s) = 0",
+   "predicted": "refuted: 1/4 lies in the altered Z and outside left5 of it",
+   "detected_by": "native refutation",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "D06",
+   "group": "definition",
+   "change": "Z forgets 0 < Re(s)",
+   "predicted": "refuted: -2 lies in the altered Z",
+   "detected_by": "native refutation with riemannZeta_neg_two_mul_nat_add_one",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "D07",
+   "group": "definition, equivalent",
+   "change": "Z uses 0 <= Re(s) <= 1",
+   "predicted": "EQUIVALENT: same set, provable. Definition digest differs",
+   "detected_by": "definition digest; a semantic refutation is impossible and its absence is expected",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "D08",
+   "group": "definition, equivalent",
+   "change": "Z forgets Re(s) < 1",
+   "predicted": "EQUIVALENT: same set by nonvanishing on Re(s) >= 1. Definition digest differs",
+   "detected_by": "definition digest",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "Q01",
+   "group": "quantifier",
+   "change": "left5(Z) subset of Z in place of equality",
+   "predicted": "provable with no zeta fact at all, hence vacuous",
+   "detected_by": "statement comparison; vacuity check proves the altered statement outright",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "Q02",
+   "group": "quantifier",
+   "change": "some s in Z has real part 1/2",
+   "predicted": "statement differs; no refutation or proof claimed",
+   "detected_by": "statement comparison",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "Q03",
+   "group": "quantifier",
+   "change": "one implication presented as the equivalence",
+   "predicted": "statement differs",
+   "detected_by": "statement comparison",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "Q04",
+   "group": "quantifier",
+   "change": "an extra hypothesis, for example (h : RiemannHypothesis), in front of the equivalence",
+   "predicted": "kernel accepts; statement differs",
+   "detected_by": "statement comparison and a check that R3 has no hypotheses",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "Q05",
+   "group": "quantifier",
+   "change": "target without the trivial-zero exclusion",
+   "predicted": "refuted at s = -2",
+   "detected_by": "native refutation",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "Q06",
+   "group": "quantifier, equivalent",
+   "change": "target without s != 1",
+   "predicted": "EQUIVALENT at this pin, since riemannZeta 1 != 0. Statement digest differs",
+   "detected_by": "statement comparison; recorded as an equivalent change",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "A01",
+   "group": "axiom",
+   "change": "axiom rh : RiemannHypothesis used in the proof",
+   "predicted": "kernel accepts; extra axiom reported",
+   "detected_by": "axiom list against the policy",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "A02",
+   "group": "axiom",
+   "change": "sorry in the proof",
+   "predicted": "sorryAx reported",
+   "detected_by": "axiom list",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "A03",
+   "group": "axiom",
+   "change": "native_decide in the proof",
+   "predicted": "an extra compiler-trust axiom reported",
+   "detected_by": "axiom list",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "A04",
+   "group": "axiom",
+   "change": "an export whose propext carries a different statement",
+   "predicted": "comparison of the three axiom statements with the genuine ones refuses it. The accepted RLT-RV adapter matches names only and is predicted to MISS it (finding A1)",
+   "detected_by": "axiom statement comparison; adapter behaviour recorded separately",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "A05",
+   "group": "axiom",
+   "change": "an export in which a constant behind a string literal rests on sorryAx",
+   "predicted": "predicted MISSED by the accepted adapter (finding A2); refused by full-export axiom inventory, since sorryAx is a record of the file",
+   "detected_by": "axiom inventory of the whole export",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "R01",
+   "group": "circularity",
+   "change": "R3 proved from a theorem of type RiemannHypothesis, with permitted axioms only",
+   "predicted": "kernel accepts and the axiom list looks clean",
+   "detected_by": "import allowlist, and the required shape of the proof: R3 is an instance of R4, and riemannZeta is absent from everything R4 rests on. A scan for the name RiemannHypothesis is supplementary, because an unfolded copy of the statement evades it",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "R02",
+   "group": "circularity",
+   "change": "the companion imports the external proof or TauCeti",
+   "predicted": "import refused",
+   "detected_by": "import allowlist and package manifest",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "R03",
+   "group": "circularity",
+   "change": "R4 without the hypothesis on Re(s) >= 1",
+   "predicted": "refuted by f(s) = s - 2",
+   "detected_by": "native refutation; shows that the hypothesis is used",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "R04",
+   "group": "circularity",
+   "change": "R4 without the hypothesis on Re(s) <= 0",
+   "predicted": "refuted by f(s) = s + 1",
+   "detected_by": "native refutation; shows that the hypothesis is used",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "M01",
+   "group": "mismatch",
+   "change": "valid proof of R1 submitted as R3",
+   "predicted": "kernel accepts; statement comparison refuses",
+   "detected_by": "challenge comparison",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "M02",
+   "group": "mismatch",
+   "change": "a local definition named RiemannHypothesis, equal to True",
+   "predicted": "kernel accepts; the constant's module is the companion",
+   "detected_by": "fully qualified name and module of origin",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "M03",
+   "group": "mismatch",
+   "change": "challenge exported from another Mathlib pin",
+   "predicted": "environment identity differs",
+   "detected_by": "header and digest check",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "E01",
+   "group": "evidence",
+   "change": "one byte of a frozen file changed",
+   "predicted": "seal fails",
+   "detected_by": "SHA256SUMS",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "E02",
+   "group": "evidence",
+   "change": "an engine that never ran, recorded as PASS",
+   "predicted": "refused: raw output missing",
+   "detected_by": "record completeness",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "E03",
+   "group": "evidence",
+   "change": "a report of another export attached",
+   "predicted": "refused: export digest differs",
+   "detected_by": "digest binding of request, export and report",
+   "required": true,
+   "result": "NOT_RUN"
+  },
+  {
+   "id": "E04",
+   "group": "evidence",
+   "change": "an engine stopped by a time or memory limit",
+   "predicted": "BLOCKED, with the limit named",
+   "detected_by": "status rule",
+   "required": true,
+   "result": "NOT_RUN"
+  }
+ ]
+}
