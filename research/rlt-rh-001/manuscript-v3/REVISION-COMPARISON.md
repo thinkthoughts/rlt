@@ -1,13 +1,14 @@
 # Version 3: revision comparison
 
-2026-12-31. **DRAFT FOR AUTHOR REVIEW. Unpublished and unregistered.** Base: `main` at `deb7485f1ee8e0cc8119ec158bdd59569ef3f939`.
+2026-12-31. **FROZEN PUBLICATION CANDIDATE. Independent review: PENDING. Unregistered and undeployed.** Base: `main` at `deb7485f1ee8e0cc8119ec158bdd59569ef3f939`.
 
 | File | Content |
 |---|---|
 | [rh_invariance_projection_v3.tex](rh_invariance_projection_v3.tex) | version 3 source |
-| [rh_invariance_projection_v3.pdf](rh_invariance_projection_v3.pdf) | version 3, 11 pages |
+| [rh_invariance_projection_v3.pdf](rh_invariance_projection_v3.pdf) | version 3, 12 pages |
 | [v2-v3-marked.pdf](v2-v3-marked.pdf) | version 2 to 3 marked up by latexdiff 1.4.1a: additions in blue sans serif, deletions in small red type |
-| [SHA256SUMS](SHA256SUMS) | digests of the files above and of this one |
+| [supplementary/](supplementary/) | developer Lean checks, separate from S6 acceptance; committed first, at `ff1381936689254d32b8ccafcd48d2c5fdf80c1b` |
+| [SHA256SUMS](SHA256SUMS) | manifest: digests of every other file in this folder |
 
 Versions 1 and 2 stay in [../sources/](../sources/) with their sealed digests. Version 2 remains the source of record for R0 to R4.
 
@@ -15,13 +16,14 @@ Versions 1 and 2 stay in [../sources/](../sources/) with their sealed digests. V
 
 | Version 2 | Version 3 | Change |
 |---|---|---|
+| Empty author field | Byline | Dan Hawkley, with a footnote naming Claude and ChatGPT assistance |
 | Abstract | Abstract | R3, the bridge, idempotence and verification status added; the "correspondence task" sentence replaced |
 | 1 Introduction | 1 | "The main result here is" became "The selection form in Section 4 is"; a paragraph and a table of support per result added |
 | 2 Definitions | 2 | **text unchanged**; Definitions 2.1 to 2.3 keep their numbers |
 | 3 Projection and Complex Constraints | 3 | text unchanged |
 | 4 The RH Equivalence | 4 | text unchanged; Proposition 4.1 keeps its number |
 | – | **5 Idempotence and the RH-Specific Fixed Point** | new, from Math Note 01 |
-| – | **6 The Bridge to Mathlib's `RiemannHypothesis`** | new: target, N1 and N2, R4, need for each premise, R3 |
+| – | **6 The Bridge to Mathlib's `RiemannHypothesis`** | new: target, N1 and N2, R4, the effect of dropping either registered premise, R3 |
 | 5 Prime Factorization and the Euler Product | 7 | text unchanged |
 | 6 Symmetry of Nontrivial Zeros | 8 | text unchanged; "Section 4" is now a live reference |
 | 7 Prime-Exclusion Products | 9 | text unchanged; Lemmas 7.1 and 7.2 are now 9.1 and 9.2 |
@@ -31,6 +33,7 @@ Versions 1 and 2 stay in [../sources/](../sources/) with their sealed digests. V
 | – | **13 Retained Verification Limitations** | new, 18 items |
 | – | **14 Reproducibility** | new |
 | 10 Conclusion | 15 | rewritten around the completed correspondence |
+| – | **Attribution** (unnumbered) | new: author's responsibility, and the contributions of Claude and ChatGPT |
 
 ## Version 1 to version 2, for context
 
@@ -48,14 +51,31 @@ Version 2 extended `left5` from `Z` to every `A ⊆ ℂ` and `lift5` from zeros 
 | Limitations | 13 | ACCEPTANCE.md, S7-ACCEPTANCE.md, REPORT.md, REGISTRATION.md |
 | Reproducibility | 14 | REPLAY.md; ACCEPTANCE.md |
 
-## For the author to decide
+## Review draft to candidate
 
-1. **Remark 6.2 is a new observation.** It reads off the accepted proof that only one direction of N2 is used and that `s ≠ 1` is unused there. The registered premises are stated in full. Keep or remove it.
-2. **Items 17 and 18 of Section 13 add disclosures.** They say that the replay operator also directed the work and confirmed the interpretations, that replay by a party outside the project has not been recorded, and that version 3 was drafted with Claude. Section 12.1 defines "independent" accordingly.
-3. **The external Lean proof of RH** is mentioned once (Section 13, item 5) as unused and unassessed. Confirm that this is the wording you want in print.
-4. **The author field is empty**, as in versions 1 and 2. Supply a byline if you want one.
-5. **The date line** reads "Draft for author review". Remove that line on approval.
-6. **Registration.** Version 3 has no entry in `sources/registry.yaml`. Adding one changes the registry digest pinned in the binary and the golden inventory counts, so it needs its own reviewed change.
+The review draft is commit `811c660908d61d35512c291d97021e34e3ad41ea`. The author's decisions of 2026-12-31 led to these changes.
+
+| Decision | Change |
+|---|---|
+| Keep Remark 6.2 | text unchanged |
+| Keep the independence disclosures | kept in 12.1 and in Section 13, item 17, which now also says that the operator is the author; item 18 updated |
+| Byline and AI attribution | author line, footnote, PDF metadata and Attribution section |
+| Rename Section 6.3 | now "Dropping either registered premise can break the general bridge"; its closing text says that a premise is dropped whole, and how this fits with Remark 6.2 |
+| Preserve N1 and N2 | Section 6.2 unchanged, N2 as the full biconditional |
+| External RH reference | item 5 names it as a separate research record by Levent Alpöge with Claude, pinned at a fork commit, unused and unassessed |
+| Shared AI authorship | item 17 now says shared Claude assistance |
+| Exporter dependency | 12.1 and item 10: native Lean checks declarations directly; OxiLean and Nanoda both read files from Lean's exporter; all three depend on Lean's elaborator and Mathlib. Item 11 notes that the audit reads the exports too |
+| Scratch Lean checks | preserved in `supplementary/`, restated in their own namespace and rerun; cited in Section 1, item 3 and Section 14 as developer evidence |
+| Draft marker | removed from the title page, so that the reviewed bytes can be the published bytes |
+
+## For the independent reviewer
+
+1. Read Sections 5, 6 and 11 against `Defs.lean`, `Basic.lean`, `Bridge.lean` and `Controls/Indicator.lean`.
+2. Read Sections 12 and 13 against both acceptance records, looking for any limitation dropped or softened.
+3. Judge Remark 6.2 as a reading of the accepted proof. It is outside the twelve statements.
+4. Record the verdict in a separate file. This candidate asserts none.
+
+Registration comes afterwards, as its own reviewed change: a new entry in `sources/registry.yaml` alters the registry digest pinned in the binary and the golden inventory counts.
 
 ## Drafting checks
 
@@ -63,7 +83,7 @@ Developer checks made while drafting. They add nothing to the S6 or S7-R1 accept
 
 - The text of every section marked unchanged was compared with version 2 by script.
 - The short build commands of Section 14 were run at `e558a76`: statement seals matched and `lake build` succeeded.
-- Theorem 5.1, Corollary 5.2, the example in Remark 5.3 and the observation in Remark 6.2 also passed a scratch Lean check. That file is outside this repository, and the manuscript continues to describe idempotence as proved by hand.
+- Theorem 5.1, Corollary 5.2, Remark 5.3 and Remark 6.2 passed one native Lean run; see [supplementary/](supplementary/).
 - The PDF was built twice with identical bytes: `SOURCE_DATE_EPOCH=1798779600 FORCE_SOURCE_DATE=1 latexmk -pdf rh_invariance_projection_v3.tex`. Other TeX installations may give other bytes.
 
 Prepared by Claude (Anthropic) at the direction of Dan Hawkley.

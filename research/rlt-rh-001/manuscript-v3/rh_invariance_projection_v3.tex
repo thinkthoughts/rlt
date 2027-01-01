@@ -14,7 +14,8 @@
 \usepackage{hyperref}
 
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
-  pdftitle={A Structural Reformulation of the Riemann Hypothesis via Invariance and Projection, version 3}}
+  pdftitle={A Structural Reformulation of the Riemann Hypothesis via Invariance and Projection, version 3},
+  pdfauthor={Dan Hawkley}}
 
 % Record links: every permalink names a full commit.
 \newcommand{\rltblob}{https://github.com/thinkthoughts/rlt/blob}
@@ -23,8 +24,8 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \title{A Structural Reformulation of the Riemann Hypothesis via Invariance and Projection}
-\author{}
-\date{Version 3 --- December 31, 2026\\[2pt]\normalsize Draft for author review}
+\author{Dan Hawkley\thanks{Prepared with assistance from Claude (Anthropic) and ChatGPT (OpenAI); see \hyperref[sec:attribution]{Attribution}.}}
+\date{Version 3 --- December 31, 2026}
 
 \newtheorem{proposition}{Proposition}[section]
 \newtheorem{theorem}[proposition]{Theorem}
@@ -54,7 +55,7 @@ Result & Support \\
 \midrule
 Selection form (Proposition~\ref{prop:selection}), bridge (Theorem~\ref{thm:bridge}), correspondence with Mathlib (Theorem~\ref{thm:R3}) & Proof in the text, and Lean statements R0--R4 accepted on independent replay with the scope of Section~\ref{sec:verification} \\
 \addlinespace
-Idempotence (Theorem~\ref{thm:idem}) and Corollary~\ref{cor:fixed} & Proof in the text only; separate from the twelve replayed Lean statements \\
+Idempotence (Theorem~\ref{thm:idem}) and Corollary~\ref{cor:fixed} & Proof in the text, with a supplementary developer check in Lean that is separate from the twelve replayed statements \\
 \addlinespace
 Euler product, zero symmetry, prime-exclusion densities (Sections~\ref{sec:euler}--\ref{sec:density}) & Standard mathematics, given as context; outside the Lean companion \\
 \bottomrule
@@ -236,7 +237,8 @@ As in Proposition~\ref{prop:selection}, \(Z_f=\mathrm{left5}(Z_f)\) holds if and
 The first direction uses neither premise. The second uses N1 and the implication \(f(s)=0\Rightarrow s\in T\) from N2. The reverse implication in N2, that \(f\) vanishes on \(T\), belongs to the registered premise and is satisfied by \(\zeta\), although the argument does not call on it. The hypothesis \(s\ne1\) is likewise unused in the second direction, because N1 already covers \(s=1\).
 \end{remark}
 
-\subsection{Each premise is needed}
+\subsection{Dropping either registered premise can break the general bridge}
+\label{sec:drop}
 Theorem~\ref{thm:bridge} is a statement about all functions, including functions whose strip zeros leave the critical line. The registered controls exhibit this with functions \(f_a\) equal to \(0\) on \(T\cup\{a\}\) and \(1\) elsewhere:
 \begin{center}
 \begin{tabular}{@{}lcccccc@{}}
@@ -250,7 +252,7 @@ Zero set & N1 & N2 & \(Z_f=\mathrm{left5}(Z_f)\) & \(\mathrm M(f)\) & Equivalenc
 \bottomrule
 \end{tabular}
 \end{center}
-The second row shows that the bridge carries no assumption that zeros lie on the critical line. The last two rows show that the theorem becomes false when either premise is dropped.
+The second row shows that the bridge carries no assumption that zeros lie on the critical line. In each of the last two rows one registered premise holds, the other fails, and the equivalence fails with it. Theorem~\ref{thm:bridge} therefore becomes false as a statement about all \(f\) when either registered premise is dropped whole. This is compatible with Remark~\ref{rem:premises}, which concerns how much of N2 the proof uses.
 
 \subsection{The exact correspondence}
 Both premises are existing Mathlib theorems for \leanname{riemannZeta}:
@@ -404,7 +406,7 @@ A registry record fixes the identity of a source and checks its quoted excerpts.
 \subsection{S6: formal correspondence and replay}
 The S6 verdict, dated December 29, 2026, is \textbf{accepted, scope-qualified}: formal correspondence and independent replay only. The operator, Dan Hawkley, ran the replay on a separate server from a clean detached checkout of the frozen candidate, with Lean 4.37.1 and the pinned Mathlib commit of Section~\ref{sec:bridge}. Here \emph{independent} means executed by an operator other than the developer of the companion, on another machine; Section~\ref{sec:limits} states the relationships between the roles.
 
-Native build, audit, challenge and control stages exited with status 0. Two further checkers replayed the exported proofs:
+Native build, audit, challenge and control stages exited with status 0. Native Lean elaborates the source files and checks the resulting declarations in its own kernel. Two further checkers, OxiLean and Nanoda, replayed those declarations from files written by Lean's exporter:
 \begin{center}
 \begin{tabular}{@{}lrr@{}}
 \toprule
@@ -430,15 +432,15 @@ The S7-R1 verdict of the same date is \textbf{accepted, scope-qualified}: source
 
 \section{Retained Verification Limitations}
 \label{sec:limits}
-The acceptances above hold together with the following limitations. Items 1--16 are carried over from the RLT-RH-001 records; items 17 and 18 restate the recorded roles and add disclosures for this version.
+The acceptances above hold together with the following limitations. Items 1--16 are carried over from the RLT-RH-001 records; items 17 and 18 restate the recorded roles and add disclosures for this version. Item 3 also describes the supplementary checks made for this version.
 
 \paragraph{Scope of the result.}
 \begin{enumerate}[leftmargin=2em,series=limits]
 \item R3 is an equivalence. The truth of RH lies outside this work, and no claim is made that either side of R3 is true.
 \item R3 concerns Mathlib's declaration at the pinned commit. The registration compared the text of that declaration at other Mathlib revisions; equality of the elaborated terms across revisions is unchecked.
-\item Theorem~\ref{thm:idem}, Corollary~\ref{cor:fixed} and the example in Section~\ref{sec:idem} are proved by hand. They are outside the twelve replayed statements.
+\item Theorem~\ref{thm:idem}, Corollary~\ref{cor:fixed} and the example in Section~\ref{sec:idem} are proved by hand in the text. \href{\rltblob/ff1381936689254d32b8ccafcd48d2c5fdf80c1b/research/rlt-rh-001/manuscript-v3/supplementary/README.md}{Supplementary Lean checks} of these results and of Remark~\ref{rem:premises} are developer evidence from one native Lean run. They are outside the twelve replayed statements and outside the S6 and S7-R1 acceptances.
 \item The RLT kernel was neither extended nor used to check R3, since complex numbers and \(\zeta\) lie outside its logic.
-\item A separately developed Lean proof of Mathlib's \texttt{RiemannHypothesis} is listed in the registration as an external source. It was neither used nor replayed here, lends no support to R3, and is not assessed in this manuscript.
+\item The Lean proof of Mathlib's \texttt{RiemannHypothesis} by Levent Alp\"oge with Claude is a separate research record, with its own statement, sources and verification history. The registration pins it only as an external source, at commit \href{https://github.com/thinkthoughts/riemann-hypothesis-rlt/tree/8c828edadfd659acdec2107f13ecf010284f919a}{\nolinkurl{8c828edadfd659acdec2107f13ecf010284f919a}} of a fork. RLT-RH-001 neither used nor replayed it, R3 draws no support from it, and this manuscript makes no assessment of it.
 \end{enumerate}
 
 \paragraph{Open or negative verdicts.}
@@ -451,8 +453,8 @@ The acceptances above hold together with the following limitations. Items 1--16 
 
 \paragraph{Limits of the evidence.}
 \begin{enumerate}[leftmargin=2em,resume=limits]
-\item All engines share Lean's elaborator, its exporter and the Mathlib dependencies. Their agreement is evidence within those shared parts.
-\item The declaration audit was written for this work and has had no general independent validation. Its literal-dependency and record-name representations are not complete adversarial assurance.
+\item Native Lean verification, OxiLean and Nanoda all depend on Lean's elaborator and on Mathlib. OxiLean and Nanoda share a further dependency: both read files written by the same Lean exporter, so their results also rest on the fidelity of that export to the source. Native Lean checks the declarations directly, without the exporter. Agreement among the three is evidence within these shared parts.
+\item The declaration audit, which also reads the exported files, was written for this work and has had no general independent validation. Its literal-dependency and record-name representations are not complete adversarial assurance.
 \item Lean's comparator was run without its sandbox.
 \item Control M02 uses an explicitly amended fixture, because proving the registered one would have proved RH. Control R01 tests its clean-axiom case on an elementary true statement as a proxy. The first developer run matched 17 of 33 controls owing to runner faults; that run and the later repairs are preserved.
 \item The coverage check is supplementary evidence for the three exports, not a general proof of checker completeness. The large exports are retained by the operator and are absent from the uploaded archive, so the roster comparison itself cannot be rerun from that archive.
@@ -462,8 +464,8 @@ The acceptances above hold together with the following limitations. Items 1--16 
 
 \paragraph{Roles and AI assistance.}
 \begin{enumerate}[leftmargin=2em,resume=limits]
-\item The Lean companion, its replay and audit tools, and the developer report were written with Claude (Anthropic) under the direction of Dan Hawkley, who also confirmed the manuscript's interpretations and operated the replay. The evidence review and the coverage check were assisted by ChatGPT (OpenAI). Replay by a party outside the project has not been recorded. The external RH proof named above was also made with Claude, so the two share AI authorship.
-\item This version was drafted with Claude from the accepted records and is subject to the author's review.
+\item The Lean companion, its replay and audit tools, and the developer report were written with Claude (Anthropic) under the direction of Dan Hawkley, the author of this manuscript, who also confirmed its registered interpretations and operated the replay. The evidence review and the coverage check were assisted by ChatGPT (OpenAI). Replay by a party outside the project has not been recorded. The external research record of item 5 also had Claude's assistance. This shared Claude assistance should be weighed when the two records are compared.
+\item This version was drafted with Claude from the accepted records and revised at the author's direction. It is a later exposition of those records and has no acceptance record of its own.
 \end{enumerate}
 
 \section{Reproducibility}
@@ -482,6 +484,7 @@ S6 acceptance & \rltcommit{6603f3780817bebddbff7a82828c451d7dfde558}\\
 S7-R1 tested candidate & \rltcommit{8f08d4807a98dc776f754242bd6b698b1bec83ec}\\
 S7-R1 merge & \rltcommit{c7bd38be641d60efa201fd763fe27d73e2707774}\\
 Accepted records used here & \rltcommit{deb7485f1ee8e0cc8119ec158bdd59569ef3f939}\\
+Supplementary checks (developer) & \rltcommit{ff1381936689254d32b8ccafcd48d2c5fdf80c1b}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -506,5 +509,11 @@ The operator's S6 archive, \nolinkurl{RLT-RH-001-vps-acceptance.tar.gz}, has SHA
 
 \section{Conclusion}
 With \(Z\) and \(\mathrm{left5}\) as explicitly defined, the set equality \(Z=\mathrm{left5}(Z)\) is equivalent to the conventional Riemann Hypothesis. The Lean theorem R3 identifies it with Mathlib's \texttt{RiemannHypothesis} exactly, through a general bridge that isolates the two zero-location facts the passage requires. The operator \(\mathrm{left5}\) is idempotent on every set; whether \(Z\) is one of its fixed points is the question RH asks. The projection, selection, and satisfaction vocabulary makes the quantification and critical-line constraint visible. Prime factorization, the Euler product, zero symmetry, and prime-exclusion densities supply separate mathematical context, without being treated as a derivation of RH. The correspondence has been accepted on independent replay within a stated scope, and the limitations of Section~\ref{sec:limits} mark the verification work that remains.
+
+\section*{Attribution}
+\phantomsection\label{sec:attribution}
+Dan Hawkley is the author of this manuscript and takes responsibility for its content. He directed the work, made the recorded decisions and operated the S6 and S7-R1 replays.
+
+\emph{Claude (Anthropic)} assisted with the registration, the Lean companion, its replay and audit tools, the developer report, the supplementary checks, and the drafting and typesetting of this version. \emph{ChatGPT (OpenAI)} assisted with the S6 evidence review and with the design of the supplementary coverage check. Assistance from either system is not independent verification, and responsibility rests with the author.
 
 \end{document}
