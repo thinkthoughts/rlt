@@ -1,6 +1,6 @@
 # Version 3: revision comparison
 
-2026-12-31. **FROZEN PUBLICATION CANDIDATE. Independent review: PENDING. Unregistered and undeployed.** Base: `main` at `deb7485f1ee8e0cc8119ec158bdd59569ef3f939`.
+2026-12-31. **FROZEN PUBLICATION CANDIDATE, revision 2. Final acceptance: PENDING. Unregistered and undeployed.** Base: `main` at `deb7485f1ee8e0cc8119ec158bdd59569ef3f939`.
 
 | File | Content |
 |---|---|
@@ -51,7 +51,7 @@ Version 2 extended `left5` from `Z` to every `A ⊆ ℂ` and `lift5` from zeros 
 | Limitations | 13 | ACCEPTANCE.md, S7-ACCEPTANCE.md, REPORT.md, REGISTRATION.md |
 | Reproducibility | 14 | REPLAY.md; ACCEPTANCE.md |
 
-## Review draft to candidate
+## Review draft to first candidate
 
 The review draft is commit `811c660908d61d35512c291d97021e34e3ad41ea`. The author's decisions of 2026-12-31 led to these changes.
 
@@ -68,7 +68,19 @@ The review draft is commit `811c660908d61d35512c291d97021e34e3ad41ea`. The autho
 | Scratch Lean checks | preserved in `supplementary/`, restated in their own namespace and rerun; cited in Section 1, item 3 and Section 14 as developer evidence |
 | Draft marker | removed from the title page, so that the reviewed bytes can be the published bytes |
 
-## For the independent reviewer
+## First candidate to revision 2
+
+The first candidate is commit `7151c2cd05d50e02b15ac99fd14468ae21da5bba`, preserved in this branch's history. Its manifest has SHA-256 `39d16b0937c1a6294cb771099f6462f56544b11ef5a6fb8839ec876e9fad690b` and its PDF `882ef3c5e4a33e1702970b974e72ec15fe16eb0c41936efc75ce17fbf8fd5080`.
+
+The author confirmed the byline and author responsibility, and supplied the wider account of ChatGPT's assistance. Three passages changed; Sections 1 to 12, 14 and 15 are byte-identical in the LaTeX source.
+
+| Passage | Change |
+|---|---|
+| Attribution | ChatGPT's assistance now includes Math Note 01, the S7 source registration and regression review, and the editorial review of version 3, conducted independently of Claude; a new paragraph separates AI-assisted review from independent machine verification |
+| Section 13, item 17 | the same S7 and Math Note 01 assistance, with the same distinction |
+| Section 13, item 18 | names the editorial review; "has no acceptance record of its own" became "Any review or acceptance of this version is recorded separately from S6 and S7-R1", which stays true after acceptance |
+
+## For the final reviewer
 
 1. Read Sections 5, 6 and 11 against `Defs.lean`, `Basic.lean`, `Bridge.lean` and `Controls/Indicator.lean`.
 2. Read Sections 12 and 13 against both acceptance records, looking for any limitation dropped or softened.

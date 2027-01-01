@@ -464,8 +464,8 @@ The acceptances above hold together with the following limitations. Items 1--16 
 
 \paragraph{Roles and AI assistance.}
 \begin{enumerate}[leftmargin=2em,resume=limits]
-\item The Lean companion, its replay and audit tools, and the developer report were written with Claude (Anthropic) under the direction of Dan Hawkley, the author of this manuscript, who also confirmed its registered interpretations and operated the replay. The evidence review and the coverage check were assisted by ChatGPT (OpenAI). Replay by a party outside the project has not been recorded. The external research record of item 5 also had Claude's assistance. This shared Claude assistance should be weighed when the two records are compared.
-\item This version was drafted with Claude from the accepted records and revised at the author's direction. It is a later exposition of those records and has no acceptance record of its own.
+\item The Lean companion, its replay and audit tools, and the developer report were written with Claude (Anthropic) under the direction of Dan Hawkley, the author of this manuscript, who also confirmed its registered interpretations and operated the replay. The S6 evidence review, the coverage check, Math Note 01, and the S7 source registration and regression review were assisted by ChatGPT (OpenAI). These reviews are AI-assisted reading, distinct from the machine verification of Section~\ref{sec:verification}. Replay by a party outside the project has not been recorded. The external research record of item 5 also had Claude's assistance. This shared Claude assistance should be weighed when the two records are compared.
+\item This version was drafted with Claude from the accepted records and revised at the author's direction, following an editorial review assisted by ChatGPT. It is a later exposition of those records. Any review or acceptance of this version is recorded separately from S6 and S7-R1.
 \end{enumerate}
 
 \section{Reproducibility}
@@ -514,6 +514,8 @@ With \(Z\) and \(\mathrm{left5}\) as explicitly defined, the set equality \(Z=\m
 \phantomsection\label{sec:attribution}
 Dan Hawkley is the author of this manuscript and takes responsibility for its content. He directed the work, made the recorded decisions and operated the S6 and S7-R1 replays.
 
-\emph{Claude (Anthropic)} assisted with the registration, the Lean companion, its replay and audit tools, the developer report, the supplementary checks, and the drafting and typesetting of this version. \emph{ChatGPT (OpenAI)} assisted with the S6 evidence review and with the design of the supplementary coverage check. Assistance from either system is not independent verification, and responsibility rests with the author.
+\emph{Claude (Anthropic)} assisted with the registration, the Lean companion, its replay and audit tools, the developer report, the supplementary checks, and the drafting and typesetting of this version. \emph{ChatGPT (OpenAI)} assisted with the S6 evidence review, the design of the supplementary coverage check, Math Note 01, the S7 source registration and regression review, and an editorial review of this version, conducted independently of Claude, with recommendations for its revision.
+
+\emph{AI-assisted review and machine verification are different kinds of evidence.} The reviews named here are readings of records and text made with an AI system. Independent machine verification, in the sense of Section~\ref{sec:verification}, means the S6 execution of native Lean, OxiLean and Nanoda by the operator on fixed inputs. The S7-R1 regression run is likewise an execution, testing the registry and software rather than the mathematics. Assistance from Claude or ChatGPT counts as neither, and responsibility rests with the author.
 
 \end{document}
