@@ -1,7 +1,7 @@
 # RLT-RH-001 — manuscript version 3 acceptance
 
 **Date:** 2026-12-31  
-**Verdict:** ACCEPTED BY THE AUTHOR, **conditional on successful CI completion** for the accepted commit.  
+**Verdict:** ACCEPTED BY THE AUTHOR, conditional on successful CI completion for the accepted commit; **condition met, acceptance in effect.**  
 **Accepted by:** Dan Hawkley, author. Recorded by Claude (Anthropic) at his direction.  
 **Accepted commit:** [`3e5094f2bc36dbf7363992bccf43d4b1683782af`](https://github.com/thinkthoughts/rlt/commit/3e5094f2bc36dbf7363992bccf43d4b1683782af), candidate revision 2.  
 **Preserved predecessor:** [`7151c2cd05d50e02b15ac99fd14468ae21da5bba`](https://github.com/thinkthoughts/rlt/commit/7151c2cd05d50e02b15ac99fd14468ae21da5bba), first candidate.
@@ -10,7 +10,9 @@
 
 The acceptance takes effect when push run [53095194228](https://github.com/thinkthoughts/rlt/actions/runs/53095194228), at the accepted commit, completes with conclusion `success`. Any other conclusion leaves the condition unmet and returns the candidate to the author.
 
-**Status when this record was written (2026-12-31, 22:45 Denver time): run in progress, condition open.** The run page holds the outcome.
+**Outcome: condition MET.** The run completed with conclusion `success` on 2026-12-31 at 23:36 Denver time (2027-01-01T06:36:55Z). Its `check` and `gdt-comparison` jobs succeeded; the schedule-only `source-provenance` job was skipped as configured, which is not a pass. The acceptance is in effect from that time.
+
+**Chronology.** This record was first committed at `7fc269a` while the run was in progress, with the condition open. That text gave its time of writing as 22:45; the correct time was about 22:39. This section was updated after the run completed.
 
 ## Accepted files
 
