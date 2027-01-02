@@ -1743,7 +1743,7 @@ pub fn chem_report(root: &Path, written: &str, conv_id: &str) -> Report {
 /// untagged, retagged to another reading point, or newly cited only through a
 /// reviewed code change. Update it with the digest `rlt validate` prints.
 pub const PINNED_REGISTRY_SHA: &str =
-    "773eb2570d5774016b4f3c370a834f4d310cb88f271e01c707b5f6cbd1e1fcaa";
+    "ae3b59fe73374e5fd5d4a0ea724f155d8d69935088961ab879964b789676b8da";
 
 /// Canonical digest of the registry: for every source (in id order) its id,
 /// status and location, then each excerpt's text, `defines` and `split`, one

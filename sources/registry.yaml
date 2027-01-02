@@ -420,3 +420,18 @@ sources:
     excerpts:
       - "\\boxed{P(P(A))=P(A).}"
       - "\\boxed{Z=P(Z).}"
+
+  - id: RLT-RH-001-MANUSCRIPT-V3
+    title: "A Structural Reformulation of the Riemann Hypothesis via Invariance and Projection, v3"
+    location: "https://github.com/thinkthoughts/rlt/blob/3e5094f2bc36dbf7363992bccf43d4b1683782af/research/rlt-rh-001/manuscript-v3/rh_invariance_projection_v3.tex"
+    commit: "3e5094f2bc36dbf7363992bccf43d4b1683782af"
+    status: "available"
+    note: "Later exposition of the S6 and S7-R1 records, outside both test subjects; V2 remains the source of record for the Lean statements. SHA-256 8f5db4fe42f66fbef6808ed5be919a0e1deb12ff23dda308a5bfcb08c4256878. Author's decision: research/rlt-rh-001/V3-ACCEPTANCE.md. Idempotence is hand-proved; R3 is an equivalence and proves neither side."
+    excerpts:
+      - "\\mathrm{left5}(A):=\\{s\\in A:\\mathrm{left4}(s)=\\tfrac12\\}."
+      - "\\mathrm{left5}(\\mathrm{left5}(A))=\\mathrm{left5}(A)."
+      - "\\mathrm{N1}(f):&\\quad\\text{for every } s \\text{ with } \\Re(s)\\ge1,\\quad f(s)\\ne0;\\\\"
+      - "\\mathrm{N2}(f):&\\quad\\text{for every } s \\text{ with } \\Re(s)\\le0,\\quad f(s)=0\\iff s\\in T."
+      - "Z_f=\\mathrm{left5}(Z_f)\\iff\\mathrm M(f)."
+      - "Z=\\mathrm{left5}(Z)\\iff\\textnormal{\\texttt{RiemannHypothesis}}."
+      - "\\item R3 is an equivalence. The truth of RH lies outside this work, and no claim is made that either side of R3 is true."

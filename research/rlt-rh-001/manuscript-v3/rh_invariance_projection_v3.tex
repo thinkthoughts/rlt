@@ -1,0 +1,521 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{alltt}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={A Structural Reformulation of the Riemann Hypothesis via Invariance and Projection, version 3},
+  pdfauthor={Dan Hawkley}}
+
+% Record links: every permalink names a full commit.
+\newcommand{\rltblob}{https://github.com/thinkthoughts/rlt/blob}
+\newcommand{\rltcommit}[1]{\href{https://github.com/thinkthoughts/rlt/commit/#1}{\nolinkurl{#1}}}
+\newcommand{\leanname}[1]{{\normalfont\nolinkurl{#1}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{A Structural Reformulation of the Riemann Hypothesis via Invariance and Projection}
+\author{Dan Hawkley\thanks{Prepared with assistance from Claude (Anthropic) and ChatGPT (OpenAI); see \hyperref[sec:attribution]{Attribution}.}}
+\date{Version 3 --- December 31, 2026}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We express the Riemann Hypothesis (RH) as a set equality obtained by selecting the nontrivial zeros of the Riemann zeta function that satisfy a real-part constraint. The notation \(\mathrm{left4}\), \(\mathrm{left5}\), and \(\mathrm{lift5}\) makes explicit the distinction between projecting a complex number, selecting members of a set, and asserting satisfaction of a constraint. The resulting equivalence with the conventional formulation of RH follows directly from the definitions; it does not prove RH. Version 3 reports an exact Lean correspondence, \(Z=\mathrm{left5}(Z)\leftrightarrow\texttt{RiemannHypothesis}\), with the declaration in Mathlib, obtained from a general bridge theorem whose two zero-location premises are stated explicitly. It proves that \(\mathrm{left5}\) is idempotent on every set of complex numbers and separates that unconditional identity from the RH-specific fixed-point condition \(Z=\mathrm{left5}(Z)\). We also record the Euler product, the symmetry of nontrivial zeros, and a finite-versus-unbounded prime-exclusion density comparison, distinguishing these established facts from the proposed interpretive vocabulary of invariance and projection. Finally, we report the source registration, the scope-qualified independent replay, and the verification limitations that remain open in the Reading Level Test (RLT) record RLT-RH-001.
+\end{abstract}
+
+\section{Introduction}
+The Riemann Hypothesis asserts that every nontrivial zero of the Riemann zeta function has real part \(\tfrac12\). This manuscript develops a notation for that assertion by separating three operations: a real-part projection, a subset selection, and a predicate on individual zeros. It also explains how prime factorization, the Euler product, and zero symmetry provide mathematical context for the statement.
+
+The selection form in Section~\ref{sec:equiv} is a reformulation by definition, rather than a proof of the Riemann Hypothesis or a new restriction on zeta zeros. The distinction matters when comparing a human mathematical expression with a formal theorem prover's declaration.
+
+Version 2 left that comparison as a prospective task. Version 3 reports its completion within a stated scope. The definitions of Section~\ref{sec:defs} are carried over from version 2 word for word, since they are the written source that the Lean companion was checked against. Each result below rests on one of three kinds of support:
+
+\begin{center}\small
+\begin{tabular}{@{}L{0.43\linewidth}L{0.5\linewidth}@{}}
+\toprule
+Result & Support \\
+\midrule
+Selection form (Proposition~\ref{prop:selection}), bridge (Theorem~\ref{thm:bridge}), correspondence with Mathlib (Theorem~\ref{thm:R3}) & Proof in the text, and Lean statements R0--R4 accepted on independent replay with the scope of Section~\ref{sec:verification} \\
+\addlinespace
+Idempotence (Theorem~\ref{thm:idem}) and Corollary~\ref{cor:fixed} & Proof in the text, with a supplementary developer check in Lean that is separate from the twelve replayed statements \\
+\addlinespace
+Euler product, zero symmetry, prime-exclusion densities (Sections~\ref{sec:euler}--\ref{sec:density}) & Standard mathematics, given as context; outside the Lean companion \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Definitions: Projection, Selection, and Satisfaction}
+\label{sec:defs}
+Let \(s=\sigma+it\in\mathbb C\) and let \(\zeta\) denote the meromorphic continuation of the Riemann zeta function.
+
+\begin{definition}[Real-part projection]
+Define
+\[
+\mathrm{left4}:\mathbb C\to\mathbb R,
+\qquad \mathrm{left4}(s):=\Re(s).
+\]
+\end{definition}
+
+\begin{definition}[Nontrivial zeros and critical-line selection]
+Define
+\[
+Z:=\{s\in\mathbb C:\zeta(s)=0\ \text{and}\ 0<\Re(s)<1\},
+\]
+and, for any \(A\subseteq\mathbb C\), define
+\[
+\mathrm{left5}(A):=\{s\in A:\mathrm{left4}(s)=\tfrac12\}.
+\]
+In particular, \(\mathrm{left5}(Z)\) is the subset of nontrivial zeros on the critical line.
+\end{definition}
+
+\begin{definition}[Critical-line satisfaction]
+For \(s\in\mathbb C\), define the predicate
+\[
+\mathrm{lift5}(s)\ :\Longleftrightarrow\ \mathrm{left4}(s)=\tfrac12.
+\]
+For \(s\in Z\), this says that the nontrivial zero satisfies the critical-line condition.
+\end{definition}
+
+These names are local to the present RH formulation. Any connection to earlier uses of \texttt{left5} or \texttt{lift5} requires an explicit correspondence statement; shared spelling alone does not establish one.
+
+\section{Projection and Complex Constraints}
+There is no order on \(\mathbb C\) making it an ordered field. A condition involving the real part, such as \(\Re(s)=\tfrac12\) or \(\Re(s)>0\), can be written using the real-valued map \(\mathrm{left4}\). Other conditions on complex numbers, including \(\zeta(s)=0\), do not require a real-valued projection.
+
+\begin{proposition}[Real-part constraint]
+For every \(s\in\mathbb C\),
+\[
+\mathrm{lift5}(s)\ \Longleftrightarrow\ \mathrm{left4}(s)=\tfrac12
+\ \Longleftrightarrow\ \Re(s)=\tfrac12.
+\]
+\end{proposition}
+\begin{proof}
+Unfold the definitions of \(\mathrm{lift5}\) and \(\mathrm{left4}\).
+\end{proof}
+
+\section{The RH Equivalence}
+\label{sec:equiv}
+\begin{proposition}[Selection form of the Riemann Hypothesis]
+\label{prop:selection}
+The following statements are equivalent:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Every \(s\in Z\) has \(\Re(s)=\tfrac12\) (the conventional RH assertion).
+\item Every \(s\in Z\) satisfies \(\mathrm{lift5}(s)\).
+\item \(Z=\mathrm{left5}(Z)\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By definition, \(\mathrm{lift5}(s)\) is the condition \(\Re(s)=\tfrac12\), so (i) and (ii) are equivalent. Also \(\mathrm{left5}(Z)\subseteq Z\) by definition. Thus equality holds if and only if each element of \(Z\) belongs to \(\mathrm{left5}(Z)\), which holds if and only if each element satisfies \(\Re(s)=\tfrac12\). Hence (i) and (iii) are equivalent.
+\end{proof}
+
+The displayed equality
+\[
+\boxed{Z=\mathrm{left5}(Z)}
+\]
+is therefore another expression of the RH proposition. Proving this equivalence does not prove that either equivalent assertion is true.
+
+\section{Idempotence and the RH-Specific Fixed Point}
+\label{sec:idem}
+Write \(C:=\{s\in\mathbb C:\Re(s)=\tfrac12\}\) for the critical line. By definition \(\mathrm{left5}(A)=A\cap C\), so \(\mathrm{left5}\) maps subsets of \(\mathbb C\) to subsets of \(\mathbb C\). It selects existing members of \(A\); every selected point keeps its position and its zeta value.
+
+\begin{theorem}[Idempotence of \(\mathrm{left5}\)]
+\label{thm:idem}
+For every \(A\subseteq\mathbb C\),
+\[
+\mathrm{left5}(\mathrm{left5}(A))=\mathrm{left5}(A).
+\]
+\end{theorem}
+\begin{proof}
+For each \(s\in\mathbb C\),
+\[
+\begin{aligned}
+s\in\mathrm{left5}(\mathrm{left5}(A))
+&\iff (s\in A\ \text{and}\ s\in C)\ \text{and}\ s\in C\\
+&\iff s\in A\ \text{and}\ s\in C\\
+&\iff s\in\mathrm{left5}(A).
+\end{aligned}
+\]
+The two sets have the same members, hence are equal.
+\end{proof}
+
+The proof uses only the definition of \(\mathrm{left5}\) and holds for every set \(A\), whatever its relation to \(\zeta\).
+
+\begin{corollary}[Fixed points of \(\mathrm{left5}\)]
+\label{cor:fixed}
+For every \(A\subseteq\mathbb C\), \(\mathrm{left5}(A)=A\) if and only if \(A\subseteq C\).
+\end{corollary}
+\begin{proof}
+If \(\mathrm{left5}(A)=A\), then every member of \(A\) lies in \(A\cap C\), so \(A\subseteq C\). If \(A\subseteq C\), then \(A\cap C=A\).
+\end{proof}
+
+Two statements about \(Z\) now need to be kept apart:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Concerns & Status \\
+\midrule
+\(\mathrm{left5}(\mathrm{left5}(Z))=\mathrm{left5}(Z)\) & the output \(\mathrm{left5}(Z)\) & unconditional, by Theorem~\ref{thm:idem}\\
+\(Z=\mathrm{left5}(Z)\) & the input \(Z\) & equivalent to RH, by Proposition~\ref{prop:selection}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Idempotence says that a second selection changes nothing. The RH-specific condition says that the \emph{first} selection removes nothing: \(Z\setminus\mathrm{left5}(Z)=\varnothing\), or by Corollary~\ref{cor:fixed}, \(Z\subseteq C\).
+
+\begin{remark}[Idempotence does not give the fixed-point condition]
+Take \(A=\{\tfrac14,\tfrac12\}\subset\mathbb C\). Then \(\mathrm{left5}(A)=\{\tfrac12\}\) and \(\mathrm{left5}(\mathrm{left5}(A))=\mathrm{left5}(A)\), while \(A\ne\mathrm{left5}(A)\). This \(A\) is an arbitrary set chosen for illustration and carries no claim about zeta zeros.
+\end{remark}
+
+Here \emph{invariance} of a set \(A\) means \(\mathrm{left5}(A)=A\). Every set of the form \(\mathrm{left5}(A)\) is invariant; whether \(Z\) is invariant is exactly the question that RH expresses.
+
+\section{The Bridge to Mathlib's \texttt{RiemannHypothesis}}
+\label{sec:bridge}
+\subsection{The formal target}
+Mathlib states RH without naming the critical strip. At commit \nolinkurl{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf} (tag \texttt{v4.37.1}) the declaration is
+\begin{alltt}\small
+def RiemannHypothesis : Prop :=
+  \(\forall\) (s : \(\mathbb{C}\)) (_ : riemannZeta s = 0) (_ : \(\neg\exists\) n : \(\mathbb{N}\), s = -2 * (n + 1)) (_ : s \(\ne\) 1),
+    s.re = 1 / 2
+\end{alltt}
+It quantifies over all zeros of \leanname{riemannZeta}, sets aside the trivial zeros
+\[
+T:=\{-2(n+1):n\in\mathbb N\}=\{-2,-4,-6,\dots\},
+\]
+and sets aside \(s=1\). Mathlib's \leanname{riemannZeta} is a total function on \(\mathbb C\): at the pole \(s=1\) it takes an assigned value, which is nonzero. The exclusion of \(s=1\) therefore removes no zero, and since \(1\) lies outside the open strip the assigned value has no effect on \(Z\).
+
+Passing between this form and \(Z\) requires knowing where zeros outside the open strip can lie. That information enters through two premises.
+
+\subsection{The premises N1 and N2}
+For an arbitrary function \(f:\mathbb C\to\mathbb C\), put
+\[
+Z_f:=\{s\in\mathbb C:f(s)=0\ \text{and}\ 0<\Re(s)<1\},
+\]
+so that \(Z_\zeta=Z\), and let \(\mathrm M(f)\) be the Mathlib form for \(f\):
+\[
+\mathrm M(f):\quad\text{for every }s\in\mathbb C,\ \text{if } f(s)=0,\ s\notin T\text{ and }s\ne1,\text{ then }\Re(s)=\tfrac12 .
+\]
+Thus \(\mathrm M(\zeta)\), with \(\zeta\) read as \leanname{riemannZeta}, is \texttt{RiemannHypothesis}. The premises are
+\begin{align*}
+\mathrm{N1}(f):&\quad\text{for every } s \text{ with } \Re(s)\ge1,\quad f(s)\ne0;\\
+\mathrm{N2}(f):&\quad\text{for every } s \text{ with } \Re(s)\le0,\quad f(s)=0\iff s\in T.
+\end{align*}
+Both boundary lines are included: N1 covers \(\Re(s)=1\), and N2 covers \(\Re(s)=0\). N2 is a biconditional, so a function satisfying it vanishes at every negative even integer and nowhere else in the closed left half-plane. Neither premise mentions the open strip.
+
+\begin{theorem}[Bridge; Lean statement \texttt{R4}]
+\label{thm:bridge}
+Let \(f:\mathbb C\to\mathbb C\) satisfy \(\mathrm{N1}(f)\) and \(\mathrm{N2}(f)\). Then
+\[
+Z_f=\mathrm{left5}(Z_f)\iff\mathrm M(f).
+\]
+\end{theorem}
+\begin{proof}
+As in Proposition~\ref{prop:selection}, \(Z_f=\mathrm{left5}(Z_f)\) holds if and only if every zero of \(f\) with \(0<\Re(s)<1\) has \(\Re(s)=\tfrac12\). Call this the strip form.
+
+\emph{Mathlib form to strip form.} Let \(f(s)=0\) with \(0<\Re(s)<1\). Members of \(T\) have negative real part, so \(s\notin T\); and \(\Re(s)<1\) gives \(s\ne1\). Hence \(\mathrm M(f)\) yields \(\Re(s)=\tfrac12\).
+
+\emph{Strip form to Mathlib form.} Let \(f(s)=0\) with \(s\notin T\) and \(s\neq 1\). If \(\Re(s)\ge1\), then N1 gives \(f(s)\ne0\), a contradiction; so \(\Re(s)<1\). If \(\Re(s)\le0\), then N2 gives \(s\in T\), a contradiction; so \(\Re(s)>0\). Thus \(s\) lies in the open strip, and the strip form yields \(\Re(s)=\tfrac12\).
+\end{proof}
+
+\begin{remark}[Where each premise is used]
+\label{rem:premises}
+The first direction uses neither premise. The second uses N1 and the implication \(f(s)=0\Rightarrow s\in T\) from N2. The reverse implication in N2, that \(f\) vanishes on \(T\), belongs to the registered premise and is satisfied by \(\zeta\), although the argument does not call on it. The hypothesis \(s\ne1\) is likewise unused in the second direction, because N1 already covers \(s=1\).
+\end{remark}
+
+\subsection{Dropping either registered premise can break the general bridge}
+\label{sec:drop}
+Theorem~\ref{thm:bridge} is a statement about all functions, including functions whose strip zeros leave the critical line. The registered controls exhibit this with functions \(f_a\) equal to \(0\) on \(T\cup\{a\}\) and \(1\) elsewhere:
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Zero set & N1 & N2 & \(Z_f=\mathrm{left5}(Z_f)\) & \(\mathrm M(f)\) & Equivalence & Control\\
+\midrule
+\(T\cup\{1/2\}\) & holds & holds & true & true & holds & P03\\
+\(T\cup\{1/4\}\) & holds & holds & false & false & holds & P03\\
+\(T\cup\{2\}\) & fails & holds & true & false & fails & R03\\
+\(T\cup\{-1\}\) & holds & fails & true & false & fails & R04\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row shows that the bridge carries no assumption that zeros lie on the critical line. In each of the last two rows one registered premise holds, the other fails, and the equivalence fails with it. Theorem~\ref{thm:bridge} therefore becomes false as a statement about all \(f\) when either registered premise is dropped whole. This is compatible with Remark~\ref{rem:premises}, which concerns how much of N2 the proof uses.
+
+\subsection{The exact correspondence}
+Both premises are existing Mathlib theorems for \leanname{riemannZeta}:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Premise & Mathlib theorem & Companion name \\
+\midrule
+\(\mathrm{N1}(\zeta)\) & \leanname{riemannZeta_ne_zero_of_one_le_re} & \leanname{zeta_N1}\\
+\(\mathrm{N2}(\zeta)\) & \leanname{riemannZeta_eq_zero_iff_of_re_nonpos} & \leanname{zeta_N2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Applying Theorem~\ref{thm:bridge} to \leanname{riemannZeta} discharges both premises.
+
+\begin{theorem}[Exact correspondence; Lean statement \texttt{R3}]
+\label{thm:R3}
+With \(Z\) and \(\mathrm{left5}\) as in Section~\ref{sec:defs} and \(\zeta\) read as Mathlib's \leanname{riemannZeta},
+\[
+Z=\mathrm{left5}(Z)\iff\textnormal{\texttt{RiemannHypothesis}}.
+\]
+\end{theorem}
+In the Lean companion, namespace \leanname{RLT.RH001}, the statement and its complete proof are
+\begin{alltt}\small
+theorem R3 : Z = left5 Z \(\leftrightarrow\) RiemannHypothesis :=
+  R4 riemannZeta zeta_N1 zeta_N2
+\end{alltt}
+The theorem has no hypotheses. It rests on the three axioms \leanname{propext}, \leanname{Classical.choice} and \leanname{Quot.sound}. The declaration-level audit found \leanname{riemannZeta} and \leanname{RiemannHypothesis} absent from everything \texttt{R4} depends on, so the general bridge cannot draw on a fact about \(\zeta\) or on RH. R3 is an equivalence of two propositions. It neither proves nor assumes either of them.
+
+\section{Prime Factorization and the Euler Product}
+\label{sec:euler}
+A prime is a positive integer greater than \(1\) whose only positive divisors are \(1\) and itself. By the fundamental theorem of arithmetic, every integer \(n>1\) has a unique prime factorization, up to the ordering of factors.
+
+The term \emph{multiplicative invariance} is used here as interpretive vocabulary for the stable role of primes in unique factorization. No group action or additional invariant has been defined; consequently, the term is not an independent theorem.
+
+For \(\Re(s)>1\), absolute convergence justifies the Euler product identity
+\[
+\zeta(s)=\sum_{n=1}^{\infty}n^{-s}
+=\prod_{p\text{ prime}}\frac{1}{1-p^{-s}}
+=\prod_{p\text{ prime}}\frac{p^s}{p^s-1}.
+\]
+The geometric-series expansion of each prime factor, together with unique factorization and absolute convergence, explains the identity: each positive integer appears exactly once in the expanded product.
+
+This Euler product holds in \(\Re(s)>1\). The RH statement concerns zeros in \(0<\Re(s)<1\), where this product representation is not asserted to converge. The meromorphic continuation of \(\zeta\) is required to discuss those zeros.
+
+\section{Symmetry of Nontrivial Zeros}
+The completed zeta function and its functional equation give the symmetry of the nontrivial zero set under \(s\mapsto1-s\); complex conjugation gives symmetry under \(s\mapsto\overline{s}\). Combining them yields reflection across the critical line,
+\[
+s\longmapsto1-\overline{s}.
+\]
+Thus the nontrivial zeros form a set symmetric about \(\Re(s)=\tfrac12\). Symmetry does not imply that every zero lies on that line. The RH proposition in Section~\ref{sec:equiv} is precisely the additional universal assertion.
+
+\section{Finite and Unbounded Prime-Exclusion Products}
+\label{sec:density}
+For a finite set \(S\) of distinct primes, define
+\[
+\delta(S):=\prod_{p\in S}\left(1-\frac1p\right).
+\]
+By the Chinese remainder theorem, \(\delta(S)\) is the natural density of positive integers divisible by none of the primes in \(S\). The empty product, for \(S=\varnothing\), is \(1\).
+
+\begin{lemma}[Finite exclusion density]
+For any finite set \(S\) of distinct primes, \(\delta(S)>0\). If \(S\ne\varnothing\), then \(\delta(S)<1\).
+\end{lemma}
+\begin{proof}
+Every factor \(1-1/p\) belongs to \((0,1)\); a finite product is positive, and it is less than \(1\) when there is at least one factor.
+\end{proof}
+
+For \(P\ge5\), define
+\[
+D(P):=\prod_{\substack{5\le p\le P\\p\text{ prime}}}
+\left(1-\frac1p\right).
+\]
+\begin{lemma}[Unbounded prime-exclusion product]
+As \(P\to\infty\), \(D(P)\to0\).
+\end{lemma}
+\begin{proof}
+Taking logarithms gives
+\[
+\log D(P)=\sum_{\substack{5\le p\le P\\p\text{ prime}}}
+\log\left(1-\frac1p\right)
+\le-\sum_{\substack{5\le p\le P\\p\text{ prime}}}\frac1p.
+\]
+The sum of the reciprocals of the primes diverges; omitting \(2\) and \(3\) does not affect divergence. Therefore the right-hand side tends to \(-\infty\), and \(D(P)\to0\).
+\end{proof}
+
+This compares positive densities for fixed finite prime-exclusion sets with a limiting product tending to zero as the set of excluded primes grows. It does not imply any zero-location statement about \(\zeta\).
+
+\section{A Separate Normalization Reference}
+The unit vector
+\[
+\widehat v=\frac1{\sqrt2}(1,1)\in\mathbb R^2
+\]
+points at an angle of \(45^\circ\) from the positive horizontal axis. It may serve as an example of equal-coordinate normalization, but it is not the same geometric object as the vertical critical line \(\Re(s)=\tfrac12\) in \(\mathbb C\simeq\mathbb R^2\). No inference about RH is made from this vector.
+
+\section{Source Registration and Formal Correspondence}
+\label{sec:registration}
+\subsection{Completed correspondence items}
+Version 2 listed six items that a Lean companion should identify. RLT-RH-001 settles them as follows.
+
+\begin{center}\small
+\begin{tabular}{@{}L{0.37\linewidth}L{0.57\linewidth}@{}}
+\toprule
+Item in version 2 & Identification in RLT-RH-001 \\
+\midrule
+Zeta function and conventions & Mathlib's total function \leanname{riemannZeta}, with an assigned nonzero value at \(1\) \\
+\addlinespace
+Nontrivial zeros and quantifiers & \leanname{Z}, characterized by \leanname{R0_Z}: a zero with \(0<\Re(s)<1\), over all \(s\in\mathbb C\) \\
+\addlinespace
+\(\mathrm{left4}\) as the real-part map & \leanname{R0_left4} \\
+\addlinespace
+\(\mathrm{left5}\) as set selection & \leanname{R0_left5}, for every \(A\subseteq\mathbb C\) \\
+\addlinespace
+\(\mathrm{lift5}\) as the critical-line predicate & \leanname{R0_lift5}, and \leanname{R1_lift5} for the predicate form of \(Z=\mathrm{left5}(Z)\) \\
+\addlinespace
+Equivalence with the targeted declaration & \leanname{R1} (strip form), \leanname{R4} (bridge), \leanname{R2} (strip form and Mathlib), \leanname{R3} (this manuscript's formula and Mathlib) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The frozen companion contains twelve statements: \leanname{R0_left4}, \leanname{R0_Z}, \leanname{R0_left5}, \leanname{R0_lift5}, \leanname{R0_left5_v1}, \leanname{R0_lift5_v1}, \leanname{R1_general}, \leanname{R1}, \leanname{R1_lift5}, \leanname{R4}, \leanname{R2} and \leanname{R3}. The two \leanname{_v1} statements show that the version 1 and version 2 readings of \(\mathrm{left5}\) and \(\mathrm{lift5}\) agree on \(Z\).
+
+Lean checks the formal statements. That the Lean definitions say what Section~\ref{sec:defs} says is a separate judgment of reading: the author confirmed the five registered interpretations, and the S6 review compared the frozen challenge with the manuscript.
+
+\subsection{Registered sources}
+Version 2 is the written source of record for the formal statements, and version 1 is preserved as its predecessor. The RLT source registry, \href{\rltblob/deb7485f1ee8e0cc8119ec158bdd59569ef3f939/sources/registry.yaml}{\mbox{\texttt{sources/registry.yaml}}}, holds six records for this work, accepted in S7-R1:
+
+\begin{center}\small
+\begin{tabular}{@{}L{0.45\linewidth}L{0.49\linewidth}@{}}
+\toprule
+Registry identifier & Registered source \\
+\midrule
+\leanname{RLT-RH-001-MANUSCRIPT-V1} & \href{\rltblob/e558a7640abb811b8ea940d86c0dd0340ba32cf3/research/rlt-rh-001/sources/rh_invariance_projection.tex}{Version 1, historical} \\
+\leanname{RLT-RH-001-MANUSCRIPT-V2} & \href{\rltblob/e558a7640abb811b8ea940d86c0dd0340ba32cf3/research/rlt-rh-001/sources/rh_invariance_projection_v2.tex}{Version 2, source of record} \\
+\leanname{RLT-RH-001-LEAN-DEFINITIONS} & \href{\rltblob/e558a7640abb811b8ea940d86c0dd0340ba32cf3/research/rlt-rh-001/companion/RLTRH001/Defs.lean}{Companion definitions} \\
+\leanname{RLT-RH-001-LEAN-R3} & \href{\rltblob/e558a7640abb811b8ea940d86c0dd0340ba32cf3/research/rlt-rh-001/companion/RLTRH001/Bridge.lean}{Companion statement R3} \\
+\leanname{RLT-RH-001-S6-ACCEPTANCE} & \href{\rltblob/6603f3780817bebddbff7a82828c451d7dfde558/research/rlt-rh-001/ACCEPTANCE.md}{S6 acceptance} \\
+\leanname{RLT-RH-001-MATH-NOTE-01} & \href{\rltblob/917c932bf3b0e5be418aa733a0a38c373d709a1f/research/rlt-rh-001/MATH-NOTE-01.md}{Math Note 01, on idempotence} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+SHA-256 digests of the two written sources:
+\begin{description}[leftmargin=2em,style=nextline,font=\normalfont]
+\item[Version 1] \nolinkurl{fb591361a75105a4c4b3e24bc8438b100c095b23a4589dcee99b7ce859ed29bd}
+\item[Version 2] \nolinkurl{c8c337b32f2624cca47eef047feea14138231fc4699f919fc513dd7737c179ae}
+\end{description}
+A registry record fixes the identity of a source and checks its quoted excerpts. It is a record of provenance, distinct from a proof in the RLT kernel. The present version 3 is a later exposition and was not part of the S6 or S7-R1 test subjects.
+
+\section{Independent Verification Results}
+\label{sec:verification}
+\subsection{S6: formal correspondence and replay}
+The S6 verdict, dated December 29, 2026, is \textbf{accepted, scope-qualified}: formal correspondence and independent replay only. The operator, Dan Hawkley, ran the replay on a separate server from a clean detached checkout of the frozen candidate, with Lean 4.37.1 and the pinned Mathlib commit of Section~\ref{sec:bridge}. Here \emph{independent} means executed by an operator other than the developer of the companion, on another machine; Section~\ref{sec:limits} states the relationships between the roles.
+
+Native build, audit, challenge and control stages exited with status 0. Native Lean elaborates the source files and checks the resulting declarations in its own kernel. Two further checkers, OxiLean and Nanoda, replayed those declarations from files written by Lean's exporter:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Export & OxiLean, verified records & Nanoda, verified declarations \\
+\midrule
+Solution (R0--R4) & 59,745 & 61,897 \\
+Controls & 59,899 & 62,053 \\
+Submissions & 59,763 & 61,915 \\
+\bottomrule
+\end{tabular}
+\end{center}
+OxiLean reported zero rejected and zero unsupported records. The two tools count grouped declarations differently. The submissions export contains deliberately defective entries, so kernel acceptance of it is a control outcome and lends no support to those entries as correspondence proofs.
+
+The remaining S6 results are:
+\begin{itemize}[leftmargin=2em]
+\item all 33 amended controls gave their predicted outcomes, with zero deviations;
+\item all 12 theorem statements, the axiom statements, the target identity, the eight export digests and the 33 control outcomes agreed exactly with the developer's frozen record;
+\item a supplementary reviewer script reconstructed the declaration roster from each export and matched it to the Nanoda verdicts, with zero missing, extra, duplicate or nonverified entries among 185,865 declaration verdicts. These verdicts span three overlapping exports and are not distinct theorems.
+\end{itemize}
+
+\subsection{S7-R1: registry and regression}
+The S7-R1 verdict of the same date is \textbf{accepted, scope-qualified}: source correspondence, registry integrity and regression. The first candidate passed all six new source checks but failed one golden test, whose expected inventory still listed the earlier source counts; \href{https://github.com/thinkthoughts/rlt/actions/runs/52566568046}{continuous integration reproduced that failure}. Revision R1 corrected the two counts. The operator's replay of R1 passed 414 of 414 regression tests, and the \href{https://github.com/thinkthoughts/rlt/actions/runs/52596689263}{pull-request} and \href{https://github.com/thinkthoughts/rlt/actions/runs/52596678622}{push} integration runs succeeded. The merge into \texttt{main}, through \href{https://github.com/thinkthoughts/rlt/pull/26}{pull request 26}, has the same Git tree as the tested candidate.
+
+\section{Retained Verification Limitations}
+\label{sec:limits}
+The acceptances above hold together with the following limitations. Items 1--16 are carried over from the RLT-RH-001 records; items 17 and 18 restate the recorded roles and add disclosures for this version. Item 3 also describes the supplementary checks made for this version.
+
+\paragraph{Scope of the result.}
+\begin{enumerate}[leftmargin=2em,series=limits]
+\item R3 is an equivalence. The truth of RH lies outside this work, and no claim is made that either side of R3 is true.
+\item R3 concerns Mathlib's declaration at the pinned commit. The registration compared the text of that declaration at other Mathlib revisions; equality of the elaborated terms across revisions is unchecked.
+\item Theorem~\ref{thm:idem}, Corollary~\ref{cor:fixed} and the example in Section~\ref{sec:idem} are proved by hand in the text. \href{\rltblob/ff1381936689254d32b8ccafcd48d2c5fdf80c1b/research/rlt-rh-001/manuscript-v3/supplementary/README.md}{Supplementary Lean checks} of these results and of Remark~\ref{rem:premises} are developer evidence from one native Lean run. They are outside the twelve replayed statements and outside the S6 and S7-R1 acceptances.
+\item The RLT kernel was neither extended nor used to check R3, since complex numbers and \(\zeta\) lie outside its logic.
+\item The Lean proof of Mathlib's \texttt{RiemannHypothesis} by Levent Alp\"oge with Claude is a separate research record, with its own statement, sources and verification history. The registration pins it only as an external source, at commit \href{https://github.com/thinkthoughts/riemann-hypothesis-rlt/tree/8c828edadfd659acdec2107f13ecf010284f919a}{\nolinkurl{8c828edadfd659acdec2107f13ecf010284f919a}} of a fork. RLT-RH-001 neither used nor replayed it, R3 draws no support from it, and this manuscript makes no assessment of it.
+\end{enumerate}
+
+\paragraph{Open or negative verdicts.}
+\begin{enumerate}[leftmargin=2em,resume=limits]
+\item Full assurance under the separate RLT-RV verification tool is \textbf{deferred / not assessed}. Work items RV-DEV-017 (axiom identity) and RV-DEV-018 (literal dependencies), and the remaining applicable gates, stay open.
+\item The strict OxiLean comparison remains \textbf{FAIL / NOT ESTABLISHED} (exit 3). A binder audit found five records that differ only in generated bound-variable names, and Lean's own comparator reported successful statement and axiom checks. Neither observation converts the strict verdict into a pass.
+\item The deliberately stopped OxiLean run remains \textbf{BLOCKED}. That outcome was predicted and is not a proof-check success.
+\item For two planted defects, controls A04 and A05, the verdict of the accepted RLT-RV adapter is \mbox{\texttt{VERIFIED\_PASS}}, while the companion's own audit refuses both. The full export was not accepted through that adapter; the developer's attempt ran out of memory.
+\end{enumerate}
+
+\paragraph{Limits of the evidence.}
+\begin{enumerate}[leftmargin=2em,resume=limits]
+\item Native Lean verification, OxiLean and Nanoda all depend on Lean's elaborator and on Mathlib. OxiLean and Nanoda share a further dependency: both read files written by the same Lean exporter, so their results also rest on the fidelity of that export to the source. Native Lean checks the declarations directly, without the exporter. Agreement among the three is evidence within these shared parts.
+\item The declaration audit, which also reads the exported files, was written for this work and has had no general independent validation. Its literal-dependency and record-name representations are not complete adversarial assurance.
+\item Lean's comparator was run without its sandbox.
+\item Control M02 uses an explicitly amended fixture, because proving the registered one would have proved RH. Control R01 tests its clean-axiom case on an elementary true statement as a proxy. The first developer run matched 17 of 33 controls owing to runner faults; that run and the later repairs are preserved.
+\item The coverage check is supplementary evidence for the three exports, not a general proof of checker completeness. The large exports are retained by the operator and are absent from the uploaded archive, so the roster comparison itself cannot be rerun from that archive.
+\item The replay archive and the S7-R1 terminal transcript are retained by the operator. The records publish their digests; the transcript digest is that of a rendered copy, not of the original raw log. The replay used Python 3.11.0rc1, the installed interpreter.
+\item The scheduled source-provenance job was skipped in the S7-R1 integration run, as configured, and is not counted as a pass. Deployment of the public page was left to a separate check, and the record does not assert it.
+\end{enumerate}
+
+\paragraph{Roles and AI assistance.}
+\begin{enumerate}[leftmargin=2em,resume=limits]
+\item The Lean companion, its replay and audit tools, and the developer report were written with Claude (Anthropic) under the direction of Dan Hawkley, the author of this manuscript, who also confirmed its registered interpretations and operated the replay. The S6 evidence review, the coverage check, Math Note 01, and the S7 source registration and regression review were assisted by ChatGPT (OpenAI). These reviews are AI-assisted reading, distinct from the machine verification of Section~\ref{sec:verification}. Replay by a party outside the project has not been recorded. The external research record of item 5 also had Claude's assistance. This shared Claude assistance should be weighed when the two records are compared.
+\item This version was drafted with Claude from the accepted records and revised at the author's direction, following an editorial review assisted by ChatGPT. It is a later exposition of those records. Any review or acceptance of this version is recorded separately from S6 and S7-R1.
+\end{enumerate}
+
+\section{Reproducibility}
+\label{sec:repro}
+All paths below are in \href{https://github.com/thinkthoughts/rlt}{\nolinkurl{github.com/thinkthoughts/rlt}} under \nolinkurl{research/rlt-rh-001/}.
+
+\begin{center}\small
+\begin{tabular}{@{}L{0.31\linewidth}l@{}}
+\toprule
+Record & Commit \\
+\midrule
+Registration & \rltcommit{d737f9d9585041fbc6d148c4f1fb8b18611faf06}\\
+Frozen candidate & \rltcommit{e558a7640abb811b8ea940d86c0dd0340ba32cf3}\\
+Developer evidence & \rltcommit{5d63de7e78f6825aa19b45086c1854c2af28e185}\\
+S6 acceptance & \rltcommit{6603f3780817bebddbff7a82828c451d7dfde558}\\
+S7-R1 tested candidate & \rltcommit{8f08d4807a98dc776f754242bd6b698b1bec83ec}\\
+S7-R1 merge & \rltcommit{c7bd38be641d60efa201fd763fe27d73e2707774}\\
+Accepted records used here & \rltcommit{deb7485f1ee8e0cc8119ec158bdd59569ef3f939}\\
+Supplementary checks (developer) & \rltcommit{ff1381936689254d32b8ccafcd48d2c5fdf80c1b}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The records themselves are \href{\rltblob/deb7485f1ee8e0cc8119ec158bdd59569ef3f939/research/rlt-rh-001/ACCEPTANCE.md}{\nolinkurl{ACCEPTANCE.md}} (S6) and \href{\rltblob/deb7485f1ee8e0cc8119ec158bdd59569ef3f939/research/rlt-rh-001/S7-ACCEPTANCE.md}{\nolinkurl{S7-ACCEPTANCE.md}} (S7-R1). Complete replay commands, checker source pins and machine requirements are in \href{\rltblob/5d63de7e78f6825aa19b45086c1854c2af28e185/research/rlt-rh-001/REPLAY.md}{\nolinkurl{REPLAY.md}}. To build the twelve statements alone, with Git and elan installed:
+\begin{alltt}\small
+git clone https://github.com/thinkthoughts/rlt && cd rlt
+git checkout --detach e558a7640abb811b8ea940d86c0dd0340ba32cf3
+cd research/rlt-rh-001/companion
+sha256sum -c FROZEN-STATEMENTS.sha256
+lake exe cache get Mathlib.NumberTheory.LSeries.Nonvanishing
+lake build
+\end{alltt}
+This native build is a smaller check than the S6 replay, which adds the exports, the two further checkers, the audit and the controls. A replay should reproduce these SHA-256 export digests:
+\begin{description}[leftmargin=2em,style=nextline,font=\normalfont]
+\item[Challenge] \nolinkurl{9f1676b8fcf1467422d72c940c502a821dc4e86dc4e31a2068457cfdd11075f1}
+\item[Solution] \nolinkurl{54820538cbf2329ec500f0637fb181f942cc96381c24dd49a48ff77e869a25e1}
+\item[Controls] \nolinkurl{2a79bf74f8ca5e14f9156921cf2c76bc0577d6c94ab6cee7100aaf5ccda87b09}
+\item[Submissions] \nolinkurl{46def037c6c59c1e0d7a71a428894a7ee3f90fc848257e8c0a315afa91c5c713}
+\end{description}
+The operator's S6 archive, \nolinkurl{RLT-RH-001-vps-acceptance.tar.gz}, has SHA-256 digest \nolinkurl{a7bea9a101bf06a4db62f54923492225f48dcf4e1d14d95d06a3d850b50bc6c4}.
+
+\section{Conclusion}
+With \(Z\) and \(\mathrm{left5}\) as explicitly defined, the set equality \(Z=\mathrm{left5}(Z)\) is equivalent to the conventional Riemann Hypothesis. The Lean theorem R3 identifies it with Mathlib's \texttt{RiemannHypothesis} exactly, through a general bridge that isolates the two zero-location facts the passage requires. The operator \(\mathrm{left5}\) is idempotent on every set; whether \(Z\) is one of its fixed points is the question RH asks. The projection, selection, and satisfaction vocabulary makes the quantification and critical-line constraint visible. Prime factorization, the Euler product, zero symmetry, and prime-exclusion densities supply separate mathematical context, without being treated as a derivation of RH. The correspondence has been accepted on independent replay within a stated scope, and the limitations of Section~\ref{sec:limits} mark the verification work that remains.
+
+\section*{Attribution}
+\phantomsection\label{sec:attribution}
+Dan Hawkley is the author of this manuscript and takes responsibility for its content. He directed the work, made the recorded decisions and operated the S6 and S7-R1 replays.
+
+\emph{Claude (Anthropic)} assisted with the registration, the Lean companion, its replay and audit tools, the developer report, the supplementary checks, and the drafting and typesetting of this version. \emph{ChatGPT (OpenAI)} assisted with the S6 evidence review, the design of the supplementary coverage check, Math Note 01, the S7 source registration and regression review, and an editorial review of this version, conducted independently of Claude, with recommendations for its revision.
+
+\emph{AI-assisted review and machine verification are different kinds of evidence.} The reviews named here are readings of records and text made with an AI system. Independent machine verification, in the sense of Section~\ref{sec:verification}, means the S6 execution of native Lean, OxiLean and Nanoda by the operator on fixed inputs. The S7-R1 regression run is likewise an execution, testing the registry and software rather than the mathematics. Assistance from Claude or ChatGPT counts as neither, and responsibility rests with the author.
+
+\end{document}

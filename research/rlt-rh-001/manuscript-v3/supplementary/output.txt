@@ -1,0 +1,22 @@
+# companion commit
+e558a7640abb811b8ea940d86c0dd0340ba32cf3
+# companion working-tree changes: 0
+# lean
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+# mathlib
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+# sha256sum -c FROZEN-STATEMENTS.sha256
+Challenge/Statements.lean: OK
+comparator.json: OK
+lakefile.toml: OK
+lean-toolchain: OK
+lake-manifest.json: OK
+# lake env lean SupplementV3.lean
+'RLT.RH001.SupplementV3.thm_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.RH001.SupplementV3.cor_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.RH001.SupplementV3.rem_5_3_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.RH001.SupplementV3.rem_5_3_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.RH001.SupplementV3.rem_6_2_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.RH001.SupplementV3.rem_6_2_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RLT.RH001.SupplementV3.sec_6_1_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
